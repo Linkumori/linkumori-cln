@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  Linkumori — ui/html/site-blocked.html
+  Copyright (c) 2025–2027 Subham Mahesh
+  License-Identifier: Logical-Short-License
+
+  Licensed under the Logical Short License (the "License");
+  you may not use this file except in compliance with the License.
+  The License is in the file LICENSE at the root of this project.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+  implied. See the License for the specific language governing
+  permissions and limitations under the License.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+
+    <link href="../css/linkumori-fonts.css" rel="stylesheet">
+    <link href="../css/linkumori-themes.css" rel="stylesheet">
+    <link href="../css/site-blocked-alert.css" rel="stylesheet">
+    <link href="../css/wcag-aa.css" rel="stylesheet">
+    <link href="../css/linkumori-page.css" rel="stylesheet">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body class="lk-page lk-blocked">
+    <a class="lk-skip-link" href="#main-content" data-i18n="skip_to_main_content"></a>
+    <header class="header">
+        <div class="topbar-body">
+            <span data-linkumori-icon="linkumori-logo" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;logo&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+            <div class="topbar-text">
+                <span class="page-name">Linkumori</span>
+                <span id="version" class="release-badge"></span>
+            </div>
+        </div>
+        <div class="topbar-tools">
+            <button id="theme-toggle" class="theme-toggle-btn" type="button" data-theme-toggle data-i18n-title="theme_toggle_label" data-i18n-aria="theme_toggle_label">
+                <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;sun-glyph linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;moon-glyph linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+            </button>
+        </div>
+    </header>
+    <main id="main-content" class="blocked-page" tabindex="-1">
+        <article class="blocked-card" aria-labelledby="title" aria-describedby="body">
+            <h1 id="title" class="blocked-title" data-i18n-html="blocked_html_title"></h1>
+            <p id="body" class="blocked-message" data-i18n-html="blocked_html_body"></p>
+            <div class="blocked-actions">
+                <a id="page" class="blocked-visit" hidden data-i18n="blocked_html_button"></a>
+            </div>
+        </article>
+    </main>
+    <script type="module" src="entries/site-blocked.js"></script>
+</body>
+</html>

@@ -1,0 +1,6970 @@
+# Converted from Linkumori-Rulesets (https://github.com/Linkumori/Linkumori-Rulesets)
+# by "node linkumori.js convert-rulesets". Copyright 2026–2027 Subham Mahesh.
+# Source commit: 4d1b9d652e45404ba8426081c199b7c4298f97d3
+# Source commit date (UTC): 2026-12-02T13:34:16Z
+# Licensed under the Logical Short License (the "License");
+# you may not use this file except in compliance with the License.
+# The License is in the file LICENSE at the root of this project.
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+# implied. See the License for the specific language governing
+# permissions and limitations under the License.
+cln: "1.0"
+metadata:
+  name: Linkumori Rulesets
+  version: 24.12.2026.2055
+  description: Tracking parameter rules converted from Linkumori-Rulesets (declarativeNetRequest) to CLN 1.0
+  license: Logical Short License
+  license-Url: https://github.com/Linkumori/linkumori-cln/blob/main/LICENSE
+  License-Identifier: Logical-Short-License
+  project: Linkumori
+  copyright: Copyright 2026–2027 Subham Mahesh
+  notice: >-
+    For the avoidance of doubt, Subham Mahesh, the author of Linkumori, is also
+    the licensor and copyright holder of the Linkumori-Rulesets ruleset. The YAML
+    source distributed with Linkumori includes additional modifications authored
+    by Subham Mahesh that were not previously released in the Linkumori-Rulesets
+    repository.
+  urls:
+    source: https://github.com/Linkumori/Linkumori-Rulesets
+    sourceCommit: 4d1b9d652e45404ba8426081c199b7c4298f97d3
+    repository: https://github.com/Linkumori/linkumori-cln
+    issues: https://github.com/Linkumori/linkumori-cln/issues
+# The request types of every rule that sets none itself.
+resourceTypes:
+  - main_frame
+  - sub_frame
+  - xmlhttprequest
+# "/-/refs/switch" and "http*://git." exceptions: Git hosting pages, where "ref"
+# names a branch and is not tracking. Only providers that remove "ref" need them.
+# In "rules" and "referral", "name" is short for "$removeparam=name,match-case".
+# Add ",~match-case" to ignore upper and lower case.
+shortFilters: match-case
+providers:
+  # Redirect pages that carry the real address. These run only while
+  # "Enable Third-Party Redirect Bypass" is on in the settings.
+  linkumori-redirect-google:
+    domainPatterns:
+      - "||google.*^/url?"
+    paramRedirects:
+      - url
+      - q
+  linkumori-redirect-googleadservices:
+    domainPatterns:
+      - "||googleadservices.com^"
+    paramRedirects:
+      - adurl
+  linkumori-redirect-youtube:
+    domainPatterns:
+      - "||youtube.com^/redirect?"
+    paramRedirects:
+      - q
+  linkumori-redirect-facebook:
+    domainPatterns:
+      - "||l.facebook.com^/l.php?"
+      - "||lm.facebook.com^/l.php?"
+    paramRedirects:
+      - u
+  linkumori-redirect-messenger:
+    domainPatterns:
+      - "||l.messenger.com^/l.php?"
+    paramRedirects:
+      - u
+  linkumori-redirect-instagram:
+    domainPatterns:
+      - "||l.instagram.com^"
+    paramRedirects:
+      - u
+  linkumori-redirect-reddit:
+    domainPatterns:
+      - "||out.reddit.com^"
+      - "||click.redditmail.com^"
+    paramRedirects:
+      - url
+  linkumori-redirect-ebay:
+    domainPatterns:
+      - "||rover.ebay.*^/rover/"
+    paramRedirects:
+      - mpre
+  linkumori-redirect-steam:
+    domainPatterns:
+      - "||steamcommunity.com^/linkfilter/"
+    paramRedirects:
+      - url
+      - u
+  linkumori-redirect-vk:
+    domainPatterns:
+      - "||vk.com^/away.php?"
+    paramRedirects:
+      - to
+  linkumori-redirect-curseforge:
+    domainPatterns:
+      - "||curseforge.com^/linkout?"
+    paramRedirects:
+      - remoteUrl
+  linkumori-redirect-linkedin:
+    domainPatterns:
+      - "||linkedin.com^/redir/redirect"
+      - "||linkedin.com^/safety/go"
+    paramRedirects:
+      - url
+  linkumori-redirect-duckduckgo:
+    domainPatterns:
+      - "||duckduckgo.com^/l/"
+    paramRedirects:
+      - uddg
+  linkumori-redirect-tumblr:
+    domainPatterns:
+      - "||t.umblr.com^/redirect?"
+    paramRedirects:
+      - z
+  linkumori-redirect-pocket:
+    domainPatterns:
+      - "||getpocket.com^/redirect"
+    paramRedirects:
+      - url
+  linkumori-redirect-soundcloud:
+    domainPatterns:
+      - "||gate.sc^"
+    paramRedirects:
+      - url
+  linkumori-redirect-rutracker:
+    domainPatterns:
+      - "||rutracker.org^"
+    paramRedirects:
+      - url
+  linkumori-redirect-mysku:
+    domainPatterns:
+      - "||mysku.ru^"
+    paramRedirects:
+      - r
+  linkumori-redirect-tokopedia:
+    domainPatterns:
+      - "||tokopedia.com^/promo"
+    paramRedirects:
+      - r
+  linkumori-redirect-adjust:
+    domainPatterns:
+      - "||app.adjust.com^"
+    paramRedirects:
+      - redirect
+  linkumori-redirect-ccbill:
+    domainPatterns:
+      - "||refer.ccbill.com^"
+    paramRedirects:
+      - HTML
+  linkumori-redirect-naver:
+    domainPatterns:
+      - "||cc.loginfra.com^"
+    paramRedirects:
+      - u
+  linkumori-redirect-mailtrack:
+    domainPatterns:
+      - "||mailtrack.io^"
+    paramRedirects:
+      - url
+  linkumori-redirect-mailpanion:
+    domainPatterns:
+      - "||mailpanion.com^"
+    paramRedirects:
+      - destination
+  linkumori-redirect-signtr:
+    domainPatterns:
+      - "||signtr.website^"
+    paramRedirects:
+      - redirect
+  linkumori-redirect-smartredirect:
+    domainPatterns:
+      - "||smartredirect.de^"
+    paramRedirects:
+      - url
+  linkumori-redirect-alabout:
+    domainPatterns:
+      - "||alabout.com^"
+    paramRedirects:
+      - url
+  linkumori-redirect-exactag:
+    domainPatterns:
+      - "||exactag.com^"
+    paramRedirects:
+      - url
+  linkumori-redirect-linksynergy:
+    domainPatterns:
+      - "||linksynergy.com^"
+    paramRedirects:
+      - murl
+  linkumori-redirect-awin:
+    domainPatterns:
+      - "||awin1.com^"
+    paramRedirects:
+      - ued
+  linkumori-redirect-tradedoubler:
+    domainPatterns:
+      - "||tradedoubler.com^"
+    paramRedirects:
+      - url
+      - _td_deeplink
+  linkumori-redirect-admitad:
+    domainPatterns:
+      - "||admitad.com^"
+    paramRedirects:
+      - ulp
+  linkumori-redirect-digidip:
+    domainPatterns:
+      - "||digidip.net^"
+    paramRedirects:
+      - url
+  linkumori-redirect-skimlinks:
+    domainPatterns:
+      - "||go.skimresources.com^"
+    paramRedirects:
+      - url
+  linkumori-redirect-viglink:
+    domainPatterns:
+      - "||redirect.viglink.com^"
+    paramRedirects:
+      - u
+  linkumori-redirect-srvtrck:
+    domainPatterns:
+      - "||srvtrck.com^"
+    paramRedirects:
+      - url
+  linkumori-redirect-dpbolvw:
+    domainPatterns:
+      - "||dpbolvw.net^"
+    paramRedirects:
+      - url
+  linkumori-redirect-effiliation:
+    domainPatterns:
+      - "||effiliation.com^"
+    paramRedirects:
+      - url
+  linkumori-redirect-hooklogic:
+    domainPatterns:
+      - "||hlserve.com^"
+    paramRedirects:
+      - dest
+  linkumori-redirect-flexlinks:
+    domainPatterns:
+      - "||flexlinkspro.com^"
+    paramRedirects:
+      - url
+  linkumori-redirect-idealo-partner:
+    domainPatterns:
+      - "||idealo-partner.com^"
+    paramRedirects:
+      - trg
+  linkumori-redirect-webgains:
+    domainPatterns:
+      - "||webgains.com^"
+    paramRedirects:
+      - wgtarget
+  linkumori-redirect-partner-ads:
+    domainPatterns:
+      - "||partner-ads.com^"
+    paramRedirects:
+      - htmlurl
+  linkumori-redirect-adform:
+    domainPatterns:
+      - "||track.adform.net^/C/"
+    paramRedirects:
+      - ckurl
+  linkumori-redirect-artefact:
+    domainPatterns:
+      - "||artefact.com^/trck/"
+    paramRedirects:
+      - deeplinkurl
+  linkumori-redirect-telekom:
+    domainPatterns:
+      - "||aaa.telekom.de^/trck/"
+    paramRedirects:
+      - deeplinkurl
+  linkumori-redirect-google-amp:
+    domainPatterns:
+      - "||google.*^/amp/s/"
+    redirections:
+      - matchPattern: '^[^?#]*?\/amp\/s\/([^#]+)'
+        defaultScheme: https
+  linkumori-redirect-mozilla:
+    domainPatterns:
+      - "||outgoing.prod.mozaws.net^/v1/"
+      - "||prod.outgoing.prod.webservices.mozgcp.net^/v1/"
+    redirections:
+      - '\/v1\/[0-9a-f]{64}\/(.+)$'
+  linkumori-redirect-deviantart:
+    domainPatterns:
+      - "||deviantart.com^/users/outgoing?"
+    redirections:
+      - '\/outgoing\?(https?.+)$'
+  linkumori-redirect-govdelivery:
+    domainPatterns:
+      - "||links.govdelivery.com^"
+    redirections:
+      - '\/track\?.*?&(https?(?::|%3A)(?:\/|%2F){2}.+)$'
+  linkumori-redirect-awstrack:
+    domainPatterns:
+      - "||awstrack.me^/L0/"
+    redirections:
+      - '\/L0\/(https?(?::|%3A)(?:\/|%2F){2}[^\/?#]+)'
+  linkumori-redirect-disqus:
+    domainPatterns:
+      - "||disq.us^"
+    redirections:
+      - '[?&]url=(https?(?::|%3A)(?:\/|%2F){2}[^&#]+?)(?::|%3A)[\w-]+(?:[&#]|$)'
+  linkumori-redirect-anonym:
+    domainPatterns:
+      - "||anonym.to^"
+    redirections:
+      - '\?(https?(?::|%3A)(?:\/|%2F){2}.+)$'
+  linkumori-redirect-href-li:
+    domainPatterns:
+      - "||href.li^"
+    redirections:
+      - '\?(https?(?::|%3A)(?:\/|%2F){2}.+)$'
+  linkumori-redirect-imgsrc:
+    domainPatterns:
+      - "||dlp.imgsrc.ru^/go/"
+    redirections:
+      - '\/go\/\d+\/\d+\/\d+\/(https?(?::|%3A)(?:\/|%2F){2}.+)$'
+  linkumori-redirect-doubleclick:
+    domainPatterns:
+      - "||doubleclick.*^"
+    redirections:
+      - '(?:;|%3F)(https?(?::|%3A)(?:\/|%2F){2}[^&;#]+)'
+  linkumori-redirect-amazon-adsystem:
+    domainPatterns:
+      - "||amazon-adsystem.*^/x/c/"
+    redirections:
+      - '\/x\/c\/[^?#]+?\/(https?(?::|%3A)(?:\/|%2F){2}.+)$'
+  linkumori-reddit.com:
+    domainPatterns:
+      - "||reddit.com^"
+    rules:
+      - share_id,~match-case
+      - $3p
+      - _branch_match_id,~match-case
+      - chainedPosts
+      - cId
+      - st
+      - iId
+      - rdt
+      - ref_source,~match-case
+      - $original_url
+      - ?$deep_link
+      - post_index
+      - $deep_link
+      - ref_campaign,~match-case
+      - correlation_id,~match-case
+      - type
+      - "%24deep_link,~match-case"
+      - /^\x24deep_link=/
+      - "%243p,~match-case"
+      - /^\x243p=/
+      - "%24original_url,~match-case"
+      - /^\x24original_url=/
+  linkumori-techcrunch.com:
+    domainPatterns:
+      - "||techcrunch.com^"
+    rules:
+      - sr,~match-case
+      - sr_share,~match-case
+      - ncid,~match-case
+      - guccounter,~match-case
+      - guce_referrer,~match-case
+      - guce_referrer_sig,~match-case
+  linkumori-tweakers.net:
+    domainPatterns:
+      - "||tweakers.net^"
+    rules:
+      - u,~match-case
+      - nb,~match-case
+    exceptions:
+      - "||tweakers.net^/ext/lt.dsp?*ref=."
+      - "||tweakers.net^/ext/lt.dsp?*ref_=."
+  linkumori-twitch.com:
+    domainPatterns:
+      - "||twitch.com^"
+    rules:
+      - tt_medium,~match-case
+      - tt_content,~match-case
+  linkumori-vivaldi.com:
+    domainPatterns:
+      - "||vivaldi.com^"
+    rules:
+      - pk_kwd,~match-case
+      - pk_campaign,~match-case
+  linkumori-indeed.com:
+    domainPatterns:
+      - "||indeed.com^"
+    rules:
+      - xpse
+      - bb
+      - fvj
+      - from,~match-case
+      - tk
+      - sal
+      - /^(?:[a-z]*tk)$/
+      - vjk
+      - pub
+      - xkcb
+      - oc
+      - vjs
+      - sjdu
+      - advn
+      - jsa
+      - alid,~match-case
+      - /^[a-z]*tk=/
+      - "@@||indeed.com/rc/clk$removeparam"
+    exceptions:
+      - "||indeed.com^/rc/clk"
+  linkumori-hh.ru:
+    domainPatterns:
+      - "||hh.ru^"
+    rules:
+      - t,~match-case
+      - stl,~match-case
+      - plim,~match-case
+      - exp,~match-case
+      - vss,~match-case
+      - swnt,~match-case
+      - grpos,~match-case
+      - ptl,~match-case
+  linkumori-ebay:
+    domainPatterns:
+      - "||ebay.*^"
+    rules:
+      - cmpgn
+      - device
+      - geo_id
+      - _trksid,~match-case
+      - _trkparms,~match-case
+      - MT_ID
+      - amdata
+      - LH_BIN
+      - hash,~match-case
+      - crlp
+      - _from,~match-case
+  linkumori-cnet.com:
+    domainPatterns:
+      - "||cnet.com^"
+    rules:
+      - ftag,~match-case
+  linkumori-imdb.com:
+    domainPatterns:
+      - "||imdb.com^"
+    rules:
+      - ref_,~match-case
+      - /^pf_rd_[a-z]*=/
+    exceptions:
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+  linkumori-walmart.com:
+    domainPatterns:
+      - "||walmart.com^"
+    rules:
+      - u1,~match-case
+      - wl12
+      - classType
+      - from
+      - wl11
+      - veh
+      - /^(?:ath[a-z]*)$/
+      - wl10
+      - /^wl\d=.*/
+      - /^ath[a-z]*=/
+  linkumori-net-parade.it:
+    domainPatterns:
+      - "||net-parade.it^"
+    rules:
+      - pl,~match-case
+  linkumori-prvnizpravy.cz:
+    domainPatterns:
+      - "||prvnizpravy.cz^"
+    rules:
+      - xid,~match-case
+  linkumori-youku.com:
+    domainPatterns:
+      - "||youku.com^"
+    rules:
+      - tpa,~match-case
+  linkumori-nytimes.com:
+    domainPatterns:
+      - "||nytimes.com^"
+    rules:
+      - /^(?:variant)$/
+      - /^(?:module)$/
+      - algodoc
+      - smid,~match-case
+      - /^(?:pool)$/
+      - login_source
+      - checkout_entry_point
+      - ref_page
+      - /^(?:region)$/
+      - /^(?:req_id)$/
+      - /^(?:fellback)$/
+  linkumori-tchibo.de:
+    domainPatterns:
+      - "||tchibo.de^"
+    rules:
+      - wbdcd,~match-case
+  linkumori-steampowered.com:
+    domainPatterns:
+      - "||steampowered.com^"
+    rules:
+      - ser
+      - snr,~match-case
+      - curator_clanid
+      - rdt_cid
+      - "@@||support.steampowered.com^$removeparam"
+    exceptions:
+      - "||support.steampowered.com^"
+  linkumori-shutterstock.com:
+    domainPatterns:
+      - "||shutterstock.com^"
+      - "||thunderbird.net^"
+    rules:
+      - src,~match-case
+  linkumori-mozilla.org:
+    domainPatterns:
+      - "||mozilla.org^"
+    rules:
+      - redirect_source,~match-case
+      - src,~match-case
+      - platform,~match-case
+      - as,~match-case
+      - "@@||mozilla.org/api$removeparam"
+    exceptions:
+      - "||mozilla.org^/api"
+  linkumori-readdc.com:
+    domainPatterns:
+      - "||readdc.com^"
+    rules:
+      - ref,~match-case
+    exceptions:
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+  linkumori-dailycodingproblem.com:
+    domainPatterns:
+      - "||dailycodingproblem.com^"
+    rules:
+      - email,~match-case
+  linkumori-github.com:
+    domainPatterns:
+      - "||github.com^"
+    rules:
+      - ref_cta
+      - ref_loc
+      - email_token,~match-case
+      - ref_page
+      - email_source,~match-case
+      - reference_location
+      - "@@||github.com^$removeparam"
+    exceptions:
+      - "||github.com^"
+  linkumori-aliexpress:
+    domainPatterns:
+      - "||aliexpress.*^"
+    rules:
+      - gps-id,~match-case
+      - aff_request_id,~match-case
+      - af,~match-case
+      - /^(?:scm[_a-z-]*)$/
+      - mall_affr,~match-case
+      - algo_expid,~match-case
+      - algo_pvid,~match-case
+      - sk,~match-case
+      - cv,~match-case
+      - ws_ab_test,~match-case
+      - dp,~match-case
+      - pvid
+      - btsid,~match-case
+      - terminal_id,~match-case
+      - /^scm[_a-z-]*=/
+      - "@@||login.aliexpress.us^$removeparam"
+    exceptions:
+      - "||login.aliexpress.us^"
+  linkumori-mozillazine.org:
+    domainPatterns:
+      - "||mozillazine.org^"
+    rules:
+      - sid,~match-case
+  linkumori-9gag.com:
+    domainPatterns:
+      - "||9gag.com^"
+    rules:
+      - ref,~match-case
+      - "@@||comment-cdn.9gag.com/*comment-list.json?$removeparam"
+    exceptions:
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "||comment-cdn.9gag.com^/*comment-list.json?"
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+  linkumori-giphy.com:
+    domainPatterns:
+      - "||giphy.com^"
+    rules:
+      - ref,~match-case
+      - rid
+    exceptions:
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+  linkumori-woot.com:
+    domainPatterns:
+      - "||woot.com^"
+    rules:
+      - /^(?:ref_?)$/
+      - /^ref_?=/
+    exceptions:
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+  linkumori-vitamix.com:
+    domainPatterns:
+      - "||vitamix.com^"
+    rules:
+      - cid,~match-case
+      - _requestid,~match-case
+      - di,~match-case
+      - dl,~match-case
+      - sd,~match-case
+      - bi,~match-case
+  linkumori-nypost.com:
+    domainPatterns:
+      - "||nypost.com^"
+    rules:
+      - __twitter_impression,~match-case
+  linkumori-ozon.ru:
+    domainPatterns:
+      - "||ozon.ru^"
+    rules:
+      - partner,~match-case
+      - advert
+  linkumori-norml.org:
+    domainPatterns:
+      - "||norml.org^"
+    rules:
+      - source,~match-case
+      - can_id,~match-case
+      - email_referrer,~match-case
+      - link_id,~match-case
+      - email_subject,~match-case
+  linkumori-linkedin.com:
+    domainPatterns:
+      - "||linkedin.com^"
+    rules:
+      - trackingId,~match-case
+      - /^(?:li[a-z]{2})$/
+      - origin
+      - refId,~match-case
+      - u
+      - updateEntityUrn
+      - trk,~match-case
+      - /^li[a-z]{2}=/
+      - "||linkedin.com/learning$removeparam=u"
+  linkumori-spiegel.de:
+    domainPatterns:
+      - "||spiegel.de^"
+    rules:
+      - b,~match-case
+  linkumori-instagram.com:
+    domainPatterns:
+      - "||instagram.com^"
+    rules:
+      - helpref
+      - ig_rid
+      - short_redirect
+      - igsh,~match-case
+      - igshid,~match-case
+  linkumori-boredpanda.com:
+    domainPatterns:
+      - "||boredpanda.com^"
+    rules:
+      - h,~match-case
+  linkumori-bahn.de:
+    domainPatterns:
+      - "||bahn.de^"
+    rules:
+      - /^(?:dbkanal_[0-9]{3})$/
+      - /^dbkanal_[0-9]{3}=/
+  linkumori-disq.us:
+    domainPatterns:
+      - "||disq.us^"
+    rules:
+      - cuid,~match-case
+  linkumori-moosejaw.com:
+    domainPatterns:
+      - "||moosejaw.com^"
+    rules:
+      - cm_mmc,~match-case
+      - spMailingID,~match-case
+      - spUserID,~match-case
+      - spJobID,~match-case
+      - cm_lm,~match-case
+      - spReportId,~match-case
+      - webUserId,~match-case
+  linkumori-spotify.com:
+    domainPatterns:
+      - "||spotify.com^"
+    rules:
+      - si,~match-case
+  linkumori-:
+    domainPatterns:
+      - "||(^"
+    rules:
+      - redircnt
+      - lr
+  linkumori-healio.com:
+    domainPatterns:
+      - "||healio.com^"
+    rules:
+      - ecp,~match-case
+      - m_bt,~match-case
+  linkumori-zoho.com:
+    domainPatterns:
+      - "||zoho.com^"
+    rules:
+      - zsrc
+      - iref,~match-case
+  linkumori-snapchat.com:
+    domainPatterns:
+      - "||snapchat.com^"
+    rules:
+      - sc_ua,~match-case
+      - sc_referrer,~match-case
+  linkumori-medium.com:
+    domainPatterns:
+      - "||medium.com^"
+      - "||swp.de^"
+      - "||agata88.com^"
+    rules:
+      - source,~match-case
+  linkumori-wps.com:
+    domainPatterns:
+      - "||wps.com^"
+    rules:
+      - from,~match-case
+  linkumori-firefox.com:
+    domainPatterns:
+      - "||firefox.com^"
+    rules:
+      - context
+      - form_type,~match-case
+      - entrypoint
+  linkumori-https:
+    domainPatterns:
+      - "||^https^"
+    rules:
+      - as
+  linkumori-diepresse.com:
+    domainPatterns:
+      - "||diepresse.com^"
+    rules:
+      - from,~match-case
+      - xt_at,~match-case
+      - xtor,~match-case
+  linkumori-allegro.pl:
+    domainPatterns:
+      - "||allegro.pl^"
+    rules:
+      - reco_id,~match-case
+      - sid,~match-case
+  linkumori-backcountry.com:
+    domainPatterns:
+      - "||backcountry.com^"
+    rules:
+      - CMP_ID,~match-case
+      - MER,~match-case
+      - fl,~match-case
+      - INT_ID,~match-case
+      - CMP_SKU,~match-case
+      - k_clickid,~match-case
+      - mr:adType,~match-case
+      - iv_,~match-case
+      - mr:trackingCode,~match-case
+      - ti,~match-case
+      - mr:device,~match-case
+      - rmatt,~match-case
+    referral:
+      - mr:referralID,~match-case
+  linkumori-meetup.com:
+    domainPatterns:
+      - "||meetup.com^"
+    rules:
+      - _xtd,~match-case
+      - rv,~match-case
+  linkumori-apple.com:
+    domainPatterns:
+      - "||apple.com^"
+    rules:
+      - /^ign-.*/
+      - /^(?:ign-itsc[a-z]+)$/
+      - mttnsiteid
+      - app,~match-case
+      - mttnsubad
+      - afid
+      - mttnsubkw
+      - mttncc
+      - mttnagencyid
+      - mttn3pid
+      - mttnpid
+      - mttnsubplmnt
+      - fnode
+      - /^ign-itsc[a-z]+=/
+  linkumori-newyorker.com:
+    domainPatterns:
+      - "||newyorker.com^"
+    rules:
+      - source,~match-case
+      - cndid,~match-case
+      - bxid,~match-case
+      - esrc,~match-case
+      - mbid,~match-case
+  linkumori-gog.com:
+    domainPatterns:
+      - "||gog.com^"
+    rules:
+      - pp
+      - track_click,~match-case
+      - link_id,~match-case
+      - "@@||gog.com/click.html$removeparam"
+    exceptions:
+      - "||gog.com^/click.html"
+  linkumori-theguardian.com:
+    domainPatterns:
+      - "||theguardian.com^"
+    rules:
+      - CMP,~match-case
+  linkumori-taobao.com:
+    domainPatterns:
+      - "||taobao.com^"
+    rules:
+      - cpp,~match-case
+      - _u,~match-case
+      - pvid,~match-case
+      - turing_bucket,~match-case
+      - impid,~match-case
+      - utkn,~match-case
+      - share_crt_v,~match-case
+      - abbucket,~match-case
+      - scene,~match-case
+      - un,~match-case
+      - ns,~match-case
+      - ali_refid,~match-case
+      - ali_trackid,~match-case
+      - sourceType,~match-case
+      - algo_expid,~match-case
+      - algo_pvid,~match-case
+      - pos,~match-case
+      - bftTag,~match-case
+      - shareurl,~match-case
+      - short_name,~match-case
+      - suid,~match-case
+      - lygClk,~match-case
+      - sp_tk,~match-case
+      - price,~match-case
+      - ut_sk,~match-case
+      - /^(?:scm[_a-z-]*)$/
+      - abtest,~match-case
+      - app,~match-case
+      - spm,~match-case
+      - mytmenu,~match-case
+      - acm,~match-case
+      - bftRwd,~match-case
+      - trackInfo,~match-case
+      - utparam,~match-case
+      - /^scm[_a-z-]*=/
+  linkumori-tmall.com:
+    domainPatterns:
+      - "||tmall.com^"
+    rules:
+      - cpp,~match-case
+      - activity_id,~match-case
+      - pvid,~match-case
+      - turing_bucket,~match-case
+      - impid,~match-case
+      - utkn,~match-case
+      - share_crt_v,~match-case
+      - abbucket,~match-case
+      - scene,~match-case
+      - un,~match-case
+      - ns,~match-case
+      - ali_refid,~match-case
+      - ali_trackid,~match-case
+      - sourceType,~match-case
+      - algo_expid,~match-case
+      - algo_pvid,~match-case
+      - pos,~match-case
+      - bftTag,~match-case
+      - shareurl,~match-case
+      - short_name,~match-case
+      - suid,~match-case
+      - user_number_id,~match-case
+      - lygClk,~match-case
+      - sp_tk,~match-case
+      - price,~match-case
+      - ut_sk,~match-case
+      - /^(?:scm[_a-z-]*)$/
+      - abtest,~match-case
+      - app,~match-case
+      - mytmenu,~match-case
+      - acm,~match-case
+      - bftRwd,~match-case
+      - trackInfo,~match-case
+      - utparam,~match-case
+      - /^scm[_a-z-]*=/
+  linkumori-tb.cn:
+    domainPatterns:
+      - "||tb.cn^"
+    rules:
+      - sm,~match-case
+  linkumori-bilibili.com:
+    domainPatterns:
+      - "||bilibili.com^"
+    rules:
+      - share_session_id,~match-case
+      - broadcast_type
+      - from,~match-case
+      - /^share_.*/
+      - ts
+      - from_source,~match-case
+      - share_tag,~match-case
+      - bsource
+      - share_medium,~match-case
+      - msource,~match-case
+      - spmid
+      - plat_id,~match-case
+      - type
+      - /^current.*/
+      - mid,~match-case
+      - theme
+      - referfrom
+      - hotRank
+      - /^network.*/
+      - share_source,~match-case
+      - is_story_h5,~match-case
+      - refer_from,~match-case
+      - share_plat,~match-case
+      - tdsourcetag
+      - seid,~match-case
+      - platform_network_status
+      - up_id,~match-case
+      - share_from,~match-case
+      - quality_description
+      - spm_id_from,~match-case
+      - vd_source,~match-case
+      - callback,~match-case
+      - /^playurl.*/
+      - -Arouter
+      - timestamp,~match-case
+      - buvid,~match-case
+      - unique_k,~match-case
+      - accept_quality
+      - bbid
+      - /^from.*/
+      - p2p_type
+      - "||space.bilibili.com^$removeparam=spm_id_from"
+      - "||m.bilibili.com^$removeparam=bbid"
+      - "||m.bilibili.com^$removeparam=ts"
+      - "||live.bilibili.com^$removeparam=visit_id"
+      - "||live.bilibili.com^$removeparam=session_id"
+      - "||live.bilibili.com^$removeparam=broadcast_type"
+      - "||live.bilibili.com^$removeparam=is_room_feed"
+      - "@@||api.bilibili.com^$removeparam"
+      - "@@||space.bilibili.com^$removeparam"
+    exceptions:
+      - "||api.bilibili.com^"
+      - "||space.bilibili.com^"
+  linkumori-m.bilibili.com:
+    domainPatterns:
+      - "||m.bilibili.com^"
+    rules:
+      - ts
+      - bbid
+    exceptions:
+      - "||api.bilibili.com^"
+      - "||space.bilibili.com^"
+  linkumori-live.bilibili.com:
+    domainPatterns:
+      - "||live.bilibili.com^"
+    rules:
+      - is_room_feed
+      - visit_id
+      - session_id
+      - broadcast_type
+    exceptions:
+      - "||api.bilibili.com^"
+      - "||space.bilibili.com^"
+  linkumori-marketscreener.com:
+    domainPatterns:
+      - "||marketscreener.com^"
+    rules:
+      - type_recherche,~match-case
+      - mots,~match-case
+      - RewriteLast,~match-case
+      - countview,~match-case
+      - aComposeInputSearch,~match-case
+      - noredirect,~match-case
+      - add_mots,~match-case
+      - lien,~match-case
+      - type_recherche_forum,~match-case
+      - "||marketscreener.com/search/?$removeparam=type_recherche"
+      - "||marketscreener.com/search/?$removeparam=noredirect"
+      - "||marketscreener.com/search/?$removeparam=RewriteLast"
+      - "||marketscreener.com/search/?$removeparam=lien"
+      - "||marketscreener.com/search/?$removeparam=aComposeInputSearch"
+      - "||marketscreener.com/search/?$removeparam=type_recherche_forum"
+      - "||marketscreener.com/search/?$removeparam=countview"
+      - "@@||marketscreener.com/search/?$removeparam"
+    exceptions:
+      - "||marketscreener.com^/search/?"
+  linkumori-bestbuy.com:
+    domainPatterns:
+      - "||bestbuy.com^"
+    rules:
+      - refdomain
+      - irclickid,~match-case
+      - intl,~match-case
+      - irgwc,~match-case
+      - loc,~match-case
+      - acampID,~match-case
+      - mpid,~match-case
+  linkumori-tiktok.com:
+    domainPatterns:
+      - "||tiktok.com^"
+    rules:
+      - share_app_name,~match-case
+      - /^web_id\d+/
+      - _r,~match-case
+      - checksum
+      - embed_source
+      - share_author_id
+      - share_iid,~match-case
+      - _d,~match-case
+      - sec_user_id
+      - referer_video_id
+      - sec_uid
+      - referer_url
+      - preview_pb,~match-case
+      - source,~match-case
+      - refer
+      - timestamp,~match-case
+      - u_code,~match-case
+      - tt_from
+      - user_id,~match-case
+      - _t,~match-case
+  linkumori-autoplus.fr:
+    domainPatterns:
+      - "||autoplus.fr^"
+    rules:
+      - dr_tracker,~match-case
+      - site_id,~match-case
+      - idprob,~match-case
+      - sending_id,~match-case
+      - hash,~match-case
+  linkumori-pantip.com:
+    domainPatterns:
+      - "||pantip.com^"
+    rawRules:
+      - '#lead[^#]*$'
+  linkumori-bigfishgames.com:
+    domainPatterns:
+      - "||bigfishgames.com^"
+    rules:
+      - pc,~match-case
+      - /^(?:npv[0-9]+)$/
+      - npc,~match-case
+      - npi,~match-case
+      - /^npv[0-9]+=/
+    rawRules:
+      - '\?pc$'
+  linkumori-cafepedagogique.net:
+    domainPatterns:
+      - "||cafepedagogique.net^"
+    rules:
+      - actSource,~match-case
+      - actCampaignType,~match-case
+      - actId,~match-case
+  linkumori-bloculus.com:
+    domainPatterns:
+      - "||bloculus.com^"
+    rules:
+      - /^(?:tl_[a-z_]+)$/
+      - /^tl_[a-z_]+=/
+  linkumori-zillow.com:
+    domainPatterns:
+      - "||zillow.com^"
+    rules:
+      - rtoken,~match-case
+  linkumori-realtor.com:
+    domainPatterns:
+      - "||realtor.com^"
+    rules:
+      - RID,~match-case
+      - MID,~match-case
+      - identityID,~match-case
+      - ex,~match-case
+  linkumori-redfin.com:
+    domainPatterns:
+      - "||redfin.com^"
+    rules:
+      - riftinfo,~match-case
+  linkumori-epicgames.com:
+    domainPatterns:
+      - "||epicgames.com^"
+    rules:
+      - epic_affiliate,~match-case
+      - epic_gameId,~match-case
+  linkumori-onet.pl:
+    domainPatterns:
+      - "||onet.pl^"
+    rules:
+      - utm_source,~match-case
+      - srcc,~match-case
+      - utm_v,~match-case
+      - utm_medium,~match-case
+      - "@@||onet.pl/*?*utm_campaign=$removeparam"
+    exceptions:
+      - "||onet.pl^/*?*utm_campaign="
+  linkumori-allrecipes.com:
+    domainPatterns:
+      - "||allrecipes.com^"
+    rules:
+      - internalSource,~match-case
+      - clickId,~match-case
+      - referringContentType,~match-case
+      - referringId,~match-case
+  linkumori-europe1.fr:
+    domainPatterns:
+      - "||europe1.fr^"
+    rules:
+      - xtor,~match-case
+  linkumori-argos.co.uk:
+    domainPatterns:
+      - "||argos.co.uk^"
+    rules:
+      - clickOrigin,~match-case
+      - istFeedId,~match-case
+      - /^\$ja/
+      - istBid,~match-case
+      - clickCSR
+      - istCompanyId,~match-case
+      - istItemId,~match-case
+      - clickPR
+  linkumori-cnbc.com:
+    domainPatterns:
+      - "||cnbc.com^"
+    rules:
+      - __source,~match-case
+      - par
+  linkumori-roblox.com:
+    domainPatterns:
+      - "||roblox.com^"
+    rules:
+      - RelatedAssetType
+      - treatmentType
+      - universeId
+      - numberOfLoadedTiles
+      - sortPos
+      - isAd
+      - gameSetTargetId
+      - RelatedAssetID
+      - gameSearchSessionInfo
+      - refPageId,~match-case
+      - nativeAdData
+      - discoverPageSessionInfo
+  linkumori-cell.com:
+    domainPatterns:
+      - "||cell.com^"
+    rules:
+      - _returnURL,~match-case
+  linkumori-academic.oup:
+    domainPatterns:
+      - "||academic.oup^"
+    rules:
+      - redirectedFrom
+  linkumori-hs.fi:
+    domainPatterns:
+      - "||hs.fi^"
+    rules:
+      - share,~match-case
+  linkumori-yle.fi:
+    domainPatterns:
+      - "||yle.fi^"
+    rules:
+      - origin,~match-case
+  linkumori-flipkart.com:
+    domainPatterns:
+      - "||flipkart.com^"
+    rules:
+      - fm,~match-case
+      - marketplace,~match-case
+      - qH,~match-case
+      - ppn,~match-case
+      - /^(?:[cilp]id)$/
+      - as
+      - as-type
+      - st,~match-case
+      - ssid,~match-case
+      - as-pos
+      - store,~match-case
+      - otracker
+      - collection-tab-name,~match-case
+      - suggestionId
+      - pid
+      - spotlightTagId
+      - ppt,~match-case
+      - srno,~match-case
+      - uggestionId
+      - otracker1
+      - as-searchtext
+      - requestId
+      - /^otracker.?=/
+      - /^[cilp]id=/
+      - /^sattr\[\]=/
+      - /^p\[\]=/
+      - hpid,~match-case
+      - ctx,~match-case
+      - nnc,~match-case
+  linkumori-idealo.com:
+    domainPatterns:
+      - "||idealo.com^"
+    rules:
+      - sid
+      - src
+      - osId
+      - offerListId
+      - disc
+      - leadOutUrl
+      - siteId
+      - cancelUrl
+      - lcb
+  linkumori-teletrader.com:
+    domainPatterns:
+      - "||teletrader.com^"
+    rules:
+      - internal,~match-case
+  linkumori-deeplearning.com:
+    domainPatterns:
+      - "||deeplearning.com^"
+    rules:
+      - _hsmi
+      - _hsenc
+      - ecid
+  linkumori-gamespot.com:
+    domainPatterns:
+      - "||gamespot.com^"
+    rules:
+      - PostType,~match-case
+      - UniqueID,~match-case
+      - ServiceType,~match-case
+      - TheTime,~match-case
+      - ftag,~match-case
+  linkumori-tokopedia.com:
+    domainPatterns:
+      - "||tokopedia.com^"
+    rules:
+      - xClientId
+      - src,~match-case
+      - extParam
+      - whid,~match-case
+      - refined
+      - trkid,~match-case
+  linkumori-wkorea.com:
+    domainPatterns:
+      - "||wkorea.com^"
+    rules:
+      - ddw,~match-case
+      - ds_ch,~match-case
+  linkumori-eonline.com:
+    domainPatterns:
+      - "||eonline.com^"
+    rules:
+      - source,~match-case
+      - content,~match-case
+      - medium,~match-case
+  linkumori-reuters.com:
+    domainPatterns:
+      - "||reuters.com^"
+    rules:
+      - edition-redirect
+      - taid,~match-case
+  linkumori-change.com:
+    domainPatterns:
+      - "||change.com^"
+    rules:
+      - psf_variant
+      - source_location
+      - share_intent
+  linkumori-ceneo.com:
+    domainPatterns:
+      - "||ceneo.com^"
+    rules:
+      - tag
+  linkumori-wired.com:
+    domainPatterns:
+      - "||wired.com^"
+    rules:
+      - intcid,~match-case
+  linkumori-arms-retcode.aliyuncs:
+    domainPatterns:
+      - "||arms-retcode.aliyuncs^"
+    rules:
+      - release
+      - c3
+      - enableSPA
+      - begin
+      - behavior
+      - page
+      - dl
+      - traceId
+      - uid
+      - c2
+      - pv_id
+      - tag
+      - sr
+      - _v
+      - api
+      - pid
+      - enableLinkTrace
+      - ct
+      - post_res
+      - vp
+      - sample
+      - sampling
+      - success
+      - code
+      - msg
+      - environment
+      - flag
+  linkumori-nikkei.co:
+    domainPatterns:
+      - "||nikkei.co^"
+    rules:
+      - n_cid
+      - i_cid
+      - adid
+      - waad
+  linkumori-weibo.com:
+    domainPatterns:
+      - "||weibo.com^"
+    rules:
+      - act_code
+      - dt_dapp
+      - uicode
+      - fid
+      - weibo_id
+  linkumori-fiverr.com:
+    domainPatterns:
+      - "||fiverr.com^"
+    rules:
+      - source,~match-case
+      - ref_ctx_id,~match-case
+      - afp
+      - pckg_id
+      - is_pro
+      - bta
+      - context_type
+      - funnel,~match-case
+      - cxd_token
+      - context_referrer,~match-case
+      - context_alg
+  linkumori-etsy.com:
+    domainPatterns:
+      - "||etsy.com^"
+    rules:
+      - organic_search_click,~match-case
+      - plkey
+      - gpla
+      - pop
+      - click_key,~match-case
+      - share_time
+      - pro
+      - gao
+      - frs
+      - click_sum,~match-case
+  linkumori-magento.com:
+    domainPatterns:
+      - "||magento.com^"
+    rules:
+      - itm_term,~match-case
+      - itm_medium,~match-case
+      - itm_source,~match-case
+      - itm_campaign,~match-case
+  linkumori-novinky.cz:
+    domainPatterns:
+      - "||novinky.cz^"
+      - "||seznamzpravy.cz^"
+    rules:
+      - source,~match-case
+      - dop_ab_variant,~match-case
+      - seq_no,~match-case
+      - dop_id,~match-case
+      - dop_source_zone_name,~match-case
+      - dop_req_id,~match-case
+  linkumori-aktualne.cz:
+    domainPatterns:
+      - "||aktualne.cz^"
+    rules:
+      - dop_req_id,~match-case
+      - dop_id,~match-case
+      - dop_ab_variant,~match-case
+      - dop_source_zone_name,~match-case
+  linkumori-billiger.de:
+    domainPatterns:
+      - "||billiger.de^"
+    rules:
+      - p,~match-case
+      - log,~match-case
+      - "@@||billiger.de/*mc=$removeparam"
+    exceptions:
+      - "||billiger.de^/*mc="
+  linkumori-respekt.cz:
+    domainPatterns:
+      - "||respekt.cz^"
+      - "||iprima.cz^"
+      - "||faei.cz^"
+    rules:
+      - sznclid,~match-case
+      - dop_ab_variant,~match-case
+      - dop_id,~match-case
+      - dop_source_zone_name,~match-case
+      - dop_req_id,~match-case
+  linkumori-mercadolibre.com:
+    domainPatterns:
+      - "||mercadolibre.com^"
+    rules:
+      - L,~match-case
+      - search_layout,~match-case
+      - type,~match-case
+      - position,~match-case
+      - tracking_id,~match-case
+      - pdp_filters,~match-case
+      - S,~match-case
+      - DEAL_ID,~match-case
+      - T,~match-case
+      - V,~match-case
+      - /^c_[_a-zA-Z]+=/
+      - /^me\.[_a-zA-Z]+=/
+      - /^reco_[_a-zA-Z]+=/
+      - ad_click_id,~match-case
+  linkumori-quizlet.com:
+    domainPatterns:
+      - "||quizlet.com^"
+    rules:
+      - signupOrigin
+      - funnelUUID,~match-case
+  linkumori-bbc.com:
+    domainPatterns:
+      - "||bbc.com^"
+    rules:
+      - at_identifier
+      - at_type
+      - src_origin
+      - at_custom3
+      - at_format
+      - pinned_post_asset_id
+      - at_link_type
+      - xtor,~match-case
+      - at_variant
+      - at_link_id
+      - at_ptr_name
+      - at_creation
+      - at_bbc_team
+      - at_custom2
+      - at_campaign_type
+      - at_custom4
+      - pinned_post_type
+      - pinned_post_locator
+      - at_custom1
+      - at_link_origin
+      - /^(?:at_[a-z_]+)$/
+      - at_campaign
+      - /^at_[a-z_]+=/
+  linkumori-airbnb.com:
+    domainPatterns:
+      - "||airbnb.com^"
+    rules:
+      - search_type
+      - source
+      - federated_search_id
+      - source_impression_id
+  linkumori-kahoot.com:
+    domainPatterns:
+      - "||kahoot.com^"
+    rules:
+      - refer_method
+  linkumori-goodreads.com:
+    domainPatterns:
+      - "||goodreads.com^"
+    rules:
+      - qid,~match-case
+      - rank,~match-case
+      - from_srp,~match-case
+      - from_search,~match-case
+      - ac,~match-case
+  linkumori-sohu.com:
+    domainPatterns:
+      - "||sohu.com^"
+    rules:
+      - pvid,~match-case
+      - scm,~match-case
+  linkumori-bing.com:
+    domainPatterns:
+      - "||bing.com^"
+    rules:
+      - wlexpsignin
+      - CREA
+      - FPIG
+      - ts
+      - aqs
+      - go
+      - cc
+      - crslsl
+      - qs
+      - sc
+      - pglt
+      - pc
+      - qpvt
+      - skipopalnative
+      - ecount
+      - sp
+      - refig
+      - rnoreward
+      - cvid
+      - mkt
+      - rqpiodemo
+      - qp
+      - toWww
+      - wsso
+      - nclid
+      - PUBL
+      - PTAG
+      - adppc
+      - /^sh[b-np-z0-9]/
+      - sk
+      - pq
+      - efirst
+      - PC
+      - gs_lcrp
+      - redig
+    referral:
+      - form
+    exceptions:
+      - "||bing.*/WS/redirect/"
+  linkumori-msn.com:
+    domainPatterns:
+      - "||msn.com^"
+    rules:
+      - inst
+      - pfr
+      - li
+      - ignorejs
+      - cvid,~match-case
+      - ocid,~match-case
+  linkumori-x.com:
+    domainPatterns:
+      - "||x.com^"
+    rules:
+      - t,~match-case
+      - ref_src
+      - src
+      - cn,~match-case
+      - ref_url,~match-case
+      - s,~match-case
+      - refsrc
+      - /^(ref_?)?src=/
+      - "@@||x.com/i/redirect$removeparam"
+    exceptions:
+      - "||x.com^/i/redirect"
+  linkumori-twitter.com:
+    domainPatterns:
+      - "||twitter.com^"
+    rules:
+      - t,~match-case
+      - src
+      - cn,~match-case
+      - ref_url,~match-case
+      - s
+      - ref_src
+      - refsrc
+      - /^(ref_?)?src=/
+      - "@@||twitter.com/i/redirect$removeparam"
+    exceptions:
+      - "||twitter.com^/i/redirect"
+  linkumori-netflix.com:
+    domainPatterns:
+      - "||netflix.com^"
+    rules:
+      - tctx,~match-case
+      - al
+      - isLanguageFilter
+      - trackIdEpisode
+      - trackIdJaw
+      - trackIdTrailer
+      - LanguageFilter
+      - dpRightClick
+      - trackId,~match-case
+      - /^jb[a-z]*?=/
+  linkumori-duckduckgo.com:
+    domainPatterns:
+      - "||duckduckgo.com^"
+    rules:
+      - t
+      - natb
+  linkumori-fortune.com:
+    domainPatterns:
+      - "||fortune.com^"
+      - "||tcgplayer.com^"
+    rules:
+      - xid
+  linkumori-bestbuy:
+    domainPatterns:
+      - "||bestbuy.*^"
+      - "||shopping.google.com^"
+    rules:
+      - loc
+    exceptions:
+      - "||mail.google.com^/mail/u/"
+      - "||accounts.google.com^/o/oauth2/"
+      - "||accounts.google.com^/signin/oauth/"
+      - "|http*://docs.google.*/"
+      - "|http*://accounts.google.*/"
+      - "||chat.google.com^/videoplayback/"
+      - "||drive.google.com^/videoplayback/"
+      - "||google.*^/drive/"
+      - "||google.*^/upload/drive/"
+      - "||news.google.com*hl="
+      - "||google.*^/s?tbm=map*gs_*=."
+      - "||google.*^/complete/search/"
+      - "||google.*^/setprefs/"
+      - "||google.*^/searchbyimage/"
+      - "||google.*^/appsactivity/"
+      - "||google.*^/aclk^"
+      - "||google.*^/safebrowsing/*/"
+      - "||google.*^/safe-browsing/*/"
+      - "||myaccount.google.*^"
+      - "||accounts.google.*^"
+      - "|http*://books.google."
+  linkumori-baidu.com:
+    domainPatterns:
+      - "||baidu.com^"
+      - "||sina.com.cn^"
+    rules:
+      - tj
+  linkumori-404media.co:
+    domainPatterns:
+      - "||404media.co^"
+      - "||abebooks.com^"
+      - "||account.microsoft.com^"
+      - "||accounts.binance.com^"
+      - "||adobe.com^"
+      - "||akuankka.fi^"
+      - "||albiononline.com^"
+      - "||altcustoms.com^"
+      - "||app.blockfi.com^"
+      - "||arvopaperi.fi^"
+      - "||audible.*^"
+      - "||baidu.com^"
+      - "||bestbuy.com^"
+      - "||bing.com^"
+      - "||bitlox.com^"
+      - "||bitwarden.com^"
+      - "||blinkforhome.com^"
+      - "||blogit.fi^"
+      - "||bookdepository.com^"
+      - "||brave.com^"
+      - "||browserstack.com^"
+      - "||business.twitter.com^"
+      - "||buzzfeed.com^"
+      - "||buzzfeednews.com^"
+      - "||bybit.com^"
+      - "||catch.com.au^"
+      - "||cmjornal.pt^"
+      - "||codehs.com^"
+      - "||comixology.*^"
+      - "||coop.no^"
+      - "||daily.dev^"
+      - "||deal.no^"
+      - "||dell.com^"
+      - "||depot.dev^"
+      - "||digidip.net^"
+      - "||domains.ch^"
+      - "||droix.net^"
+      - "||emag.ro^"
+      - "||emsisoft.com^"
+      - "||eset.com^"
+      - "||etsy.com^"
+      - "||ettoday.net^"
+      - "||eventbrite.*^"
+      - "||expo.io^"
+      - "||fairphone.com^"
+      - "||fig.io^"
+      - "||foreca.*^"
+      - "||freebies.indiegala.com^"
+      - "||gallery.so^"
+      - "||geeksforgeeks.org^"
+      - "||gelocal.it^"
+      - "||github.io^"
+      - "||goodreads.com^"
+      - "||greenhouse.io^"
+      - "||hintaopas.fi^"
+      - "||hintaseuranta.fi^"
+      - "||hs.fi^"
+      - "||huffingtonpost.*^"
+      - "||idenati.com^"
+      - "||ikea.com^"
+      - "||ilsecoloxix.it^"
+      - "||iltapulu.fi^"
+      - "||imdb.com^"
+      - "||is.fi^"
+      - "||jasonsavard.com^"
+      - "||kauppalehti.fi^"
+      - "||kesaduuni.org^"
+      - "||kickstarter.com^"
+      - "||ku.fi^"
+      - "||lastampa.it^"
+      - "||lex.page^"
+      - "||limesonline.com^"
+      - "||mastermind.ac^"
+      - "||mediuutiset.fi^"
+      - "||megapornfreehd.com^"
+      - "||merrell.com^"
+      - "||mikrobitti.fi^"
+      - "||motouutiset.fi^"
+      - "||nebula.tv^"
+      - "||oikotie.fi^"
+      - "||omataloyhtio.fi^"
+      - "||proton.me^"
+      - "||protonvpn.com^"
+      - "||puutarha.net^"
+      - "||rakentaja.fi^"
+      - "||record.pt^"
+      - "||reddit.com^"
+      - "||reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad.onion^"
+      - "||remppatori.fi^"
+      - "||repubblica.it^"
+      - "||sahkovertailu.fi^"
+      - "||sanoma.fi^"
+      - "||scandinavianphoto.fi^"
+      - "||schibsted.fi^"
+      - "||semrush.com^"
+      - "||shein.com^"
+      - "||shodan.io^"
+      - "||shopping.google.*^"
+      - "||sketch.com^"
+      - "||snapchat.com^"
+      - "||spiegel.de^"
+      - "||sportskeeda.com^"
+      - "||storyhouseegmont.fi^"
+      - "||suomi24.fi^"
+      - "||talouselama.fi^"
+      - "||target.com^"
+      - "||tekniikkatalous.fi^"
+      - "||telsu.fi^"
+      - "||thedailybeast.com^"
+      - "||theregister.com^"
+      - "||tierlist.com^"
+      - "||tivi.fi^"
+      - "||tokenmetrics.com^"
+      - "||twitch.tv^"
+      - "||udemy.com^"
+      - "||umami.is^"
+      - "||uusisuomi.fi^"
+      - "||vultr.com^"
+      - "||webhallen.no^"
+      - "||wormhole.app^"
+      - "||yle.fi^"
+      - "||zappos.com^"
+      - "||zulily.com^"
+    referral:
+      - ref
+    exceptions:
+      - "||amazon.*^/gp/*redirector.html"
+      - "||amazon.*^/gp/*cart/ajax-update.html"
+      - "||amazon.*^/gp/*video/api/"
+      - "||amazon.*^/hz/reviews-render/ajax/"
+      - "||amazon.*^/message-us?"
+      - "||amazon.*^/s?"
+      - "||mail.google.com^/mail/u/"
+      - "||accounts.google.com^/o/oauth2/"
+      - "||accounts.google.com^/signin/oauth/"
+      - "|http*://docs.google.*/"
+      - "|http*://accounts.google.*/"
+      - "||chat.google.com^/videoplayback/"
+      - "||drive.google.com^/videoplayback/"
+      - "||google.*^/drive/"
+      - "||google.*^/upload/drive/"
+      - "||news.google.com*hl="
+      - "||google.*^/s?tbm=map*gs_*=."
+      - "||google.*^/complete/search/"
+      - "||google.*^/setprefs/"
+      - "||google.*^/searchbyimage/"
+      - "||google.*^/appsactivity/"
+      - "||google.*^/aclk^"
+      - "||google.*^/safebrowsing/*/"
+      - "||google.*^/safe-browsing/*/"
+      - "||myaccount.google.*^"
+      - "||accounts.google.*^"
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+      - "||amazon.*/message-us?"
+      - "||facebook.com^/login_alerts/"
+      - "||facebook.com^/ajax/"
+      - "||facebook.com^/should_add_browser/"
+      - "||facebook.com^/groups/member_bio/bio_dialog/"
+      - "||microsoft.com^/*research/redirect"
+      - "||github.com^"
+      - "||facebook.com^/*plugins/"
+      - "||facebook.com^/*ajax/"
+      - "||facebook.com^/dialog/share/"
+      - "||facebook.com^/dialog/send/"
+      - "||facebook.com^/photo.php?"
+      - "||facebook.com^/privacy/specific_audience_selector_dialog/"
+      - "||facebook.com^/photo/download/"
+      - "||twitter.com^/i/redirect"
+      - "||bing.*/WS/redirect/"
+      - "|http*://books.google."
+  linkumori-amazon-4:
+    domainPatterns:
+      - "||amazon.*^"
+      - "||facebook.*^"
+      - "||facebookwkhpilnemxj7asaniu7vnjjbiltxjqhye3mhbshg7kx5tfyd.onion^"
+      - "||woot.com^"
+    rules:
+      - ref
+    exceptions:
+      - "||amazon.*^/gp/*redirector.html"
+      - "||amazon.*^/gp/*cart/ajax-update.html"
+      - "||amazon.*^/gp/*video/api/"
+      - "||amazon.*^/hz/reviews-render/ajax/"
+      - "||amazon.*^/message-us?"
+      - "||amazon.*^/s?"
+      - "||mail.google.com^/mail/u/"
+      - "||accounts.google.com^/o/oauth2/"
+      - "||accounts.google.com^/signin/oauth/"
+      - "|http*://docs.google.*/"
+      - "|http*://accounts.google.*/"
+      - "||chat.google.com^/videoplayback/"
+      - "||drive.google.com^/videoplayback/"
+      - "||google.*^/drive/"
+      - "||google.*^/upload/drive/"
+      - "||news.google.com*hl="
+      - "||google.*^/s?tbm=map*gs_*=."
+      - "||google.*^/complete/search/"
+      - "||google.*^/setprefs/"
+      - "||google.*^/searchbyimage/"
+      - "||google.*^/appsactivity/"
+      - "||google.*^/aclk^"
+      - "||google.*^/safebrowsing/*/"
+      - "||google.*^/safe-browsing/*/"
+      - "||myaccount.google.*^"
+      - "||accounts.google.*^"
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+      - "||amazon.*/message-us?"
+      - "||facebook.com^/login_alerts/"
+      - "||facebook.com^/ajax/"
+      - "||facebook.com^/should_add_browser/"
+      - "||facebook.com^/groups/member_bio/bio_dialog/"
+      - "||microsoft.com^/*research/redirect"
+      - "||github.com^"
+      - "||facebook.com^/*plugins/"
+      - "||facebook.com^/*ajax/"
+      - "||facebook.com^/dialog/share/"
+      - "||facebook.com^/dialog/send/"
+      - "||facebook.com^/photo.php?"
+      - "||facebook.com^/privacy/specific_audience_selector_dialog/"
+      - "||facebook.com^/photo/download/"
+      - "||twitter.com^/i/redirect"
+      - "||bing.*/WS/redirect/"
+      - "|http*://books.google."
+  linkumori-clickbank.net:
+    domainPatterns:
+      - "||clickbank.net^"
+      - "||comixology.*^"
+      - "||gap.com^"
+      - "||gapcanada.ca^"
+      - "||mintmobile.com^"
+      - "||nhl.com^"
+      - "||zulily.com^"
+    rules:
+      - tid
+  linkumori-3cx.com:
+    domainPatterns:
+      - "||3cx.com^"
+      - "||adafruit.com^"
+      - "||ashford.com^"
+      - "||bluejeans.com^"
+      - "||bose.*^"
+      - "||brave.com^"
+      - "||buyzero.de^"
+      - "||cytron.io^"
+      - "||digikey.*^"
+      - "||elastix.org^"
+      - "||engadget.com^"
+      - "||hallmark.com^"
+      - "||hinta.fi^"
+      - "||investors.com^"
+      - "||kennethcole.com^"
+      - "||kipling-usa.com^"
+      - "||kubii.*^"
+      - "||melopero.com^"
+      - "||mozilla.org^"
+      - "||msn.com^"
+      - "||neeva.com^"
+      - "||newbalance.com^"
+      - "||nexo.io^"
+      - "||officestationery.co.uk^"
+      - "||okdo.com^"
+      - "||raspipc.es^"
+      - "||reichelt.*^"
+      - "||tandfonline.com^"
+      - "||thepihut.com^"
+      - "||thunderbird.net^"
+      - "||tiendatec.es^"
+      - "||tokopedia.com^"
+      - "||tumblr.com^"
+      - "||twitter.com^"
+      - "||udemy.com^"
+      - "||viking-direct.co.uk^"
+      - "||webmd.com^"
+      - "||welectron.com^"
+      - "||wondershare.*^"
+      - "||wuzhuiso.com^"
+      - "||x.com^"
+      - "||yahoo.com^"
+    rules:
+      - src
+    exceptions:
+      - "||twitter.com^/i/redirect"
+      - "||x.com^/i/redirect"
+      - "||mozilla.org^/api"
+  linkumori-barrons.com:
+    domainPatterns:
+      - "||barrons.com^"
+      - "||dowjones.com^"
+      - "||fnlondon.com^"
+      - "||mansionglobal.com^"
+      - "||marketwatch.com^"
+      - "||penews.com^"
+    rules:
+      - mod
+  linkumori-anrdoezrs.net:
+    domainPatterns:
+      - "||anrdoezrs.net^"
+      - "||dpbolvw.net^"
+      - "||gamereactor.*^"
+      - "||gopjn.com^"
+      - "||jdoqocy.com^"
+      - "||kqzyfj.com^"
+      - "||pepperjamnetwork.com^"
+      - "||tkqlhce.com^"
+    rules:
+      - sid
+  linkumori-apkpure.com:
+    domainPatterns:
+      - "||apkpure.com^"
+      - "||app.snyk.io^"
+      - "||bandcamp.com^"
+      - "||browserling.com^"
+      - "||duckduckgo.com^"
+      - "||duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion^"
+      - "||ettoday.net^"
+      - "||indiatimes.com^"
+      - "||jetbrains.com^"
+      - "||landevei.no^"
+      - "||luisaviaroma.com^"
+      - "||nextdns.io^"
+      - "||onlinepngtools.com^"
+      - "||sogou.com^"
+      - "||store.hbr.org^"
+      - "||tvtropes.org^"
+      - "||yandex.com^"
+      - "||m.baidu.com^"
+      - "||lidea.today^"
+    rules:
+      - from
+  linkumori-bindright.com:
+    domainPatterns:
+      - "||bindright.com^"
+      - "||lendgo.com^"
+      - "||reddit.app.link^"
+    rules:
+      - keyword
+  linkumori-go.redirectingat.com:
+    domainPatterns:
+      - "||go.redirectingat.com^"
+      - "||go.skimlinks.com^"
+      - "||go.skimresources.com^"
+      - "||karkkainen.com^"
+    rules:
+      - id
+  linkumori-catch.com.au:
+    domainPatterns:
+      - "||catch.com.au^"
+      - "||surfshark.com^"
+    rules:
+      - offer_id
+  linkumori-aws:
+    domainPatterns:
+      - "||aws^"
+      - "||aws.amazon.com^"
+      - "||linkedin.com^"
+      - "||lnkd.in^"
+      - "||splashthat.com^"
+      - "||xkcd.com^"
+    rules:
+      - trk
+    exceptions:
+      - "||amazon.*^/gp/*redirector.html"
+      - "||amazon.*^/gp/*cart/ajax-update.html"
+      - "||amazon.*^/gp/*video/api/"
+      - "||amazon.*^/hz/reviews-render/ajax/"
+      - "||amazon.*^/message-us?"
+      - "||amazon.*^/s?"
+      - "||amazon.*/message-us?"
+  linkumori-amazon:
+    domainPatterns:
+      - "||amazon.*^"
+    rules:
+      - pldnSite
+      - newts
+      - "*entries*"
+      - returnFromLogin
+      - "*Version*"
+      - /^p[fd]_rd_[a-z]*=/
+      - qid,~match-case
+      - /^srs?=/
+      - /^__mk_[a-z]{1,3}_[a-z]{1,3}=/i
+      - spIA,~match-case
+      - ms3_c,~match-case
+      - /^[a-z%0-9]*ie=/
+      - refRID,~match-case
+      - /^colii?d=/
+      - /^adId=/
+      - qualifier,~match-case
+      - _encoding,~match-case
+      - smid,~match-case
+      - field-lbr_brands_browse-bin,~match-case
+      - /^ref_?=/
+      - th,~match-case
+      - sprefix,~match-case
+      - crid,~match-case
+      - keywords,~match-case
+      - /^cv_ct_[a-z]+=/
+      - linkCode,~match-case
+      - creativeASIN,~match-case
+      - ascsubtag,~match-case
+      - aaxitk,~match-case
+      - hsa_cr_id,~match-case
+      - /^sb-ci-[a-z]+=/
+      - dchild,~match-case
+      - camp,~match-case
+      - creative,~match-case
+      - content-id,~match-case
+      - dib,~match-case
+      - dib_tag,~match-case
+      - social_share,~match-case
+      - starsLeft,~match-case
+      - skipTwisterOG,~match-case
+      - "||amazon.*/s?$removeparam=/^p[fd]_rd_[a-z]*=/"
+      - "||amazon.*/s?$removeparam=qid"
+      - "||amazon.*/s?$removeparam=/^srs?=/"
+      - "||amazon.*/s?$removeparam=/^__mk_[a-z]{1,3}_[a-z]{1,3}=/i"
+      - "||amazon.*/s?$removeparam=spIA"
+      - "||amazon.*/s?$removeparam=ms3_c"
+      - "||amazon.*/s?$removeparam=/^[a-z%0-9]*ie=/"
+      - "||amazon.*/s?$removeparam=refRID"
+      - "||amazon.*/s?$removeparam=/^colii?d=/"
+      - "||amazon.*/s?$removeparam=/^adId=/"
+      - "||amazon.*/s?$removeparam=qualifier"
+      - "||amazon.*/s?$removeparam=_encoding"
+      - "||amazon.*/s?$removeparam=smid"
+      - "||amazon.*/s?$removeparam=field-lbr_brands_browse-bin"
+      - "||amazon.*/s?$removeparam=/^ref_?=/"
+      - "||amazon.*/s?$removeparam=th"
+      - "||amazon.*/s?$removeparam=sprefix"
+      - "||amazon.*/s?$removeparam=crid"
+      - "||amazon.*/s?$removeparam=/^cv_ct_[a-z]+=/"
+      - "||amazon.*/s?$removeparam=linkCode"
+      - "||amazon.*/s?$removeparam=creativeASIN"
+      - "||amazon.*/s?$removeparam=ascsubtag"
+      - "||amazon.*/s?$removeparam=aaxitk"
+      - "||amazon.*/s?$removeparam=hsa_cr_id"
+      - "||amazon.*/s?$removeparam=/^sb-ci-[a-z]+=/"
+      - "||amazon.*/s?$removeparam=dchild"
+      - "||amazon.*/s?$removeparam=camp"
+      - "||amazon.*/s?$removeparam=creative"
+      - "@@||amazon.*/message-us?$removeparam"
+    referral:
+      - tag,~match-case
+    rawRules:
+      - '(?<=^[^?#]*)\/ref=[^\/?#]*'
+    exceptions:
+      - "||amazon.*^/gp/*redirector.html"
+      - "||amazon.*^/gp/*cart/ajax-update.html"
+      - "||amazon.*^/gp/*video/api/"
+      - "||amazon.*^/hz/reviews-render/ajax/"
+      - "||amazon.*^/message-us?"
+      - "||amazon.*^/s?"
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+      - "||amazon.*/message-us?"
+  linkumori-aboutamazon.com:
+    domainPatterns:
+      - "||aboutamazon.com^"
+      - "||amazon.*^"
+      - "||amzn.to^"
+    rules:
+      - /^asc_.*$/
+    exceptions:
+      - "||amazon.*^/gp/*redirector.html"
+      - "||amazon.*^/gp/*cart/ajax-update.html"
+      - "||amazon.*^/gp/*video/api/"
+      - "||amazon.*^/hz/reviews-render/ajax/"
+      - "||amazon.*^/message-us?"
+      - "||amazon.*^/s?"
+      - "||amazon.*/message-us?"
+  linkumori-bing.com-2:
+    domainPatterns:
+      - "||bing.com^"
+      - "||qvc.com^"
+      - "||startpage.com^"
+    rules:
+      - sc
+    exceptions:
+      - "||bing.*/WS/redirect/"
+  linkumori-aliexpress-2:
+    domainPatterns:
+      - "||aliexpress.*^"
+      - "||bing.com^"
+    rules:
+      - sk
+    exceptions:
+      - "||login.aliexpress.us^"
+      - "||bing.*/WS/redirect/"
+  linkumori-facebook:
+    domainPatterns:
+      - "||facebook.*^"
+      - "||facebookwkhpilnemxj7asaniu7vnjjbiltxjqhye3mhbshg7kx5tfyd.onion^"
+      - "||messenger.com^"
+    rules:
+      - /^pn_.*$/
+      - lst
+      - /^zero_.*$/
+      - referral_story_type
+      - referral_code
+      - /^hc_.*$/
+      - Medium
+    exceptions:
+      - "||facebook.com^/login_alerts/"
+      - "||facebook.com^/ajax/"
+      - "||facebook.com^/should_add_browser/"
+      - "||facebook.com^/groups/member_bio/bio_dialog/"
+      - "||facebook.com^/*plugins/"
+      - "||facebook.com^/*ajax/"
+      - "||facebook.com^/dialog/share/"
+      - "||facebook.com^/dialog/send/"
+      - "||facebook.com^/photo.php?"
+      - "||facebook.com^/privacy/specific_audience_selector_dialog/"
+      - "||facebook.com^/photo/download/"
+  linkumori-facebook-2:
+    domainPatterns:
+      - "||facebook.*^"
+      - "||facebookwkhpilnemxj7asaniu7vnjjbiltxjqhye3mhbshg7kx5tfyd.onion^"
+    rules:
+      - paipv
+      - entrypoint
+      - store_visit_source
+    exceptions:
+      - "||facebook.com^/login_alerts/"
+      - "||facebook.com^/ajax/"
+      - "||facebook.com^/should_add_browser/"
+      - "||facebook.com^/groups/member_bio/bio_dialog/"
+      - "||facebook.com^/*plugins/"
+      - "||facebook.com^/*ajax/"
+      - "||facebook.com^/dialog/share/"
+      - "||facebook.com^/dialog/send/"
+      - "||facebook.com^/photo.php?"
+      - "||facebook.com^/privacy/specific_audience_selector_dialog/"
+      - "||facebook.com^/photo/download/"
+  linkumori-ipv6.google.com:
+    domainPatterns:
+      - "||ipv6.google.com^"
+      - "||www.google.*^"
+    rules:
+      - aqs
+      - /^udm=$/
+      - btnG
+      - iflsig
+      - uact
+    exceptions:
+      - "||mail.google.com^/mail/u/"
+      - "||accounts.google.com^/o/oauth2/"
+      - "||accounts.google.com^/signin/oauth/"
+      - "|http*://docs.google.*/"
+      - "|http*://accounts.google.*/"
+      - "||chat.google.com^/videoplayback/"
+      - "||drive.google.com^/videoplayback/"
+      - "||google.*^/drive/"
+      - "||google.*^/upload/drive/"
+      - "||news.google.com*hl="
+      - "||google.*^/s?tbm=map*gs_*=."
+      - "||google.*^/complete/search/"
+      - "||google.*^/setprefs/"
+      - "||google.*^/searchbyimage/"
+      - "||google.*^/appsactivity/"
+      - "||google.*^/aclk^"
+      - "||google.*^/safebrowsing/*/"
+      - "||google.*^/safe-browsing/*/"
+      - "||myaccount.google.*^"
+      - "||accounts.google.*^"
+      - "|http*://books.google."
+  linkumori-open.spotify.com:
+    domainPatterns:
+      - "||open.spotify.com^"
+      - "||soundcloud.com^"
+      - "||zappos.com^"
+    rules:
+      - si
+  linkumori-spotify.com-2:
+    domainPatterns:
+      - "||spotify.com^"
+      - "||tv2.no^"
+      - "||yubo.live^"
+    rules:
+      - referral
+  linkumori-alibaba.com:
+    domainPatterns:
+      - "||alibaba.com^"
+    rules:
+      - cardId
+      - categoryIds
+  linkumori-music.apple:
+    domainPatterns:
+      - "||music.apple.*^"
+      - "||tiktok.com^"
+    rules:
+      - app
+  linkumori-announcements.bybit.com:
+    domainPatterns:
+      - "||announcements.bybit.com^"
+      - "||appsflyer.com^"
+      - "||farfetch.com^"
+      - "||glami.cz^"
+      - "||hepsiburada.com^"
+      - "||instabox.io^"
+      - "||norton.com^"
+      - "||onelink.me^"
+      - "||shopee.*^"
+      - "||tiktok.com^"
+      - "||redirect.appmetrica.yandex.com^"
+    rules:
+      - c
+  linkumori-6pm.com:
+    domainPatterns:
+      - "||6pm.com^"
+      - "||amazon.*^"
+      - "||audible.*^"
+      - "||imdb.com^"
+      - "||shopbop.com^"
+      - "||zappos.com^"
+    rules:
+      - /^pf_rd_.*$/
+    exceptions:
+      - "||amazon.*^/gp/*redirector.html"
+      - "||amazon.*^/gp/*cart/ajax-update.html"
+      - "||amazon.*^/gp/*video/api/"
+      - "||amazon.*^/hz/reviews-render/ajax/"
+      - "||amazon.*^/message-us?"
+      - "||amazon.*^/s?"
+      - "||amazon.*/message-us?"
+  linkumori-evga.com:
+    domainPatterns:
+      - "||evga.com^"
+      - "||facebook.*^"
+      - "||facebookwkhpilnemxj7asaniu7vnjjbiltxjqhye3mhbshg7kx5tfyd.onion^"
+      - "||messenger.com^"
+    rules:
+      - Source
+    exceptions:
+      - "||facebook.com^/login_alerts/"
+      - "||facebook.com^/ajax/"
+      - "||facebook.com^/should_add_browser/"
+      - "||facebook.com^/groups/member_bio/bio_dialog/"
+      - "||facebook.com^/*plugins/"
+      - "||facebook.com^/*ajax/"
+      - "||facebook.com^/dialog/share/"
+      - "||facebook.com^/dialog/send/"
+      - "||facebook.com^/photo.php?"
+      - "||facebook.com^/privacy/specific_audience_selector_dialog/"
+      - "||facebook.com^/photo/download/"
+  linkumori-mp.weixin.qq.com:
+    domainPatterns:
+      - "||mp.weixin.qq.com^"
+      - "||us.norton.com^"
+    rules:
+      - version
+  linkumori-banggood.com:
+    domainPatterns:
+      - "||banggood.com^"
+      - "||bstn.com^"
+      - "||sogou.com^"
+    rules:
+      - p
+  linkumori-amazon-2:
+    domainPatterns:
+      - "||amazon.*^"
+      - "||cbsnews.*^"
+      - "||disneyplus.com^"
+      - "||espn.*^"
+      - "||sporza.be^"
+    rules:
+      - linkId
+    exceptions:
+      - "||amazon.*^/gp/*redirector.html"
+      - "||amazon.*^/gp/*cart/ajax-update.html"
+      - "||amazon.*^/gp/*video/api/"
+      - "||amazon.*^/hz/reviews-render/ajax/"
+      - "||amazon.*^/message-us?"
+      - "||amazon.*^/s?"
+      - "||amazon.*/message-us?"
+  linkumori-netflix.com-2:
+    domainPatterns:
+      - "||netflix.com^"
+      - "||tokopedia.com^"
+    rules:
+      - trkid
+  linkumori-baidu.com-2:
+    domainPatterns:
+      - "||baidu.com^"
+      - "||hclips.com^"
+      - "||search.yahoo.com^"
+      - "||thegay.com^"
+      - "||todayonline.com^"
+    rules:
+      - fr
+  linkumori-hammacher.com:
+    domainPatterns:
+      - "||hammacher.com^"
+      - "||hclips.com^"
+      - "||thegay.com^"
+      - "||upornia.com^"
+    rules:
+      - promo
+  linkumori-bloomberg.com:
+    domainPatterns:
+      - "||bloomberg.com^"
+      - "||go.redirectingat.com^"
+      - "||go.skimlinks.com^"
+      - "||go.skimresources.com^"
+    rules:
+      - sref
+  linkumori-metaffiliation.com:
+    domainPatterns:
+      - "||metaffiliation.com^"
+    rules:
+      - argsite
+  linkumori-avantlink.com:
+    domainPatterns:
+      - "||avantlink.com^"
+    rules:
+      - ctc
+  linkumori-123inkjets.com:
+    domainPatterns:
+      - "||123inkjets.com^"
+      - "||appsflyer.com^"
+      - "||bergfreunde.*^"
+      - "||bybit.com^"
+      - "||dobrytextil.cz^"
+      - "||farfetch.com^"
+      - "||fifa.com^"
+      - "||glami.cz^"
+      - "||hepsiburada.com^"
+      - "||neeva.com^"
+      - "||onelink.me^"
+      - "||play.google.com^"
+      - "||samsclub.com^"
+      - "||shopee.*^"
+      - "||th.bing.com^"
+      - "||tiktok.com^"
+    rules:
+      - pid
+    exceptions:
+      - "||mail.google.com^/mail/u/"
+      - "||accounts.google.com^/o/oauth2/"
+      - "||accounts.google.com^/signin/oauth/"
+      - "|http*://docs.google.*/"
+      - "|http*://accounts.google.*/"
+      - "||chat.google.com^/videoplayback/"
+      - "||drive.google.com^/videoplayback/"
+      - "||google.*^/drive/"
+      - "||google.*^/upload/drive/"
+      - "||news.google.com*hl="
+      - "||google.*^/s?tbm=map*gs_*=."
+      - "||google.*^/complete/search/"
+      - "||google.*^/setprefs/"
+      - "||google.*^/searchbyimage/"
+      - "||google.*^/appsactivity/"
+      - "||google.*^/aclk^"
+      - "||google.*^/safebrowsing/*/"
+      - "||google.*^/safe-browsing/*/"
+      - "||myaccount.google.*^"
+      - "||accounts.google.*^"
+      - "||bing.*/WS/redirect/"
+      - "|http*://books.google."
+  linkumori-admitad.com:
+    domainPatterns:
+      - "||admitad.com^"
+      - "||mintmobile.com^"
+      - "||secretlab.*^"
+      - "||webmasterplan.com^"
+    rules:
+      - subid
+  linkumori-affiliatefuture.com:
+    domainPatterns:
+      - "||affiliatefuture.com^"
+      - "||facebook.*^"
+      - "||facebookwkhpilnemxj7asaniu7vnjjbiltxjqhye3mhbshg7kx5tfyd.onion^"
+      - "||gtomega.*^"
+      - "||malwarebytes.com^"
+      - "||messenger.com^"
+    rules:
+      - tracking
+    exceptions:
+      - "||facebook.com^/login_alerts/"
+      - "||facebook.com^/ajax/"
+      - "||facebook.com^/should_add_browser/"
+      - "||facebook.com^/groups/member_bio/bio_dialog/"
+      - "||facebook.com^/*plugins/"
+      - "||facebook.com^/*ajax/"
+      - "||facebook.com^/dialog/share/"
+      - "||facebook.com^/dialog/send/"
+      - "||facebook.com^/photo.php?"
+      - "||facebook.com^/privacy/specific_audience_selector_dialog/"
+      - "||facebook.com^/photo/download/"
+  linkumori-ds1.nl:
+    domainPatterns:
+      - "||ds1.nl^"
+    rules:
+      - ws
+  linkumori-linksynergy.com:
+    domainPatterns:
+      - "||linksynergy.com^"
+      - "||shop-links.co^"
+    rules:
+      - u1
+  linkumori-shop-links.co:
+    domainPatterns:
+      - "||shop-links.co^"
+    rules:
+      - article_url
+      - article_name
+  linkumori-alibi.fi:
+    domainPatterns:
+      - "||alibi.fi^"
+      - "||anna.fi^"
+      - "||eralehti.fi^"
+      - "||hymy.fi^"
+      - "||kaksplus.fi^"
+      - "||kotiliesi.fi^"
+      - "||rakennusmaailma.fi^"
+      - "||seura.fi^"
+      - "||tekniikanmaailma.fi^"
+    rules:
+      - /^shared.*$/
+  linkumori-adtraction.com:
+    domainPatterns:
+      - "||adtraction.com^"
+      - "||fernerjacobsen.no^"
+      - "||microsoft.com^"
+      - "||tradedoubler.com^"
+      - "||webhallen.com^"
+      - "||xbox.com^"
+    rules:
+      - epi
+    exceptions:
+      - "||microsoft.com^/*research/redirect"
+  linkumori-tradedoubler.com:
+    domainPatterns:
+      - "||tradedoubler.com^"
+    rules:
+      - epi2
+  linkumori-hs.fi-2:
+    domainPatterns:
+      - "||hs.fi^"
+      - "||oerproject.com^"
+    rules:
+      - share
+  linkumori-loistoristeilyt.fi:
+    domainPatterns:
+      - "||loistoristeilyt.fi^"
+    rules:
+      - agency
+  linkumori-nytimes.com-2:
+    domainPatterns:
+      - "||nytimes.com^"
+      - "||nytimesn7cgmftshazwhfgzm37qxb44r64ytbb2dj3x62d2lljsciiyd.onion^"
+    rules:
+      - name
+      - regi_id
+      - te
+      - instance_id
+      - block
+      - alpha
+      - action
+      - variant
+      - surface
+      - nl
+      - impression_id
+      - region
+      - pool
+      - segment_id
+      - req_id
+      - searchResultPosition
+      - fellback
+      - index
+      - rank
+      - shadow_vec_sim
+      - user_id
+  linkumori-al.to:
+    domainPatterns:
+      - "||al.to^"
+      - "||baidu.com^"
+      - "||combat.pl^"
+      - "||x-kom.pl^"
+    rules:
+      - ts
+  linkumori-al.to-2:
+    domainPatterns:
+      - "||al.to^"
+      - "||combat.pl^"
+      - "||x-kom.pl^"
+    rules:
+      - token
+  linkumori-bodenusa.com:
+    domainPatterns:
+      - "||bodenusa.com^"
+    rules:
+      - /^tc_.*$/
+  linkumori-bloomingdales.com:
+    domainPatterns:
+      - "||bloomingdales.com^"
+    rules:
+      - ranLinkTypeID
+      - ranLinkID
+      - m_sc
+      - ransiteID
+      - ranPublisherID
+  linkumori-columbia.com:
+    domainPatterns:
+      - "||columbia.com^"
+      - "||columbiasportswear.*^"
+      - "||sorel.com^"
+    rules:
+      - nid
+  linkumori-alldebrid.fr:
+    domainPatterns:
+      - "||alldebrid.fr^"
+      - "||columbia.com^"
+      - "||entradas.com^"
+      - "||links.e.malwarebytes.com^"
+      - "||sorel.com^"
+      - "||tomtop.com^"
+    rules:
+      - uid
+  linkumori-barrons.com-2:
+    domainPatterns:
+      - "||barrons.com^"
+    rules:
+      - refsec
+  linkumori-mansionglobal.com:
+    domainPatterns:
+      - "||mansionglobal.com^"
+      - "||marketwatch.com^"
+      - "||wsj.com^"
+    rules:
+      - reflink
+  linkumori-cnn.com:
+    domainPatterns:
+      - "||cnn.com^"
+    rules:
+      - iid
+      - hpt
+  linkumori-avito.ma:
+    domainPatterns:
+      - "||avito.ma^"
+      - "||avito.ru^"
+      - "||fiverr.com^"
+      - "||imdb.com^"
+      - "||spotify.com^"
+    rules:
+      - context
+  linkumori-nytimes.com-3:
+    domainPatterns:
+      - "||nytimes.com^"
+      - "||nytimesn7cgmftshazwhfgzm37qxb44r64ytbb2dj3x62d2lljsciiyd.onion^"
+      - "||scmp.com^"
+    rules:
+      - module
+      - pgtype
+  linkumori-nextdoor.com:
+    domainPatterns:
+      - "||nextdoor.com^"
+      - "||nytimes.com^"
+      - "||nytimesn7cgmftshazwhfgzm37qxb44r64ytbb2dj3x62d2lljsciiyd.onion^"
+      - "||store.thesims3.com^"
+    rules:
+      - section
+  linkumori-argos.co.uk-2:
+    domainPatterns:
+      - "||argos.co.uk^"
+      - "||habitat.co.uk^"
+      - "||support.github.com^"
+      - "||tv2.no^"
+    rules:
+      - tag
+    exceptions:
+      - "||support.steampowered.com^"
+      - "||github.com^"
+  linkumori-t-mobile.com:
+    domainPatterns:
+      - "||t-mobile.com^"
+      - "||udemy.com^"
+    rules:
+      - publisher_id
+  linkumori-1sol.io:
+    domainPatterns:
+      - "||1sol.io^"
+      - "||bybit.com^"
+      - "||coinpanel.com^"
+      - "||deepdiscount.com^"
+      - "||discord.*^"
+      - "||docs.google.com^"
+      - "||docsend.com^"
+      - "||eonline.com^"
+      - "||eventbrite.*^"
+      - "||forms.gle^"
+      - "||gleam.io^"
+      - "||goodcrypto.app^"
+      - "||instagram.com^"
+      - "||kasta.io^"
+      - "||ngx.me^"
+      - "||outnorth.fi^"
+      - "||runnode.com^"
+      - "||t.me^"
+      - "||twitter.com^"
+      - "||x.com^"
+      - "||xd.wayin.com^"
+      - "||youtube.com^"
+    rules:
+      - medium
+    exceptions:
+      - "||mail.google.com^/mail/u/"
+      - "||accounts.google.com^/o/oauth2/"
+      - "||accounts.google.com^/signin/oauth/"
+      - "|http*://docs.google.*/"
+      - "|http*://accounts.google.*/"
+      - "||chat.google.com^/videoplayback/"
+      - "||drive.google.com^/videoplayback/"
+      - "||google.*^/drive/"
+      - "||google.*^/upload/drive/"
+      - "||news.google.com*hl="
+      - "||google.*^/s?tbm=map*gs_*=."
+      - "||google.*^/complete/search/"
+      - "||google.*^/setprefs/"
+      - "||google.*^/searchbyimage/"
+      - "||google.*^/appsactivity/"
+      - "||google.*^/aclk^"
+      - "||google.*^/safebrowsing/*/"
+      - "||google.*^/safe-browsing/*/"
+      - "||myaccount.google.*^"
+      - "||accounts.google.*^"
+      - "||youtube.com^/signin?"
+      - "||twitter.com^/i/redirect"
+      - "||x.com^/i/redirect"
+      - "|http*://books.google."
+  linkumori-cnet:
+    domainPatterns:
+      - "||cnet.*^"
+      - "||gamespot.com^"
+    rules:
+      - UniqueID
+      - ServiceType
+      - PostType
+      - TheTime
+  linkumori-24hshop.fi:
+    domainPatterns:
+      - "||24hshop.fi^"
+      - "||adlibris.com^"
+      - "||ask.com^"
+      - "||askmoney.com^"
+      - "||bloglines.com^"
+      - "||consumersearch.com^"
+      - "||data-systems.fi^"
+      - "||directhit.com^"
+      - "||e-ville.com^"
+      - "||faqtoids.com^"
+      - "||findthedish.com^"
+      - "||informationvine.com^"
+      - "||internetcorkboard.com^"
+      - "||life123.com^"
+      - "||moosejaw.com^"
+      - "||multitronic.fi^"
+      - "||ocado.com^"
+      - "||ohdeal.com^"
+      - "||questionsanswered.net^"
+      - "||reference.com^"
+      - "||scandinavianphoto.fi^"
+      - "||shop411.com^"
+      - "||shopping.net^"
+      - "||simpli.com^"
+      - "||smarter.com^"
+      - "||swamp.fi^"
+      - "||symptomfind.com^"
+    rules:
+      - ad
+  linkumori-24hshop.fi-2:
+    domainPatterns:
+      - "||24hshop.fi^"
+      - "||adlibris.com^"
+      - "||data-systems.fi^"
+      - "||e-ville.com^"
+      - "||scandinavianphoto.fi^"
+      - "||swamp.fi^"
+    rules:
+      - ad_prodid
+      - ad_src
+      - ad_content
+  linkumori-batteryupgrade:
+    domainPatterns:
+      - "||batteryupgrade.*^"
+      - "||dustdeal.nl^"
+    rules:
+      - tracker
+  linkumori-reddit.com-2:
+    domainPatterns:
+      - "||reddit.com^"
+      - "||reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad.onion^"
+    rules:
+      - $3p
+      - ved
+      - post_index
+      - $deep_link
+      - correlation_id
+  linkumori-bbc:
+    domainPatterns:
+      - "||bbc.*^"
+      - "||cardif.fr^"
+    rules:
+      - at_medium
+  linkumori-cdn.ampproject.org:
+    domainPatterns:
+      - "||cdn.ampproject.org^"
+      - "||gstatic.com^"
+    rules:
+      - usqp
+  linkumori-expedia.com:
+    domainPatterns:
+      - "||expedia.com^"
+      - "||intuit.com^"
+      - "||tunnelbear.com^"
+    rules:
+      - ref_id
+  linkumori-gamestop.com:
+    domainPatterns:
+      - "||gamestop.com^"
+      - "||verizon.com^"
+    rules:
+      - sourceID
+  linkumori-aws-2:
+    domainPatterns:
+      - "||aws^"
+      - "||columbiasportswear.*^"
+    rules:
+      - did
+  linkumori-hotels.com:
+    domainPatterns:
+      - "||hotels.com^"
+      - "||udemy.com^"
+    rules:
+      - kw
+  linkumori-burpee.com:
+    domainPatterns:
+      - "||burpee.com^"
+      - "||chegg.com^"
+      - "||express.com^"
+      - "||farmandfleet.com^"
+      - "||marvel.com^"
+      - "||mcafee.com^"
+      - "||media-cdn.costco.ca^"
+      - "||media-cdn.costco.com^"
+      - "||overstock.com^"
+      - "||pepboys.com^"
+      - "||puritan.com^"
+      - "||rosettastone.com^"
+      - "||samsung.com^"
+      - "||shutterfly.com^"
+      - "||staples.com^"
+      - "||teleflora.com^"
+      - "||ulta.com^"
+      - "||virginatlantic.com^"
+      - "||vrbo.com^"
+      - "||walgreens.com^"
+    rules:
+      - CID
+  linkumori-autoanything.com:
+    domainPatterns:
+      - "||autoanything.com^"
+    rules:
+      - DZID
+      - kc
+  linkumori-1800getlens.com:
+    domainPatterns:
+      - "||1800getlens.com^"
+      - "||ae.com^"
+      - "||allmodern.com^"
+      - "||applevacations.com^"
+      - "||ashford.com^"
+      - "||autoanything.com^"
+      - "||autodesk.com^"
+      - "||bedbathandbeyond.com^"
+      - "||booksamillion.com^"
+      - "||boscovs.com^"
+      - "||buschgardens.com^"
+      - "||cheapcaribbean.com^"
+      - "||chicos.com^"
+      - "||choicehotels.com^"
+      - "||dermstore.com^"
+      - "||ecampus.com^"
+      - "||expedia.com^"
+      - "||express.com^"
+      - "||factoryoutletstore.com^"
+      - "||farmandfleet.com^"
+      - "||hammacher.com^"
+      - "||hawaiianairlines.com^"
+      - "||intuit.com^"
+      - "||jockey.com^"
+      - "||kennethcole.com^"
+      - "||landsend.com^"
+      - "||lenovo.com^"
+      - "||lens.com^"
+      - "||mcafee.com^"
+      - "||media-cdn.costco.ca^"
+      - "||media-cdn.costco.com^"
+      - "||overstock.com^"
+      - "||perfumania.com^"
+      - "||samsung.com^"
+      - "||sears.com^"
+      - "||sierra.com^"
+      - "||soma.com^"
+      - "||staples.com^"
+      - "||teleflora.com^"
+      - "||ulta.com^"
+      - "||verizon.com^"
+      - "||virginatlantic.com^"
+      - "||vistaprint.com^"
+      - "||walgreens.com^"
+      - "||wayfair.com^"
+      - "||whitehouseblackmarket.com^"
+      - "||wwe.com^"
+      - "||yahoo.com^"
+      - "||zchocolat.com^"
+    rules:
+      - PID
+  linkumori-ae.com:
+    domainPatterns:
+      - "||ae.com^"
+      - "||anntaylor.com^"
+      - "||applevacations.com^"
+      - "||ashford.com^"
+      - "||autodesk.com^"
+      - "||bedbathandbeyond.com^"
+      - "||bhphotovideo.com^"
+      - "||booksamillion.com^"
+      - "||cheapcaribbean.com^"
+      - "||chegg.com^"
+      - "||chggtrx.com^"
+      - "||ecampus.com^"
+      - "||expedia.com^"
+      - "||express.com^"
+      - "||intuit.com^"
+      - "||jockey.com^"
+      - "||loft.com^"
+      - "||mcafee.com^"
+      - "||norton.com^"
+      - "||overstock.com^"
+      - "||perfumania.com^"
+      - "||samsung.com^"
+      - "||sierra.com^"
+      - "||staples.com^"
+      - "||taskrabbit.com^"
+      - "||teleflora.com^"
+      - "||verizon.com^"
+      - "||vistaprint.com^"
+      - "||walgreens.com^"
+      - "||wwe.com^"
+      - "||yahoo.com^"
+      - "||zchocolat.com^"
+      - "||zulily.com^"
+    rules:
+      - SID
+  linkumori-ancestry:
+    domainPatterns:
+      - "||ancestry.*^"
+      - "||wolfram.com^"
+      - "||wolframalpha.com^"
+    rules:
+      - adref
+  linkumori-lenovo.com:
+    domainPatterns:
+      - "||lenovo.com^"
+    rules:
+      - acid
+      - cid
+      - orgRef
+  linkumori-adguard-dns.com:
+    domainPatterns:
+      - "||adguard-dns.com^"
+      - "||adguard-vpn.com^"
+      - "||adguard.com^"
+      - "||brownells.*^"
+      - "||cafago.com^"
+      - "||get.protonmail.com^"
+      - "||get.protonvpn.com^"
+      - "||tomtop.com^"
+      - "||viator.com^"
+      - "||wevpn.com^"
+    rules:
+      - aid
+  linkumori-amazon-3:
+    domainPatterns:
+      - "||amazon.*^"
+      - "||calvinklein.*^"
+      - "||dickssportinggoods.com^"
+      - "||dockers.com^"
+      - "||dressbarn.com^"
+      - "||lanebryant.com^"
+      - "||levi.com^"
+      - "||maurices.com^"
+      - "||worldmarket.com^"
+      - "||xg4ken.com^"
+    rules:
+      - camp
+    exceptions:
+      - "||amazon.*^/gp/*redirector.html"
+      - "||amazon.*^/gp/*cart/ajax-update.html"
+      - "||amazon.*^/gp/*video/api/"
+      - "||amazon.*^/hz/reviews-render/ajax/"
+      - "||amazon.*^/message-us?"
+      - "||amazon.*^/s?"
+      - "||amazon.*/message-us?"
+  linkumori-asos.com:
+    domainPatterns:
+      - "||asos.com^"
+    rules:
+      - channelref
+      - ctaref
+  linkumori-agentprovocateur.com:
+    domainPatterns:
+      - "||agentprovocateur.com^"
+      - "||bestbuy.com^"
+      - "||brooksbrothers.com^"
+      - "||cbc.ca^"
+      - "||hulu.com^"
+    rules:
+      - cmp
+  linkumori-converse.com:
+    domainPatterns:
+      - "||converse.com^"
+      - "||duckduckgo.com^"
+      - "||duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion^"
+      - "||nextdoor.com^"
+      - "||nike.com^"
+    rules:
+      - cp
+  linkumori-4wheelparts.com:
+    domainPatterns:
+      - "||4wheelparts.com^"
+    rules:
+      - ecmp
+  linkumori-bloomingdales.com-2:
+    domainPatterns:
+      - "||bloomingdales.com^"
+      - "||macys.com^"
+    rules:
+      - /^linkshareid=.*$/i
+  linkumori-bose:
+    domainPatterns:
+      - "||bose.*^"
+      - "||hallmark.com^"
+    rules:
+      - mc
+  linkumori-agentprovocateur.com-2:
+    domainPatterns:
+      - "||agentprovocateur.com^"
+      - "||change.org^"
+      - "||columbia.com^"
+      - "||columbiasportswear.*^"
+      - "||dxl.com^"
+      - "||hanes.com^"
+      - "||josbank.com^"
+      - "||links.e.malwarebytes.com^"
+      - "||lookmovie211.xyz^"
+      - "||onehanesplace.com^"
+      - "||productshopper.*^"
+      - "||saksfifthavenue.com^"
+      - "||saksoff5th.com^"
+      - "||sorel.com^"
+      - "||verabradley.com^"
+    rules:
+      - mid
+  linkumori-autodesk.com:
+    domainPatterns:
+      - "||autodesk.com^"
+    rules:
+      - mktvar002
+  linkumori-blinds.com:
+    domainPatterns:
+      - "||blinds.com^"
+    rules:
+      - mp_id
+  linkumori-coach.com:
+    domainPatterns:
+      - "||coach.com^"
+      - "||loft.com^"
+    rules:
+      - ogmap
+  linkumori-lanebryant.com:
+    domainPatterns:
+      - "||lanebryant.com^"
+    rules:
+      - ogmeas
+  linkumori-bellacor.com:
+    domainPatterns:
+      - "||bellacor.com^"
+    rules:
+      - partid
+  linkumori-1800contacts.com:
+    domainPatterns:
+      - "||1800contacts.com^"
+      - "||al.to^"
+      - "||allenedmonds.com^"
+      - "||bloomingdales.com^"
+      - "||combat.pl^"
+      - "||famousfootwear.com^"
+      - "||johnstonprams.com^"
+      - "||macys.com^"
+      - "||naturalizer.com^"
+      - "||shoes.com^"
+      - "||sportler.com^"
+      - "||x-kom.pl^"
+    rules:
+      - /^partnerid=.*$/i
+  linkumori-ashford.com:
+    domainPatterns:
+      - "||ashford.com^"
+    rules:
+      - /^pubcid=.*$/i
+  linkumori-backcountry.com-2:
+    domainPatterns:
+      - "||backcountry.com^"
+      - "||conrad.de^"
+      - "||express.com^"
+      - "||ftd.com^"
+      - "||verizon.com^"
+      - "||vineyardvines.com^"
+    rules:
+      - /^pubid=.*$/i
+  linkumori-anntaylor.com:
+    domainPatterns:
+      - "||anntaylor.com^"
+      - "||ashford.com^"
+      - "||backcountry.com^"
+      - "||bloomingdales.com^"
+      - "||dermstore.com^"
+      - "||express.com^"
+      - "||famousfootwear.com^"
+      - "||farmandfleet.com^"
+      - "||gucci.com^"
+      - "||hottopic.com^"
+      - "||loft.com^"
+      - "||naturalizer.com^"
+      - "||samsclub.com^"
+    rules:
+      - /^pubname=.*$/i
+  linkumori-asos.com-2:
+    domainPatterns:
+      - "||asos.com^"
+      - "||bose.*^"
+      - "||dell.com^"
+      - "||josbank.com^"
+      - "||metmuseum.org^"
+      - "||riteaid.com^"
+      - "||shutterfly.com^"
+      - "||tous.com^"
+      - "||untilgone.com^"
+    rules:
+      - /^publisher=.*$/i
+  linkumori-blissworld.com:
+    domainPatterns:
+      - "||blissworld.com^"
+      - "||burkesoutlet.com^"
+      - "||dell.com^"
+      - "||kipling-usa.com^"
+      - "||lensrentals.com^"
+      - "||petsupplies.com^"
+      - "||phonesoap.com^"
+    rules:
+      - /^publisherId=.*$/i
+  linkumori-shudders.com:
+    domainPatterns:
+      - "||shudders.com^"
+      - "||virginatlantic.com^"
+    rules:
+      - Publisher_Name
+  linkumori-vistaprint.com:
+    domainPatterns:
+      - "||vistaprint.com^"
+    rules:
+      - publishername
+  linkumori-gucci.com:
+    domainPatterns:
+      - "||gucci.com^"
+    rules:
+      - PublisherSID
+  linkumori-emirates.com:
+    domainPatterns:
+      - "||emirates.com^"
+    rules:
+      - pzid
+  linkumori-jcrew.com:
+    domainPatterns:
+      - "||jcrew.com^"
+      - "||magellans.com^"
+      - "||teleflora.com^"
+      - "||tigerdirect.com^"
+    rules:
+      - /^srcCode=.*$/i
+  linkumori-ashleystewart.com:
+    domainPatterns:
+      - "||ashleystewart.com^"
+    rules:
+      - scd
+  linkumori-apple.com-2:
+    domainPatterns:
+      - "||apple.com^"
+      - "||icedrive.net^"
+    rules:
+      - pt
+  linkumori-hoteles.com:
+    domainPatterns:
+      - "||hoteles.com^"
+      - "||hotels.com^"
+    rules:
+      - wapa6
+  linkumori-kochava.com:
+    domainPatterns:
+      - "||kochava.com^"
+      - "||taskrabbit.com^"
+    rules:
+      - site_id
+  linkumori-saksfifthavenue.com:
+    domainPatterns:
+      - "||saksfifthavenue.com^"
+      - "||saksoff5th.com^"
+    rules:
+      - site_refer
+  linkumori-ask.com:
+    domainPatterns:
+      - "||ask.com^"
+      - "||norton.com^"
+    rules:
+      - ssdcat
+  linkumori-marketwatch.com:
+    domainPatterns:
+      - "||marketwatch.com^"
+      - "||sn.dk^"
+      - "||ted.com^"
+    rules:
+      - rss
+  linkumori-1sol.io-2:
+    domainPatterns:
+      - "||1sol.io^"
+      - "||bybit.com^"
+      - "||coinpanel.com^"
+      - "||docs.google.com^"
+      - "||docsend.com^"
+      - "||eonline.com^"
+      - "||eventbrite.*^"
+      - "||forms.gle^"
+      - "||gleam.io^"
+      - "||goodcrypto.app^"
+      - "||instagram.com^"
+      - "||kasta.io^"
+      - "||runnode.com^"
+      - "||t.me^"
+      - "||twitter.com^"
+      - "||x.com^"
+      - "||youtube.com^"
+    rules:
+      - content
+    exceptions:
+      - "||mail.google.com^/mail/u/"
+      - "||accounts.google.com^/o/oauth2/"
+      - "||accounts.google.com^/signin/oauth/"
+      - "|http*://docs.google.*/"
+      - "|http*://accounts.google.*/"
+      - "||chat.google.com^/videoplayback/"
+      - "||drive.google.com^/videoplayback/"
+      - "||google.*^/drive/"
+      - "||google.*^/upload/drive/"
+      - "||news.google.com*hl="
+      - "||google.*^/s?tbm=map*gs_*=."
+      - "||google.*^/complete/search/"
+      - "||google.*^/setprefs/"
+      - "||google.*^/searchbyimage/"
+      - "||google.*^/appsactivity/"
+      - "||google.*^/aclk^"
+      - "||google.*^/safebrowsing/*/"
+      - "||google.*^/safe-browsing/*/"
+      - "||myaccount.google.*^"
+      - "||accounts.google.*^"
+      - "||youtube.com^/signin?"
+      - "||twitter.com^/i/redirect"
+      - "||x.com^/i/redirect"
+      - "|http*://books.google."
+  linkumori-flipkart.com-2:
+    domainPatterns:
+      - "||flipkart.com^"
+      - "||shopbop.com^"
+    rules:
+      - fm
+  linkumori-redirectingat.com:
+    domainPatterns:
+      - "||redirectingat.com^"
+      - "||skimlinks.com^"
+      - "||skimresources.com^"
+    rules:
+      - xs
+  linkumori-aliexpress.com:
+    domainPatterns:
+      - "||aliexpress.com^"
+      - "||vitaminshoppe.com^"
+    rules:
+      - sourceType
+    exceptions:
+      - "||login.aliexpress.us^"
+  linkumori-clickserve.dartsearch.net:
+    domainPatterns:
+      - "||clickserve.dartsearch.net^"
+    rules:
+      - ds_a_agid
+      - ds_e_network
+      - ds_s_kwgid
+      - ds_a_caid
+      - ds_a_cid
+      - ds_url_v
+      - ds_e_adid
+      - ds_a_lid
+  linkumori-fanatics.com:
+    domainPatterns:
+      - "||fanatics.com^"
+      - "||hbr.org^"
+      - "||nhl.com^"
+    rules:
+      - ab
+  linkumori-fanatics.com-2:
+    domainPatterns:
+      - "||fanatics.com^"
+      - "||nhl.com^"
+    rules:
+      - _ref
+  linkumori-macys.com:
+    domainPatterns:
+      - "||macys.com^"
+      - "||macysinc.com^"
+    rules:
+      - /^m_.*$/
+  linkumori-bilibili.com-2:
+    domainPatterns:
+      - "||bilibili.com^"
+      - "||lendgo.com^"
+    rules:
+      - rt
+    exceptions:
+      - "||api.bilibili.com^"
+      - "||space.bilibili.com^"
+  linkumori-baidu.com-3:
+    domainPatterns:
+      - "||baidu.com^"
+      - "||clickserve.dartsearch.net^"
+      - "||flipkart.com^"
+    rules:
+      - lid
+  linkumori-microcenter.com:
+    domainPatterns:
+      - "||microcenter.com^"
+    rules:
+      - referaldomain
+  linkumori-microcenter.com-2:
+    domainPatterns:
+      - "||microcenter.com^"
+      - "||tomtop.com^"
+    rules:
+      - web
+  linkumori-allbirds.com:
+    domainPatterns:
+      - "||allbirds.com^"
+      - "||backcountry.com^"
+      - "||catch.com.au^"
+    rules:
+      - iv_
+  linkumori-baidu.com-4:
+    domainPatterns:
+      - "||baidu.com^"
+      - "||weidian.com^"
+    rules:
+      - wfr
+  linkumori-everlane.com:
+    domainPatterns:
+      - "||everlane.com^"
+    rules:
+      - collection
+  linkumori-bloomberg.com-2:
+    domainPatterns:
+      - "||bloomberg.com^"
+    rules:
+      - fromMostRead
+      - /^cmpid=/i
+      - re_source
+  linkumori-clockks.com:
+    domainPatterns:
+      - "||clockks.com^"
+      - "||tellywebnews.com^"
+    rules:
+      - h
+      - e
+  linkumori-buzzfeed.com:
+    domainPatterns:
+      - "||buzzfeed.com^"
+      - "||buzzfeednews.com^"
+    rules:
+      - d_id
+  linkumori-change.org:
+    domainPatterns:
+      - "||change.org^"
+    rules:
+      - jb
+      - u
+      - l
+      - j
+      - source_location,~match-case
+      - psf_variant,~match-case
+      - share_intent,~match-case
+  linkumori-endesa.com:
+    domainPatterns:
+      - "||endesa.com^"
+      - "||scholastic.com^"
+    rules:
+      - eml
+  linkumori-bodykind.com:
+    domainPatterns:
+      - "||bodykind.com^"
+      - "||clink2.com^"
+      - "||dlink2.com^"
+      - "||nitter.net^"
+      - "||cmp.inmobi.com^"
+    rules:
+      - referer
+  linkumori-greenhouse.io:
+    domainPatterns:
+      - "||greenhouse.io^"
+      - "||mothership.sg^"
+      - "||nextdoor.com^"
+      - "||spreadprivacy.com^"
+      - "||youku.com^"
+      - "||geoguessr.com^"
+    rules:
+      - s
+  linkumori-bilibili.com-3:
+    domainPatterns:
+      - "||bilibili.com^"
+      - "||google.*^"
+    rules:
+      - visit_id
+    exceptions:
+      - "||mail.google.com^/mail/u/"
+      - "||accounts.google.com^/o/oauth2/"
+      - "||accounts.google.com^/signin/oauth/"
+      - "|http*://docs.google.*/"
+      - "|http*://accounts.google.*/"
+      - "||chat.google.com^/videoplayback/"
+      - "||drive.google.com^/videoplayback/"
+      - "||google.*^/drive/"
+      - "||google.*^/upload/drive/"
+      - "||news.google.com*hl="
+      - "||google.*^/s?tbm=map*gs_*=."
+      - "||google.*^/complete/search/"
+      - "||google.*^/setprefs/"
+      - "||google.*^/searchbyimage/"
+      - "||google.*^/appsactivity/"
+      - "||google.*^/aclk^"
+      - "||google.*^/safebrowsing/*/"
+      - "||google.*^/safe-browsing/*/"
+      - "||myaccount.google.*^"
+      - "||accounts.google.*^"
+      - "||api.bilibili.com^"
+      - "||space.bilibili.com^"
+      - "|http*://books.google."
+  linkumori-gethotspotshield.com:
+    domainPatterns:
+      - "||gethotspotshield.com^"
+      - "||hotspotshield.com^"
+    rules:
+      - hoan
+      - tvh
+      - hoaci
+      - hoas
+      - hotid
+      - vh
+      - hoaid
+      - hooid
+  linkumori-fragrancenet.com:
+    domainPatterns:
+      - "||fragrancenet.com^"
+    rules:
+      - mv_pc
+  linkumori-bybit.com:
+    domainPatterns:
+      - "||bybit.com^"
+      - "||outnorth.fi^"
+    rules:
+      - term
+  linkumori-outnorth.fi:
+    domainPatterns:
+      - "||outnorth.fi^"
+    rules:
+      - /^quot;/
+  linkumori-bostonglobe.com:
+    domainPatterns:
+      - "||bostonglobe.com^"
+    rules:
+      - p1
+  linkumori-nike.com:
+    domainPatterns:
+      - "||nike.com^"
+    rules:
+      - CP
+  linkumori-jwanderson.com:
+    domainPatterns:
+      - "||jwanderson.com^"
+    rules:
+      - LSNSID
+  linkumori-nordstrom.com:
+    domainPatterns:
+      - "||nordstrom.com^"
+    rules:
+      - recs_seed
+      - recs_strategy
+      - recs_placement
+      - recs_page_type
+  linkumori-savagex.com:
+    domainPatterns:
+      - "||savagex.com^"
+    rules:
+      - psrc
+  linkumori-digidip.net:
+    domainPatterns:
+      - "||digidip.net^"
+    rules:
+      - ppref
+  linkumori-cyberghostvpn.com:
+    domainPatterns:
+      - "||cyberghostvpn.com^"
+      - "||privateinternetaccess.com^"
+    rules:
+      - brand
+  linkumori-kesaduuni.org:
+    domainPatterns:
+      - "||kesaduuni.org^"
+      - "||oikotie.fi^"
+    rules:
+      - promo_position
+      - promo_name
+      - promo_creative
+  linkumori-audible:
+    domainPatterns:
+      - "||audible.*^"
+    rules:
+      - plink
+  linkumori-cvshealth:
+    domainPatterns:
+      - "||cvshealth.*^"
+    rules:
+      - rx_source
+      - rx_job
+      - rx_ts
+      - rx_p
+      - rx_c
+      - rx_group
+  linkumori-cbs.com:
+    domainPatterns:
+      - "||cbs.com^"
+      - "||paramountplus.com^"
+    rules:
+      - vndid
+      - cbsclick
+  linkumori-addnature:
+    domainPatterns:
+      - "||addnature.*^"
+      - "||bikester.*^"
+    rules:
+      - _cid
+  linkumori-shein.com:
+    domainPatterns:
+      - "||shein.com^"
+    rules:
+      - tag_ids
+      - from_country
+      - adp
+      - rep
+      - icn
+      - scici
+      - userpath
+      - is_manual_change_site
+      - ici
+      - is_from_origin_btn
+      - _t
+      - srctype
+      - ret
+  linkumori-reddit.app.link:
+    domainPatterns:
+      - "||reddit.app.link^"
+    rules:
+      - mweb_loid_created
+      - domain
+      - dnt
+      - /^mweb_user_id.*$/
+      - mweb_loid
+      - sr_name
+      - adblock
+      - compact_view
+      - sr_id
+      - geoip_country
+      - tags
+      - mweb_subreddit_ids
+      - mweb_user_name
+      - session_id
+      - loid
+      - user_agent
+      - mweb_loid_create
+      - language
+      - referrer_domain
+      - referrer_url
+      - reddaid
+      - loid_created
+      - feature
+  linkumori-barrons.com-3:
+    domainPatterns:
+      - "||barrons.com^"
+      - "||investors.com^"
+      - "||marketwatch.com^"
+    rules:
+      - yptr
+  linkumori-shopbop.com:
+    domainPatterns:
+      - "||shopbop.com^"
+    rules:
+      - searchClick
+      - extid
+      - searchResultClicked
+      - breadcrumb
+  linkumori-gamereactor:
+    domainPatterns:
+      - "||gamereactor.*^"
+    rules:
+      - rs
+  linkumori-kucoin.com:
+    domainPatterns:
+      - "||kucoin.com^"
+    rules:
+      - rcode
+  linkumori-macrumors.com:
+    domainPatterns:
+      - "||macrumors.com^"
+    rules:
+      - Bibblio_source
+  linkumori-goodeeworld.com:
+    domainPatterns:
+      - "||goodeeworld.com^"
+      - "||lacemade.com^"
+      - "||lifamasks.shop^"
+      - "||willi.fi^"
+    rules:
+      - /^pr_.*$/
+  linkumori-aljazeera.com:
+    domainPatterns:
+      - "||aljazeera.com^"
+      - "||bleepingcomputer.com^"
+    rules:
+      - traffic_source
+  linkumori-davids.se:
+    domainPatterns:
+      - "||davids.se^"
+      - "||larsbengtsson.se^"
+      - "||poradio.se^"
+      - "||teleradio.nu^"
+    rules:
+      - prisjakt
+  linkumori-mail.ru:
+    domainPatterns:
+      - "||mail.ru^"
+      - "||vkplay.ru^"
+    rules:
+      - mt_click_id
+    exceptions:
+      - "||mail.google.com^/mail/u/"
+  linkumori-argos.co.uk-3:
+    domainPatterns:
+      - "||argos.co.uk^"
+      - "||roboform.com^"
+    rules:
+      - rec
+  linkumori-pinkbike.com:
+    domainPatterns:
+      - "||pinkbike.com^"
+    rules:
+      - pbref
+  linkumori-tuclothing.sainsburys.co.uk:
+    domainPatterns:
+      - "||tuclothing.sainsburys.co.uk^"
+    rules:
+      - INITD
+  linkumori-nvidia.com:
+    domainPatterns:
+      - "||nvidia.com^"
+    rules:
+      - nvid
+      - jso
+  linkumori-sportskeeda.com:
+    domainPatterns:
+      - "||sportskeeda.com^"
+    rules:
+      - article-trending
+  linkumori-latimes.com:
+    domainPatterns:
+      - "||latimes.com^"
+    rules:
+      - _amp
+  linkumori-dailymail.co.uk:
+    domainPatterns:
+      - "||dailymail.co.uk^"
+      - "||inews.co.uk^"
+      - "||metro.co.uk^"
+      - "||thisismoney.co.uk^"
+    rules:
+      - ico
+  linkumori-disneyplus.com:
+    domainPatterns:
+      - "||disneyplus.com^"
+      - "||espn.com^"
+      - "||hotstar.com^"
+      - "||starplus.com^"
+    rules:
+      - /^cid=DSS-Search-.*$/
+      - /^cid=DTCI-Synergy.*$/
+      - /^cid=DSS-Affiliate.*$/
+      - /^cid=DTCI_STAR-Synergy.*$/
+  linkumori-hobbyhall.fi:
+    domainPatterns:
+      - "||hobbyhall.fi^"
+    rules:
+      - feat
+      - navigation_source
+  linkumori-ocado.com:
+    domainPatterns:
+      - "||ocado.com^"
+    rules:
+      - fromSeasonalTab
+      - fromLoggedOutHome
+      - clkInTab
+  linkumori-twitter.com-2:
+    domainPatterns:
+      - "||twitter.com^"
+      - "||x.com^"
+    rules:
+      - cxt
+    exceptions:
+      - "||twitter.com^/i/redirect"
+      - "||x.com^/i/redirect"
+  linkumori-dailymail.co.uk-2:
+    domainPatterns:
+      - "||dailymail.co.uk^"
+      - "||thisismoney.co.uk^"
+    rules:
+      - mrn_rm
+  linkumori-1fichier.com:
+    domainPatterns:
+      - "||1fichier.com^"
+      - "||comodo.com^"
+    rules:
+      - af
+  linkumori-fortune.com-2:
+    domainPatterns:
+      - "||fortune.com^"
+    rules:
+      - queryly
+  linkumori-newsweek.com:
+    domainPatterns:
+      - "||newsweek.com^"
+    rules:
+      - subref
+  linkumori-cbsnews.com:
+    domainPatterns:
+      - "||cbsnews.com^"
+    rules:
+      - intcid
+  linkumori-evesleep.co.uk:
+    domainPatterns:
+      - "||evesleep.co.uk^"
+    rules:
+      - mediapartner
+  linkumori-expansion.com:
+    domainPatterns:
+      - "||expansion.com^"
+      - "||marca.com^"
+    rules:
+      - s_kw
+  linkumori-wix.com:
+    domainPatterns:
+      - "||wix.com^"
+    rules:
+      - referralInfo
+  linkumori-slashgear.com:
+    domainPatterns:
+      - "||slashgear.com^"
+    rules:
+      - zsource
+  linkumori-mongodb.com:
+    domainPatterns:
+      - "||mongodb.com^"
+    rules:
+      - tck
+  linkumori-udemy.com:
+    domainPatterns:
+      - "||udemy.com^"
+    rules:
+      - website_id
+      - btn
+      - locale
+  linkumori-demo.thisischip.com:
+    domainPatterns:
+      - "||demo.thisischip.com^"
+      - "||linkvertise.com^"
+      - "||nortonsafe.search.ask.com^"
+    rules:
+      - o
+  linkumori-hotels.com-2:
+    domainPatterns:
+      - "||hotels.com^"
+    rules:
+      - sub_site
+      - sub_publisher
+      - intlid
+      - sub_ad
+  linkumori-ebookers:
+    domainPatterns:
+      - "||ebookers.*^"
+      - "||hotels.com^"
+    rules:
+      - rfrr
+  linkumori-festo-didactic.com:
+    domainPatterns:
+      - "||festo-didactic.com^"
+    rules:
+      - fbid
+  linkumori-nextdoor.com-2:
+    domainPatterns:
+      - "||nextdoor.com^"
+    rules:
+      - mobile_deeplink_data
+      - is
+      - link_source_user_id
+      - auto_token
+      - ct
+      - mar
+      - ec
+  linkumori-media-cdn.costco.ca:
+    domainPatterns:
+      - "||media-cdn.costco.ca^"
+      - "||media-cdn.costco.com^"
+      - "||media-cdn.costco^"
+    rules:
+      - tc
+      - spr
+      - mt
+      - location
+      - textadID
+      - adSize
+      - hc
+      - matches
+      - channelID
+  linkumori-venturebeat.com:
+    domainPatterns:
+      - "||venturebeat.com^"
+    rules:
+      - __vfz
+  linkumori-studio.co.uk:
+    domainPatterns:
+      - "||studio.co.uk^"
+      - "||baike.sogou.com^"
+    rules:
+      - ch
+  linkumori-tapahtumat.almatalent.fi:
+    domainPatterns:
+      - "||tapahtumat.almatalent.fi^"
+      - "||tapahtumat.ekarjala.fi^"
+      - "||tapahtumat.ekonomit.fi^"
+      - "||tapahtumat.eslu.fi^"
+      - "||tapahtumat.hel.fi^"
+      - "||tapahtumat.hyvinkaa.fi^"
+      - "||tapahtumat.intoseinajoki.fi^"
+      - "||tapahtumat.joensuu.fi^"
+      - "||tapahtumat.kaleva.fi^"
+      - "||tapahtumat.kannus.fi^"
+      - "||tapahtumat.karjalainen.fi^"
+      - "||tapahtumat.kauppakamari.fi^"
+      - "||tapahtumat.kerava.fi^"
+      - "||tapahtumat.kirkkonummi.fi^"
+      - "||tapahtumat.kokkola.fi^"
+      - "||tapahtumat.kuusamo.fi^"
+      - "||tapahtumat.lappeenranta.fi^"
+      - "||tapahtumat.lempaala.fi^"
+      - "||tapahtumat.loviisa.fi^"
+      - "||tapahtumat.masku.fi^"
+      - "||tapahtumat.mikkeli.fi^"
+      - "||tapahtumat.munoulu.fi^"
+      - "||tapahtumat.osakeliitto.fi^"
+      - "||tapahtumat.pori.fi^"
+      - "||tapahtumat.raasepori.fi^"
+      - "||tapahtumat.rantalakeus.fi^"
+      - "||tapahtumat.ratsastus.fi^"
+      - "||tapahtumat.rovaniemi.fi^"
+      - "||tapahtumat.salo.fi^"
+      - "||tapahtumat.sipoo.fi^"
+      - "||tapahtumat.sley.fi^"
+      - "||tapahtumat.studentum.fi^"
+      - "||tapahtumat.tampereensuomalainenklubi.fi^"
+      - "||tapahtumat.tuusula.fi^"
+      - "||tapahtumat.vantaa.fi^"
+      - "||tapahtumat.vihti.fi^"
+      - "||tapahtumat.visitespoo.fi^"
+      - "||tapahtumat.visitkotkahamina.fi^"
+      - "||tapahtumat.visitlohja.fi^"
+      - "||tapahtumat.visitsavonlinna.fi^"
+      - "||tapahtumat.visitvantaa.fi^"
+      - "||tapahtumienkeskipohjanmaa.fi^"
+    rules:
+      - source_widget_id
+  linkumori-autoblog.com:
+    domainPatterns:
+      - "||autoblog.com^"
+    rules:
+      - referrer_id
+  linkumori-omaha.com:
+    domainPatterns:
+      - "||omaha.com^"
+    rules:
+      - mode
+  linkumori-privatehomeclips.com:
+    domainPatterns:
+      - "||privatehomeclips.com^"
+    rules:
+      - skip
+      - plimit
+  linkumori-hclips.com:
+    domainPatterns:
+      - "||hclips.com^"
+      - "||sporcle.com^"
+      - "||sporcle.com,||hclips.com^"
+    rules:
+      - rp
+  linkumori-fullxh.com:
+    domainPatterns:
+      - "||fullxh.com^"
+      - "||hamsterix.*^"
+      - "||megaxh.com^"
+      - "||unlockxh4.com^"
+      - "||xhamster.*^"
+      - "||xhamster1.*^"
+      - "||xhamster10.*^"
+      - "||xhamster11.*^"
+      - "||xhamster12.*^"
+      - "||xhamster13.*^"
+      - "||xhamster14.*^"
+      - "||xhamster15.*^"
+      - "||xhamster16.*^"
+      - "||xhamster17.*^"
+      - "||xhamster18.*^"
+      - "||xhamster19.*^"
+      - "||xhamster2.*^"
+      - "||xhamster3.*^"
+      - "||xhamster4.*^"
+      - "||xhamster46.com^"
+      - "||xhamster5.*^"
+      - "||xhamster7.*^"
+      - "||xhamster8.*^"
+      - "||xhday.com^"
+      - "||xhday1.com^"
+      - "||xhplanet1.com^"
+      - "||xhplanet2.com^"
+      - "||xhtab2.com^"
+      - "||xhwebsite.com^"
+      - "||xhwide1.com^"
+    rules:
+      - pb
+  linkumori-allboner.com:
+    domainPatterns:
+      - "||allboner.com^"
+      - "||twinkvideos.com^"
+    rules:
+      - sub
+  linkumori-ask.com-2:
+    domainPatterns:
+      - "||ask.com^"
+      - "||askmoney.com^"
+      - "||bloglines.com^"
+      - "||consumersearch.com^"
+      - "||directhit.com^"
+      - "||faqtoids.com^"
+      - "||findthedish.com^"
+      - "||informationvine.com^"
+      - "||internetcorkboard.com^"
+      - "||life123.com^"
+      - "||ohdeal.com^"
+      - "||questionsanswered.net^"
+      - "||reference.com^"
+      - "||shop411.com^"
+      - "||shopping.net^"
+      - "||simpli.com^"
+      - "||smarter.com^"
+      - "||symptomfind.com^"
+    rules:
+      - ueid
+  linkumori-ask.com-3:
+    domainPatterns:
+      - "||ask.com^"
+      - "||askmoney.com^"
+      - "||bloglines.com^"
+      - "||consumersearch.com^"
+      - "||directhit.com^"
+      - "||faqtoids.com^"
+      - "||findthedish.com^"
+      - "||informationvine.com^"
+      - "||internetcorkboard.com^"
+      - "||life123.com^"
+      - "||ohdeal.com^"
+      - "||questionsanswered.net^"
+      - "||reference.com^"
+      - "||search.ask.com^"
+      - "||shop411.com^"
+      - "||shopping.net^"
+      - "||simpli.com^"
+      - "||smarter.com^"
+      - "||symptomfind.com^"
+    rules:
+      - qsrc
+      - qo
+  linkumori-pcgamesn.com:
+    domainPatterns:
+      - "||pcgamesn.com^"
+      - "||pockettactics.com^"
+      - "||thedigitalfix.com^"
+      - "||theloadout.com^"
+      - "||wargamer.com^"
+    rules:
+      - driver
+      - ifs
+  linkumori-hallmark.com:
+    domainPatterns:
+      - "||hallmark.com^"
+      - "||hallmarkchannel.com^"
+      - "||hallmarkchannelwines.com^"
+      - "||hallmarkdrama.com^"
+      - "||hallmarkmoviesandmysteries.com^"
+      - "||hmnow.com^"
+      - "||watchhallmarktv.com^"
+    rules:
+      - glbnav
+  linkumori-businessinsider.com:
+    domainPatterns:
+      - "||businessinsider.com^"
+      - "||puma.com^"
+    rules:
+      - amp
+  linkumori-chinadaily.com.cn:
+    domainPatterns:
+      - "||chinadaily.com.cn^"
+      - "||eastday.com^"
+      - "||msn.cn^"
+      - "||msn.com^"
+      - "||tianqi.com^"
+      - "||yiyouliao.com^"
+    rules:
+      - cvid
+  linkumori-bookdepository.com:
+    domainPatterns:
+      - "||bookdepository.com^"
+      - "||eastday.com^"
+    rules:
+      - qid
+  linkumori-objectci.com:
+    domainPatterns:
+      - "||objectci.com^"
+      - "||pieces.com^"
+      - "||selected.com^"
+      - "||vila.com^"
+    rules:
+      - clickedFromCategory
+  linkumori-duckduckgo.com-2:
+    domainPatterns:
+      - "||duckduckgo.com^"
+      - "||duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion^"
+    rules:
+      - natb
+  linkumori-sincode.ai:
+    domainPatterns:
+      - "||sincode.ai^"
+      - "||skillshare.com^"
+      - "||thedailybeast.com^"
+    rules:
+      - via
+  linkumori-jackjones.com:
+    domainPatterns:
+      - "||jackjones.com^"
+      - "||jjxx.com^"
+      - "||mamalicious.com^"
+      - "||only.com^"
+      - "||onlyandsons.com^"
+      - "||veromoda.com^"
+    rules:
+      - rm
+  linkumori-homo.xxx:
+    domainPatterns:
+      - "||homo.xxx^"
+    rules:
+      - ad_sub
+  linkumori-nytimes.com-4:
+    domainPatterns:
+      - "||nytimes.com^"
+      - "||theathletic.com^"
+    rules:
+      - ref_page
+      - checkout_entry_point
+      - login_source
+  linkumori-nbcnews.com:
+    domainPatterns:
+      - "||nbcnews.com^"
+      - "||sacurrent.com^"
+    rules:
+      - repost
+  linkumori-clink2.com:
+    domainPatterns:
+      - "||clink2.com^"
+      - "||dlink2.com,doc^"
+    rules:
+      - dyn
+  linkumori-accuweather.com:
+    domainPatterns:
+      - "||accuweather.com^"
+      - "||fastcompany.com^"
+    rules:
+      - partner
+  linkumori-admitad.com-2:
+    domainPatterns:
+      - "||admitad.com^"
+    rules:
+      - f_id
+  linkumori-hodlhodl.com:
+    domainPatterns:
+      - "||hodlhodl.com^"
+    rules:
+      - referrer_code
+  linkumori-mcafee.com:
+    domainPatterns:
+      - "||mcafee.com^"
+      - "||vitacost.com^"
+    rules:
+      - csrc
+  linkumori-citi.com:
+    domainPatterns:
+      - "||citi.com^"
+    rules:
+      - intc
+      - BT_VanityDomain
+      - ProspectID
+      - BT_TX
+      - src
+      - selectedCCIndex
+      - aoOfferParams
+      - Promo_ID
+  linkumori-altabibliotek.no:
+    domainPatterns:
+      - "||altabibliotek.no^"
+      - "||berlevagbibliotek.no^"
+      - "||finnmarksbibliotekene.no^"
+      - "||gamvikbibliotek.no^"
+      - "||hasvikbibliotek.no^"
+      - "||karasjokbibliotek.no^"
+      - "||kautokeinofolkebibliotek.no^"
+      - "||lebesbybibliotek.no^"
+      - "||loppabibliotek.no^"
+      - "||masoybibliotek.no^"
+      - "||nessebybibliotek.no^"
+      - "||porsangerbibliotek.no^"
+      - "||sor-varangerbibliotek.no^"
+      - "||tanabibliotek.no^"
+      - "||vadsobibliotek.no^"
+      - "||vardobibliotek.no^"
+    rules:
+      - /^.*arenaportlet_back_url=.*$/
+      - /^.*arena_facet_queries=.*$/
+      - /^.*arena_search_query=.*$/
+      - p_p_id
+  linkumori-dr.dk:
+    domainPatterns:
+      - "||dr.dk^"
+      - "||files.wordpress.com^"
+      - "||if.com.au^"
+      - "||s-microsoft.com^"
+      - "||store-images.microsoft.com^"
+      - "||store.playstation.com^"
+    rules:
+      - w
+      - "@@*files.oaiusercontent.com$removeparam,domain=chatgpt.com"
+    exceptions:
+      - "||microsoft.com^/*research/redirect"
+  linkumori-dr.dk-2:
+    domainPatterns:
+      - "||dr.dk^"
+      - "||files.wordpress.com^"
+      - "||s-microsoft.com^"
+      - "||store-images.microsoft.com^"
+      - "||store.playstation.com^"
+    rules:
+      - h
+      - "@@*files.oaiusercontent.com$removeparam,domain=chatgpt.com"
+    exceptions:
+      - "||microsoft.com^/*research/redirect"
+  linkumori-i-viaplay.com.akamaized.net:
+    domainPatterns:
+      - "||i-viaplay.com.akamaized.net^"
+      - "||media.discordapp.net^"
+      - "||tvno.nu^"
+    rules:
+      - height
+      - width
+  linkumori-ixigua.com:
+    domainPatterns:
+      - "||ixigua.com^"
+    rules:
+      - logTag
+  linkumori-jula.no:
+    domainPatterns:
+      - "||jula.no^"
+    rules:
+      - gclsrc
+  linkumori-netonnet.no:
+    domainPatterns:
+      - "||netonnet.no^"
+    rules:
+      - dclid
+  linkumori-proshop.dk:
+    domainPatterns:
+      - "||proshop.dk^"
+    rules:
+      - cid
+  linkumori-digitalimpuls.no:
+    domainPatterns:
+      - "||digitalimpuls.no^"
+    rules:
+      - WebSiteMapNodeID
+  linkumori-clips.twitch.tv:
+    domainPatterns:
+      - "||clips.twitch.tv^"
+    rules:
+      - tt_medium
+      - tt_content
+  linkumori-elgiganten.dk:
+    domainPatterns:
+      - "||elgiganten.dk^"
+    rules:
+      - scid
+  linkumori-salming.com:
+    domainPatterns:
+      - "||salming.com^"
+    rules:
+      - trackID
+  linkumori-productkeys.dk:
+    domainPatterns:
+      - "||productkeys.dk^"
+    rules:
+      - dTribesID
+  linkumori-shop.bt.com:
+    domainPatterns:
+      - "||shop.bt.com^"
+    rules:
+      - awc
+  linkumori-onbuy.com:
+    domainPatterns:
+      - "||onbuy.com^"
+    rules:
+      - stat
+      - exta
+  linkumori-go2games.com:
+    domainPatterns:
+      - "||go2games.com^"
+    rules:
+      - ranMID
+      - ranEAID
+      - ranSiteID
+  linkumori-jdwilliams.co.uk:
+    domainPatterns:
+      - "||jdwilliams.co.uk^"
+    rules:
+      - pdpClick
+  linkumori-electrodepot.fr:
+    domainPatterns:
+      - "||electrodepot.fr^"
+    rules:
+      - LGWCODE
+  linkumori-boulanger.com:
+    domainPatterns:
+      - "||boulanger.com^"
+    rules:
+      - lgw_code
+      - xtor
+  linkumori-but.fr:
+    domainPatterns:
+      - "||but.fr^"
+    rules:
+      - SRC
+  linkumori-inmac-wstore.com:
+    domainPatterns:
+      - "||inmac-wstore.com^"
+    rules:
+      - coagent
+      - cotracking
+  linkumori-fnac.com:
+    domainPatterns:
+      - "||fnac.com^"
+    rules:
+      - Origin
+      - ectrans
+  linkumori-darty.com:
+    domainPatterns:
+      - "||darty.com^"
+    rules:
+      - dartycid
+  linkumori-fr.shopping.rakuten.com:
+    domainPatterns:
+      - "||fr.shopping.rakuten.com^"
+    rules:
+      - bbaid
+  linkumori-paypal.com:
+    domainPatterns:
+      - "||paypal.com^"
+    rules:
+      - unptid
+      - ppid
+      - calc
+      - mchn
+      - unp_tpcid
+      - pgrp
+  linkumori-sfgate.com:
+    domainPatterns:
+      - "||sfgate.com^"
+    rules:
+      - IPID
+  linkumori-tubepalm.com:
+    domainPatterns:
+      - "||tubepalm.com^"
+    rules:
+      - asgtbndr
+  linkumori-p3.no:
+    domainPatterns:
+      - "||p3.no^"
+    rules:
+      - draftsforfriends
+  linkumori-sun9-44.userapi.com:
+    domainPatterns:
+      - "||sun9-44.userapi.com^"
+    rules:
+      - proxy
+      - type
+  linkumori-bloglovin.com:
+    domainPatterns:
+      - "||bloglovin.com^"
+    rules:
+      - widget-ref
+  linkumori-tipsbladet.dk:
+    domainPatterns:
+      - "||tipsbladet.dk^"
+    rules:
+      - eblink
+  linkumori-account.microsoft.com:
+    domainPatterns:
+      - "||account.microsoft.com^"
+    rules:
+      - refd
+    exceptions:
+      - "||microsoft.com^/*research/redirect"
+  linkumori-secretlab.com:
+    domainPatterns:
+      - "||secretlab.com^"
+    rules:
+      - rfsn
+  linkumori-amc.com:
+    domainPatterns:
+      - "||amc.com^"
+    rules:
+      - bclid
+      - bctid
+      - bcpid
+  linkumori-store.google.com:
+    domainPatterns:
+      - "||store.google.com^"
+    rules:
+      - CJCID
+      - CJAID
+    exceptions:
+      - "||mail.google.com^/mail/u/"
+      - "||accounts.google.com^/o/oauth2/"
+      - "||accounts.google.com^/signin/oauth/"
+      - "|http*://docs.google.*/"
+      - "|http*://accounts.google.*/"
+      - "||chat.google.com^/videoplayback/"
+      - "||drive.google.com^/videoplayback/"
+      - "||google.*^/drive/"
+      - "||google.*^/upload/drive/"
+      - "||news.google.com*hl="
+      - "||google.*^/s?tbm=map*gs_*=."
+      - "||google.*^/complete/search/"
+      - "||google.*^/setprefs/"
+      - "||google.*^/searchbyimage/"
+      - "||google.*^/appsactivity/"
+      - "||google.*^/aclk^"
+      - "||google.*^/safebrowsing/*/"
+      - "||google.*^/safe-browsing/*/"
+      - "||myaccount.google.*^"
+      - "||accounts.google.*^"
+      - "|http*://books.google."
+  linkumori-qvc.com:
+    domainPatterns:
+      - "||qvc.com^"
+    rules:
+      - sc
+      - qq
+  linkumori-startpage.com:
+    domainPatterns:
+      - "||startpage.com^"
+    rules:
+      - segment
+      - sc
+  linkumori-ebay.com:
+    domainPatterns:
+      - "||ebay.com^"
+    rules:
+      - mkgroupid
+      - crd
+      - chn
+      - mkrid
+      - mkpid
+      - mktype
+      - abcId
+      - segname
+      - emsid
+      - mkevt
+      - sojTags
+      - mkcid
+      - ch
+      - bu
+      - poi
+      - toolid
+      - ut
+      - osub
+      - customid
+      - euid
+      - campid
+  linkumori-open.spotify.com-2:
+    domainPatterns:
+      - "||open.spotify.com^"
+    rules:
+      - uid
+      - $3p
+      - si
+      - /^.*advertising_partner_name=.*/
+      - referral
+  linkumori-aliexpress.com-2:
+    domainPatterns:
+      - "||aliexpress.com^"
+    rules:
+      - gps-id
+      - cv
+      - pdp_npi
+      - initiative_id
+      - dp
+      - pdp_ext_f
+      - pdp_pi
+      - gatewayAdapt
+      - tt
+      - terminal_id
+      - _t
+      - utparam
+      - __tppBottom
+      - curPageLogUid
+    exceptions:
+      - "||login.aliexpress.us^"
+  linkumori-baidu.com-5:
+    domainPatterns:
+      - "||baidu.com^"
+    rules:
+      - prefixsug
+      - rqid
+      - tn
+      - rq
+      - eqid
+      - rsf
+      - inputT
+      - issp
+      - fenlei
+      - jid
+      - p_tk
+      - logid
+      - vit
+      - platform
+      - /^rsv_.*/
+      - hl_tag
+      - usm
+      - params_ssrt
+      - sa
+      - bsst
+      - miniId
+      - hisfilter
+      - gsid
+      - od
+      - rn
+      - sids
+      - f
+      - oq
+      - tpl_from
+      - fid
+      - dyTabStr
+      - rs_src
+      - iid
+      - rsp
+      - srcp
+      - category
+      - ivk_sa
+      - sfrom
+      - t_kt
+      - ps
+      - sourceFrom
+      - p_from
+      - asctag
+      - idctag
+      - query
+      - ct
+      - /^rsv.*/
+      - frs
+      - euri
+      - lattr
+      - nc
+      - lm
+      - pi
+      - pageFrom
+      - vslid
+      - xzhid
+      - n_type
+      - /^from.*/
+      - cl
+      - cf
+      - wd
+      - for
+      - prod_type
+  linkumori-haokan.baidu.com:
+    domainPatterns:
+      - "||haokan.baidu.com^"
+    rules:
+      - pd
+  linkumori-haokan.hao123.com:
+    domainPatterns:
+      - "||haokan.hao123.com^"
+    rules:
+      - pd
+      - context
+  linkumori-baike.baidu.com:
+    domainPatterns:
+      - "||baike.baidu.com^"
+    rules:
+      - lemmaId
+      - lemmaFrom
+      - lemmaTitle
+      - fromModule
+      - fromLemmaModule
+  linkumori-map.baidu.com:
+    domainPatterns:
+      - "||map.baidu.com^"
+    rules:
+      - ugc_ver
+      - compat
+      - ugc_type
+      - newfrom
+      - device_ratio
+      - pcevaname
+      - da_src
+  linkumori-wenku.baidu.com:
+    domainPatterns:
+      - "||wenku.baidu.com^"
+    rules:
+      - sxts
+      - rec_flag
+      - cc
+      - fixfr
+      - _wkts_
+      - aggId
+  linkumori-zhidao.baidu.com:
+    domainPatterns:
+      - "||zhidao.baidu.com^"
+    rules:
+      - qbl
+  linkumori-b23.tv:
+    domainPatterns:
+      - "||b23.tv^"
+    rules:
+      - ts
+      - /^share_.*/
+      - bbid
+  linkumori-iqiyi.com:
+    domainPatterns:
+      - "||iqiyi.com^"
+    rules:
+      - ssra
+      - source
+      - bkt
+      - pos
+      - pccenter_fr
+      - vfrm
+      - vfrmblk
+      - ssrt
+      - e
+      - stype
+      - pltfm
+      - sr
+      - r_source
+      - r_area
+      - flashvars
+      - s_source
+      - vfrmrst
+  linkumori-help.iqiyi.com:
+    domainPatterns:
+      - "||help.iqiyi.com^"
+    rules:
+      - entry
+  linkumori-sogou.com:
+    domainPatterns:
+      - "||sogou.com^"
+    rules:
+      - _asf
+      - interV
+      - fromTitle
+      - innerid
+      - sut
+      - oq
+      - entityid
+      - lkt
+      - hintidx
+      - _ast
+      - sugsuv
+      - w
+      - interation
+      - s_from
+      - sugtime
+      - ri
+      - /^stj.*/
+      - bh
+      - htdbg
+      - suglabid
+      - sst0
+      - /^hp.*/
+      - suguuid
+  linkumori-pb.sogou.com:
+    domainPatterns:
+      - "||pb.sogou.com^"
+    rules:
+      - uigs_cookie
+      - uigs_t
+      - scrnwi
+      - scrnhi
+  linkumori-mp.weixin.qq.com-2:
+    domainPatterns:
+      - "||mp.weixin.qq.com^"
+    rules:
+      - ascene
+      - count
+      - from_msgid
+      - scene
+      - devicetype
+      - version
+      - uin
+      - enterid
+      - chksm
+      - pass_ticket
+      - exportkey
+      - subscene
+      - xtrack
+      - from_itemidx
+      - key
+      - abtest_cookie
+      - sessionid
+      - ckhsm
+  linkumori-mail.qq.com:
+    domainPatterns:
+      - "||mail.qq.com^"
+    rules:
+      - r
+    exceptions:
+      - "||mail.google.com^/mail/u/"
+  linkumori-qq.com:
+    domainPatterns:
+      - "||qq.com^"
+    rules:
+      - ptag
+  linkumori-view.inews.qq.com:
+    domainPatterns:
+      - "||view.inews.qq.com^"
+    rules:
+      - refer
+      - ft
+  linkumori-archive.org:
+    domainPatterns:
+      - "||archive.org^"
+    rules:
+      - iax
+  linkumori-cdon.com:
+    domainPatterns:
+      - "||cdon.com^"
+    rules:
+      - g
+  linkumori-pbtech.com:
+    domainPatterns:
+      - "||pbtech.com^"
+    rules:
+      - qr
+  linkumori-son-video.com:
+    domainPatterns:
+      - "||son-video.com^"
+    rules:
+      - ae
+  linkumori-youtube.com:
+    domainPatterns:
+      - "||youtube.com^"
+    rules:
+      - ab_channel
+      - embeds_euri
+      - source_ve_path
+      - bp
+      - feature,~match-case
+      - gclid,~match-case
+      - kw,~match-case
+      - si,~match-case
+      - pp,~match-case
+      - "@@||youtube.com/signin?$removeparam"
+    exceptions:
+      - "||youtube.com^/signin?"
+  linkumori-postnord.com:
+    domainPatterns:
+      - "||postnord.com^"
+    rules:
+      - signed
+      - mobile
+  linkumori-ekstrabladet.dk:
+    domainPatterns:
+      - "||ekstrabladet.dk^"
+    rules:
+      - account
+      - ilc
+  linkumori-tradera.com:
+    domainPatterns:
+      - "||tradera.com^"
+    rules:
+      - transactionalEmail
+  linkumori-pinterest.mtsignup:
+    domainPatterns:
+      - "||pinterest.*mt=signup^"
+    rules:
+      - mt
+      - d
+  linkumori-pinterest:
+    domainPatterns:
+      - "||pinterest.*^"
+    rules:
+      - mt
+  linkumori-tcgplayer.com:
+    domainPatterns:
+      - "||tcgplayer.com^"
+    rules:
+      - productLineName
+      - setName
+  linkumori-humblebundle.com:
+    domainPatterns:
+      - "||humblebundle.com^"
+    rules:
+      - mcID
+      - linkID
+    referral:
+      - partner
+  linkumori-artstation.com:
+    domainPatterns:
+      - "||artstation.com^"
+    rules:
+      - /^\d.*/
+  linkumori-nytimes.comscmp.com:
+    domainPatterns:
+      - "||nytimes.com|scmp.com^"
+    rules:
+      - /^(?:pgtype)$/
+      - /^(?:section)$/
+  linkumori-hostinger.com:
+    domainPatterns:
+      - "||hostinger.com^"
+    rules:
+      - session
+  linkumori-riverisland.com:
+    domainPatterns:
+      - "||riverisland.com^"
+    rules:
+      - sem
+  linkumori-marksandspencer.com:
+    domainPatterns:
+      - "||marksandspencer.com^"
+    rules:
+      - bvstate
+  linkumori-xbox.com:
+    domainPatterns:
+      - "||xbox.com^"
+    rules:
+      - rtc
+      - xr
+  linkumori-deepdiscount.com:
+    domainPatterns:
+      - "||deepdiscount.com^"
+    rules:
+      - bid
+  linkumori-rightmove.co.uk:
+    domainPatterns:
+      - "||rightmove.co.uk^"
+    rules:
+      - csg
+  linkumori-thehackernews.com:
+    domainPatterns:
+      - "||thehackernews.com^"
+    rules:
+      - _m
+  linkumori-epidemicsound.com:
+    domainPatterns:
+      - "||epidemicsound.com^"
+    rules:
+      - _us
+      - _usx
+  linkumori-photojobz.com:
+    domainPatterns:
+      - "||photojobz.com^"
+    rules:
+      - hop
+  linkumori-microsoft.com:
+    domainPatterns:
+      - "||microsoft.com^"
+    rules:
+      - headerid
+      - /^AAAA.*/
+      - destrt
+    exceptions:
+      - "||microsoft.com^/*research/redirect"
+  linkumori-babbel.com:
+    domainPatterns:
+      - "||babbel.com^"
+    rules:
+      - bsc
+      - btp
+  linkumori-rei.com:
+    domainPatterns:
+      - "||rei.com^"
+    rules:
+      - target_id
+  linkumori-squarespace.com:
+    domainPatterns:
+      - "||squarespace.com^"
+    rules:
+      - subchannel
+  linkumori-verizon.com:
+    domainPatterns:
+      - "||verizon.com^"
+    rules:
+      - campaignSource
+      - vendorid
+      - campaignName
+      - campaignGroup
+  linkumori-discoveryplus.com:
+    domainPatterns:
+      - "||discoveryplus.com^"
+    rules:
+      - _referrer
+      - idp
+      - responseCode
+  linkumori-tui.com:
+    domainPatterns:
+      - "||tui.com^"
+    rules:
+      - agent
+  linkumori-hp.com:
+    domainPatterns:
+      - "||hp.com^"
+    rules:
+      - jumpid
+  linkumori-hinta.fi:
+    domainPatterns:
+      - "||hinta.fi^"
+    rules:
+      - v
+  linkumori-simplelogin.io:
+    domainPatterns:
+      - "||simplelogin.io^"
+    rules:
+      - slref
+  linkumori-taxscouts.com:
+    domainPatterns:
+      - "||taxscouts.com^"
+    rules:
+      - referralSource
+  linkumori-ting.com:
+    domainPatterns:
+      - "||ting.com^"
+    rules:
+      - lpn
+  linkumori-newegg.com:
+    domainPatterns:
+      - "||newegg.com^"
+    rules:
+      - quicklink
+      - nm_mc
+  linkumori-target.com:
+    domainPatterns:
+      - "||target.com^"
+    rules:
+      - clkid
+      - lnk
+      - lnm
+      - preselect
+  linkumori-dell.com:
+    domainPatterns:
+      - "||dell.com^"
+    rules:
+      - dgc
+      - VEN1
+      - gacd
+      - nclid
+  linkumori-expedia.com-2:
+    domainPatterns:
+      - "||expedia.com^"
+    rules:
+      - my_ad
+  linkumori-asahi.com:
+    domainPatterns:
+      - "||asahi.com^"
+    rules:
+      - iref
+  linkumori-malwarebytes.com:
+    domainPatterns:
+      - "||malwarebytes.com^"
+    rules:
+      - x-source
+      - ADDITIONAL_AFFID
+      - x-affid
+      - ADDITIONAL_x-source
+      - guard
+  linkumori-mediamarket.com:
+    domainPatterns:
+      - "||mediamarket.com^"
+    rules:
+      - rbtc
+  linkumori-sitepoint.com:
+    domainPatterns:
+      - "||sitepoint.com^"
+    rules:
+      - fromBlog
+  linkumori-euronews.com:
+    domainPatterns:
+      - "||euronews.com^"
+    rules:
+      - _ope
+  linkumori-belk.com:
+    domainPatterns:
+      - "||belk.com^"
+    rules:
+      - start
+  linkumori-blue-tomato.com:
+    domainPatterns:
+      - "||blue-tomato.com^"
+    rules:
+      - varid
+      - zanox
+  linkumori-spartoo.com:
+    domainPatterns:
+      - "||spartoo.com^"
+    rules:
+      - track_id
+      - sx
+  linkumori-as.com:
+    domainPatterns:
+      - "||as.com^"
+    rules:
+      - id_externo_noti
+      - m4
+      - m5
+      - m2
+      - m3
+      - omnil
+      - ssmdoc
+      - m1
+  linkumori-surfshark.com:
+    domainPatterns:
+      - "||surfshark.com^"
+    rules:
+      - transaction_id
+  linkumori-casper.com:
+    domainPatterns:
+      - "||casper.com^"
+    rules:
+      - gwlurl
+  linkumori-ifixit.com:
+    domainPatterns:
+      - "||ifixit.com^"
+    rules:
+      - sponsor
+  linkumori-greenmangaming.com:
+    domainPatterns:
+      - "||greenmangaming.com^"
+    rules:
+      - /^tap_.*/
+  linkumori-adorama.com:
+    domainPatterns:
+      - "||adorama.com^"
+    rules:
+      - sterm
+  linkumori-kohls.com:
+    domainPatterns:
+      - "||kohls.com^"
+    rules:
+      - bdrecsId
+      - kls_sbp
+      - prdPV
+      - pfm
+  linkumori-lightinthebox.com:
+    domainPatterns:
+      - "||lightinthebox.com^"
+    rules:
+      - url
+  linkumori-hoteles.com-2:
+    domainPatterns:
+      - "||hoteles.com^"
+    rules:
+      - tmid
+      - /^sub_.*/
+      - PSRC
+  linkumori-buschgardens.com:
+    domainPatterns:
+      - "||buschgardens.com^"
+    rules:
+      - AFS
+  linkumori-dollar.com:
+    domainPatterns:
+      - "||dollar.com^"
+    rules:
+      - SourceSystem
+      - sourcecode
+      - iata
+  linkumori-taskrabbit.com:
+    domainPatterns:
+      - "||taskrabbit.com^"
+    rules:
+      - creative_id
+  linkumori-kochava.com-2:
+    domainPatterns:
+      - "||kochava.com^"
+    rules:
+      - device_id
+      - /^app_.*/
+      - network_id
+  linkumori-sunbasket.com:
+    domainPatterns:
+      - "||sunbasket.com^"
+    rules:
+      - msb1
+      - muts
+      - msb2
+      - msb3
+  linkumori-skyscanner.com:
+    domainPatterns:
+      - "||skyscanner.com^"
+    rules:
+      - previousCultureSource
+      - redirectedFrom
+  linkumori-shopdisney.com:
+    domainPatterns:
+      - "||shopdisney.com^"
+    rules:
+      - EFC
+      - att
+  linkumori-saksfifthavenue.com-2:
+    domainPatterns:
+      - "||saksfifthavenue.com^"
+    rules:
+      - LScreativeid
+      - LSoid
+      - LSlinkid
+  linkumori-fubo.tv:
+    domainPatterns:
+      - "||fubo.tv^"
+    rules:
+      - irad
+      - irmp
+  linkumori-imobiliare.ro:
+    domainPatterns:
+      - "||imobiliare.ro^"
+    rules:
+      - rec_ref
+      - exprec
+  linkumori-oikotie.fi:
+    domainPatterns:
+      - "||oikotie.fi^"
+    rules:
+      - sRef
+  linkumori-cdninstagram.com:
+    domainPatterns:
+      - "||cdninstagram.com^"
+    rules:
+      - ccb
+      - _nc_sid
+      - efg
+  linkumori-nerdrooted.com:
+    domainPatterns:
+      - "||nerdrooted.com^"
+    rules:
+      - sfw
+  linkumori-music.apple.com:
+    domainPatterns:
+      - "||music.apple.com^"
+    rules:
+      - itsct
+      - itscg
+  linkumori-hpi.de:
+    domainPatterns:
+      - "||hpi.de^"
+    rules:
+      - tracking_id
+  linkumori-jasonsavard.com:
+    domainPatterns:
+      - "||jasonsavard.com^"
+    rules:
+      - cUrl
+  linkumori-xg4ken.com:
+    domainPatterns:
+      - "||xg4ken.com^"
+    rules:
+      - criteriaid
+      - prof
+      - kct
+      - kpid
+      - kdv
+      - kchid
+      - locphy
+  linkumori-macys.com-2:
+    domainPatterns:
+      - "||macys.com^"
+    rules:
+      - trackingid
+  linkumori-wsj.com:
+    domainPatterns:
+      - "||wsj.com^"
+    rules:
+      - inttrackingcode
+      - st
+  linkumori-bindright.com-2:
+    domainPatterns:
+      - "||bindright.com^"
+    rules:
+      - camp_id
+  linkumori-lendgo.com:
+    domainPatterns:
+      - "||lendgo.com^"
+    rules:
+      - lt
+      - rate
+      - apr
+  linkumori-unieuro.it:
+    domainPatterns:
+      - "||unieuro.it^"
+    rules:
+      - dedup
+  linkumori-philips.com:
+    domainPatterns:
+      - "||philips.com^"
+    rules:
+      - uuid
+      - linkname
+  linkumori-weidian.com:
+    domainPatterns:
+      - "||weidian.com^"
+    rules:
+      - ifr
+      - distributorid
+      - share_relation
+  linkumori-community.spiceworks.com:
+    domainPatterns:
+      - "||community.spiceworks.com^"
+    rules:
+      - carPos
+  linkumori-bleepingcomputer.com:
+    domainPatterns:
+      - "||bleepingcomputer.com^"
+    rules:
+      - cx
+  linkumori-bp.blogspot.com:
+    domainPatterns:
+      - "||bp.blogspot.com^"
+    rules:
+      - time
+  linkumori-buzzfeednews.com:
+    domainPatterns:
+      - "||buzzfeednews.com^"
+    rules:
+      - bfsource
+  linkumori-cellularcountry.com:
+    domainPatterns:
+      - "||cellularcountry.com^"
+    rules:
+      - zenid
+  linkumori-allbeauty.com:
+    domainPatterns:
+      - "||allbeauty.com^"
+    rules:
+      - abref
+  linkumori-despegar.com:
+    domainPatterns:
+      - "||despegar.com^"
+    rules:
+      - /^clt_.*/
+      - mktdata
+  linkumori-entradas.com:
+    domainPatterns:
+      - "||entradas.com^"
+    rules:
+      - referer_info
+  linkumori-officemonster.co.uk:
+    domainPatterns:
+      - "||officemonster.co.uk^"
+    rules:
+      - /^fo_.*/
+  linkumori-analytics.bluekai.com:
+    domainPatterns:
+      - "||analytics.bluekai.com^"
+    rules:
+      - phint
+  linkumori-hao123.com:
+    domainPatterns:
+      - "||hao123.com^"
+    rules:
+      - tn
+  linkumori-lazada.com:
+    domainPatterns:
+      - "||lazada.com^"
+    rules:
+      - laz_token
+      - dsource
+      - laz_share_info
+      - exlaz
+  linkumori-yandex.com:
+    domainPatterns:
+      - "||yandex.com^"
+    rules:
+      - clid
+      - sk
+  linkumori-cc.loginfra.com:
+    domainPatterns:
+      - "||cc.loginfra.com^"
+    rules:
+      - sx
+      - bw
+      - a
+      - py
+      - nsc
+      - px
+      - sy
+  linkumori-coupang.com:
+    domainPatterns:
+      - "||coupang.com^"
+    rules:
+      - wTime
+      - wPcid
+      - traceid
+      - wRef
+  linkumori-trendyol.com:
+    domainPatterns:
+      - "||trendyol.com^"
+    rules:
+      - link_contentid
+      - link_userID
+      - /^tyutm_.*/
+  linkumori-pulseway.com:
+    domainPatterns:
+      - "||pulseway.com^"
+    rules:
+      - rfid
+  linkumori-dw.com:
+    domainPatterns:
+      - "||dw.com^"
+    rules:
+      - maca
+  linkumori-verkkokauppa.com:
+    domainPatterns:
+      - "||verkkokauppa.com^"
+    rules:
+      - list
+  linkumori-gamivo.com:
+    domainPatterns:
+      - "||gamivo.com^"
+    rules:
+      - glv
+  linkumori-gearbest.com:
+    domainPatterns:
+      - "||gearbest.com^"
+    rules:
+      - lkid
+  linkumori-banggood.com-2:
+    domainPatterns:
+      - "||banggood.com^"
+    rules:
+      - custlinkid
+  linkumori-newark.com:
+    domainPatterns:
+      - "||newark.com^"
+    rules:
+      - COM
+  linkumori-market.yandex.ru:
+    domainPatterns:
+      - "||market.yandex.ru^"
+    rules:
+      - cpc
+  linkumori-everesttech.net:
+    domainPatterns:
+      - "||everesttech.net^"
+    rules:
+      - /^ev_.*/
+  linkumori-promofarma.com:
+    domainPatterns:
+      - "||promofarma.com^"
+    rules:
+      - etf-publisher
+      - etf-prdref
+      - etf-name
+  linkumori-kelkoogroup.net:
+    domainPatterns:
+      - "||kelkoogroup.net^"
+    rules:
+      - custom1
+  linkumori-welt.de:
+    domainPatterns:
+      - "||welt.de^"
+    rules:
+      - wtrid
+  linkumori-vimeo.com:
+    domainPatterns:
+      - "||vimeo.com^"
+    rules:
+      - owner
+  linkumori-dhgate.com:
+    domainPatterns:
+      - "||dhgate.com^"
+    rules:
+      - f
+  linkumori-cyberghostvpn.com-2:
+    domainPatterns:
+      - "||cyberghostvpn.com^"
+    rules:
+      - media_source
+      - brand
+  linkumori-zhihu.com:
+    domainPatterns:
+      - "||zhihu.com^"
+    rules:
+      - hybrid_search_extra
+      - hybrid_search_source
+  linkumori-theregister.com:
+    domainPatterns:
+      - "||theregister.com^"
+    rules:
+      - td
+  linkumori-dzone.com:
+    domainPatterns:
+      - "||dzone.com^"
+    rules:
+      - fromrel
+  linkumori-feedspot.com:
+    domainPatterns:
+      - "||feedspot.com^"
+    rules:
+      - _src
+  linkumori-shein.co.uk:
+    domainPatterns:
+      - "||shein.co.uk^"
+      - "||shein.com^"
+    rules:
+      - tag_ids
+      - adp
+      - rep
+      - icn
+      - scici
+      - userpath
+      - is_manual_change_site
+      - ici
+      - _t
+      - srctype
+      - ret
+  linkumori-milanoo.com:
+    domainPatterns:
+      - "||milanoo.com^"
+    rules:
+      - Promotion
+      - deduplication_channel
+  linkumori-deezer.com:
+    domainPatterns:
+      - "||deezer.com^"
+    rules:
+      - deferredFl
+  linkumori-espn.com:
+    domainPatterns:
+      - "||espn.com^"
+    rules:
+      - RuleNumberdoc
+      - ex_cid
+      - appsrcdoc
+      - platform
+  linkumori-mercadolibre.com.ar:
+    domainPatterns:
+      - "||mercadolibre.com.ar^"
+    rules:
+      - pdp_filters
+  linkumori-babybunting.com.au:
+    domainPatterns:
+      - "||babybunting.com.au^"
+    rules:
+      - cq_src
+      - cq_med
+      - cq_term
+      - cq_net
+      - cq_pos
+      - cq_plt
+      - cq_plac
+      - cq_con
+      - cq_cmp
+  linkumori-qwant.com:
+    domainPatterns:
+      - "||qwant.com^"
+    rules:
+      - client
+  linkumori-ecosia.org:
+    domainPatterns:
+      - "||ecosia.org^"
+    rules:
+      - addon
+  linkumori-cardif.fr:
+    domainPatterns:
+      - "||cardif.fr^"
+    rules:
+      - at_custom_var9
+      - at_custom_var10
+  linkumori-lookmovie211.xyz:
+    domainPatterns:
+      - "||lookmovie211.xyz^"
+    rules:
+      - sec
+      - sid
+  linkumori-nortonsafe.search.ask.com:
+    domainPatterns:
+      - "||nortonsafe.search.ask.com^"
+    rules:
+      - cmpgn
+      - tpr
+      - vendorsrc
+      - installsource
+      - os
+      - chn
+      - olpchannel
+      - doi
+      - templatecat
+      - p2
+  linkumori-oerproject.com:
+    domainPatterns:
+      - "||oerproject.com^"
+    rules:
+      - RegistrationSource
+  linkumori-eporner.com:
+    domainPatterns:
+      - "||eporner.com^"
+    rules:
+      - trx
+  linkumori-fandom.com:
+    domainPatterns:
+      - "||fandom.com^"
+    rules:
+      - so
+  linkumori-lindex.com:
+    domainPatterns:
+      - "||lindex.com^"
+    rules:
+      - affiliate_source
+  linkumori-tumblr.com:
+    domainPatterns:
+      - "||tumblr.com^"
+    rules:
+      - is_related_post
+  linkumori-sony.com:
+    domainPatterns:
+      - "||sony.com^"
+    rules:
+      - cpint
+  linkumori-baike.com:
+    domainPatterns:
+      - "||baike.com^"
+    rules:
+      - prd
+      - view_id
+      - search_id
+  linkumori-jcpenney.com:
+    domainPatterns:
+      - "||jcpenney.com^"
+    rules:
+      - catId
+      - productGridView
+      - Dr
+      - urlState
+      - badge
+      - selectedSKUId
+      - deptId
+  linkumori-bandcamp.com:
+    domainPatterns:
+      - "||bandcamp.com^"
+    rules:
+      - search_item_type
+      - search_match_part
+      - search_rank
+      - search_item_id
+      - search_page_no
+  linkumori-bstn.com:
+    domainPatterns:
+      - "||bstn.com^"
+    rules:
+      - indexName
+      - objectID
+      - queryID
+  linkumori-app.slack.com:
+    domainPatterns:
+      - "||app.slack.com^"
+    rules:
+      - entry_point
+  linkumori-nicovideo.jp:
+    domainPatterns:
+      - "||nicovideo.jp^"
+    rules:
+      - track
+  linkumori-onenote.com:
+    domainPatterns:
+      - "||onenote.com^"
+    rules:
+      - fromAR
+      - nf
+  linkumori-adobe.com:
+    domainPatterns:
+      - "||adobe.com^"
+    rules:
+      - mv2
+    referral:
+      - ref
+    exceptions:
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+  linkumori-columbiasportswear.com:
+    domainPatterns:
+      - "||columbiasportswear.com^"
+    rules:
+      - oid
+  linkumori-businessinsider.com-2:
+    domainPatterns:
+      - "||businessinsider.com^"
+    rules:
+      - amp
+      - opdoc
+      - r
+      - inline-endstory-related-recommendations
+  linkumori-whatsapp.com:
+    domainPatterns:
+      - "||whatsapp.com^"
+    rules:
+      - helpref
+  linkumori-dl-protect.com:
+    domainPatterns:
+      - "||dl-protect.com^"
+    rules:
+      - rl
+      - fn
+  linkumori-search.brave.com:
+    domainPatterns:
+      - "||search.brave.com^"
+    rules:
+      - source
+      - origin
+  linkumori-search.yahoo.com:
+    domainPatterns:
+      - "||search.yahoo.com^"
+    rules:
+      - fr2
+  linkumori-cbs42.com:
+    domainPatterns:
+      - "||cbs42.com^"
+    rules:
+      - ipid
+  linkumori-dzen.ru:
+    domainPatterns:
+      - "||dzen.ru^"
+    rules:
+      - yredirect
+  linkumori-neeva.com:
+    domainPatterns:
+      - "||neeva.com^"
+    rules:
+      - nva
+  linkumori-clicklogger.rm.uol.com.br:
+    domainPatterns:
+      - "||clicklogger.rm.uol.com.br^"
+    rules:
+      - oper
+      - msr
+      - grp
+  linkumori-notion.so:
+    domainPatterns:
+      - "||notion.so^"
+    rules:
+      - pscd
+      - gspk
+      - gsxid
+  linkumori-apnews.com:
+    domainPatterns:
+      - "||apnews.com^"
+    rules:
+      - user_email
+  linkumori-eastday.com:
+    domainPatterns:
+      - "||eastday.com^"
+    rules:
+      - qid
+      - cvid
+  linkumori-bookdepository.com-2:
+    domainPatterns:
+      - "||bookdepository.com^"
+    rules:
+      - sr
+      - qid
+  linkumori-xiaohongshu.com:
+    domainPatterns:
+      - "||xiaohongshu.com^"
+    rules:
+      - app_versiondoc
+      - share_from_user_hiddendoc
+      - appuiddoc
+      - app_platformdoc
+      - xhssharedoc
+      - apptimedoc
+      - xhsshare,~match-case
+      - author_share,~match-case
+      - type,~match-case
+      - xsec_source,~match-case
+      - share_from_user_hidden,~match-case
+      - app_version,~match-case
+      - ignoreEngage,~match-case
+      - app_platform,~match-case
+      - apptime,~match-case
+      - appuid,~match-case
+      - shareRedId,~match-case
+      - share_id,~match-case
+      - exSource,~match-case
+      - verifyUuid,~match-case
+      - verifyType,~match-case
+      - verifyBiz,~match-case
+      - "@@||edith.xiaohongshu.com/api/sns/web/v1/user/hover_card$removeparam"
+  linkumori-login.afreecatv.com:
+    domainPatterns:
+      - "||login.afreecatv.com^"
+    rules:
+      - szFrom
+    exceptions:
+      - "||login.meijer.com^/*?ref="
+      - "||login.progressive.com^"
+      - "||login.ingbank.pl^"
+      - "||login.aliexpress.us^"
+  linkumori-typeform.com:
+    domainPatterns:
+      - "||typeform.com^"
+    rules:
+      - typeform-source
+  linkumori-cdc.gov:
+    domainPatterns:
+      - "||cdc.gov^"
+    rules:
+      - ACSTrackingID
+      - deliveryName
+      - ACSTrackingLabel
+  linkumori-ilo.org:
+    domainPatterns:
+      - "||ilo.org^"
+    rules:
+      - ssSourceSiteId
+  linkumori-store.hbr.org:
+    domainPatterns:
+      - "||store.hbr.org^"
+    rules:
+      - fromSku
+      - fromSkuRelated
+  linkumori-kongregate.com:
+    domainPatterns:
+      - "||kongregate.com^"
+    rules:
+      - acomplete
+  linkumori-shrunken.com:
+    domainPatterns:
+      - "||shrunken.com^"
+    rules:
+      - shortUrlDomain
+  linkumori-disneyplus.com-2:
+    domainPatterns:
+      - "||disneyplus.com^"
+    rules:
+      - distributionPartner
+  linkumori-homedepot.com:
+    domainPatterns:
+      - "||homedepot.com^"
+    rules:
+      - fromReminder
+  linkumori-bugs.co.kr:
+    domainPatterns:
+      - "||bugs.co.kr^"
+    rules:
+      - wl_ref
+  linkumori-bild.de:
+    domainPatterns:
+      - "||bild.de^"
+    rules:
+      - t_ref
+  linkumori-whitepages.com:
+    domainPatterns:
+      - "||whitepages.com^"
+    rules:
+      - wp_medium
+      - wp_term
+      - wp_content
+      - wp_source
+  linkumori-ambcrypto.com:
+    domainPatterns:
+      - "||ambcrypto.com^"
+      - "||glispa.com^"
+    rules:
+      - wp_source
+  linkumori-thisismoney.co.uk:
+    domainPatterns:
+      - "||thisismoney.co.uk^"
+    rules:
+      - molReferrerUrl
+  linkumori-smh.com.au:
+    domainPatterns:
+      - "||smh.com.au^"
+    rules:
+      - btisdoc
+  linkumori-manchestereveningnews.co.uk:
+    domainPatterns:
+      - "||manchestereveningnews.co.uk^"
+    rules:
+      - kopdoc
+  linkumori-tsn.ca:
+    domainPatterns:
+      - "||tsn.ca^"
+    rules:
+      - tsn-amp
+  linkumori-iplt20.com:
+    domainPatterns:
+      - "||iplt20.com^"
+    rules:
+      - tagNames
+  linkumori-deepl.com:
+    domainPatterns:
+      - "||deepl.com^"
+    rules:
+      - pdf
+      - cta
+  linkumori-kahoot.it:
+    domainPatterns:
+      - "||kahoot.it^"
+    rules:
+      - refer_method,~match-case
+  linkumori-substack.com:
+    domainPatterns:
+      - "||substack.com^"
+    rules:
+      - sddoc
+  linkumori-open.substack.com:
+    domainPatterns:
+      - "||open.substack.com^"
+    rules:
+      - rdoc
+  linkumori-euromaidanpress.com:
+    domainPatterns:
+      - "||euromaidanpress.com^"
+    rules:
+      - swcfpcdoc
+  linkumori-app.snyk.io:
+    domainPatterns:
+      - "||app.snyk.io^"
+    rules:
+      - pagedoc
+  linkumori-uslecce.it:
+    domainPatterns:
+      - "||uslecce.it^"
+    rules:
+      - et
+  linkumori-easyfundraising.org.uk:
+    domainPatterns:
+      - "||easyfundraising.org.uk^"
+    rules:
+      - efr_medium
+      - efr_campaign
+      - efr_source
+  linkumori-lego.com:
+    domainPatterns:
+      - "||lego.com^"
+      - "||fortnite.com^"
+    rules:
+      - icmp
+  linkumori-grafana.com:
+    domainPatterns:
+      - "||grafana.com^"
+    rules:
+      - plcmt
+  linkumori-make.com:
+    domainPatterns:
+      - "||make.com^"
+    rules:
+      - fromImt
+  linkumori-gamedeveloper.com:
+    domainPatterns:
+      - "||gamedeveloper.com^"
+    rules:
+      - iiris-ref
+  linkumori-gitlab.com:
+    domainPatterns:
+      - "||gitlab.com^"
+    rules:
+      - glm_source
+      - referrer_actiondoc
+      - glm_content
+      - ref_type
+    exceptions:
+      - "||cloudflare.com^/"
+      - "||prismic.io^/"
+      - "||tangerine.ca^/"
+      - "||gitlab.com^/"
+  linkumori-google.com:
+    domainPatterns:
+      - "||google.com^"
+    rules:
+      - fg
+    exceptions:
+      - "||mail.google.com^/mail/u/"
+      - "||accounts.google.com^/o/oauth2/"
+      - "||accounts.google.com^/signin/oauth/"
+      - "|http*://docs.google.*/"
+      - "|http*://accounts.google.*/"
+      - "||chat.google.com^/videoplayback/"
+      - "||drive.google.com^/videoplayback/"
+      - "||google.*^/drive/"
+      - "||google.*^/upload/drive/"
+      - "||news.google.com*hl="
+      - "||google.*^/s?tbm=map*gs_*=."
+      - "||google.*^/complete/search/"
+      - "||google.*^/setprefs/"
+      - "||google.*^/searchbyimage/"
+      - "||google.*^/appsactivity/"
+      - "||google.*^/aclk^"
+      - "||google.*^/safebrowsing/*/"
+      - "||google.*^/safe-browsing/*/"
+      - "||myaccount.google.*^"
+      - "||accounts.google.*^"
+      - "|http*://books.google."
+  linkumori-bk8win8.com:
+    domainPatterns:
+      - "||bk8win8.com^"
+    rules:
+      - aftcamp
+  linkumori-avast.com:
+    domainPatterns:
+      - "||avast.com^"
+    rules:
+      - __cf_chl_rt_tk
+  linkumori-slack.com:
+    domainPatterns:
+      - "||slack.com^"
+    rules:
+      - t
+  linkumori-chase.com:
+    domainPatterns:
+      - "||chase.com^"
+    rules:
+      - jp_cmp
+  linkumori-peacocktv.com:
+    domainPatterns:
+      - "||peacocktv.com^"
+    rules:
+      - orig_re
+      - method
+  linkumori-cartoonbrew.com:
+    domainPatterns:
+      - "||cartoonbrew.com^"
+    rules:
+      - cbtr
+  linkumori-researchgate.net:
+    domainPatterns:
+      - "||researchgate.net^"
+    rules:
+      - _tp
+  linkumori-bet.com:
+    domainPatterns:
+      - "||bet.com^"
+    rules:
+      - xrs
+  linkumori-xvideos.com:
+    domainPatterns:
+      - "||xvideos.com^"
+    rules:
+      - sxcaf
+  linkumori-cmswire.com:
+    domainPatterns:
+      - "||cmswire.com^"
+    rules:
+      - topic_id
+      - is_rec
+  linkumori-simplermedia.com:
+    domainPatterns:
+      - "||simplermedia.com^"
+    rules:
+      - smg_source
+      - smg_campaign
+      - smg_medium
+      - smg_content
+  linkumori-tkqlhce.com:
+    domainPatterns:
+      - "||tkqlhce.com^"
+    rules:
+      - sdate
+  linkumori-localmonero.co:
+    domainPatterns:
+      - "||localmonero.co^"
+    rules:
+      - rc
+  linkumori-mechanicalkeyboards.com:
+    domainPatterns:
+      - "||mechanicalkeyboards.com^"
+    rules:
+      - creator
+  linkumori-audible.com:
+    domainPatterns:
+      - "||audible.com^"
+    rules:
+      - ipRedirectOriginalURL
+      - creativeId
+      - /^ref(?!(?:_?|errer)(?:=|$))/
+      - pageLoadId
+      - ipRedirectFrom
+      - source_code
+    referral:
+      - /^(?:ref_?|referrer)(?:=|$)/
+    exceptions:
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+  linkumori-cyber-ad01.cc:
+    domainPatterns:
+      - "||cyber-ad01.cc^"
+    rules:
+      - ip
+  linkumori-domains.ch:
+    domainPatterns:
+      - "||domains.ch^"
+    referral:
+      - REF
+  linkumori-mcafee.com-2:
+    domainPatterns:
+      - "||mcafee.com^"
+    rules:
+      - csrc
+      - cctype
+      - ccstype
+  linkumori-blogger.com:
+    domainPatterns:
+      - "||blogger.com^"
+    rules:
+      - bpli
+  linkumori-tempo.co:
+    domainPatterns:
+      - "||tempo.co^"
+    rules:
+      - tracking_page_direct
+  linkumori-teknosa.com:
+    domainPatterns:
+      - "||teknosa.com^"
+    rules:
+      - adp_oid
+      - adp_cid
+  linkumori-n11.com:
+    domainPatterns:
+      - "||n11.com^"
+    rules:
+      - pfx
+      - adj_adnomia_click_id
+      - adj_t
+  linkumori-cimri.com:
+    domainPatterns:
+      - "||cimri.com^"
+    rules:
+      - offerCount
+      - commentCount
+      - offerFiltered
+      - hasFavorite
+      - platformName
+      - offerSponsored
+      - photoCount
+  linkumori-bybit.com-2:
+    domainPatterns:
+      - "||bybit.com^"
+    rules:
+      - /^sa_utm_.*/
+  linkumori-privatbank.ua:
+    domainPatterns:
+      - "||privatbank.ua^"
+    rules:
+      - visit_id
+  linkumori-fifa.com:
+    domainPatterns:
+      - "||fifa.com^"
+    rules:
+      - entryPoint
+  linkumori-affiliate.insider.com:
+    domainPatterns:
+      - "||affiliate.insider.com^"
+    rules:
+      - postSlug
+      - amazonTrackingID
+      - postID
+      - h
+      - platform
+  linkumori-temu.com:
+    domainPatterns:
+      - "||temu.com^"
+    rules:
+      - _x_ns_sku_id
+  linkumori-temu.com-2:
+    domainPatterns:
+      - "||temu.com^"
+    rules:
+      - _x_vst_scene
+      - _x_ads_account
+      - _x_gmc_account
+      - _x_ads_set
+      - mkt_rec
+      - _x_ns_source
+      - _x_ads_sub_channel
+      - _x_ns_match_type
+      - _x_ads_id
+      - _x_ns_device
+      - _x_gmc_catalog
+      - _x_ads_channel
+      - refer_page_sn
+      - _x_ns_msclkid
+      - _p_rfs
+      - _x_ads_creative_id
+  linkumori-bedbathandbeyond.com:
+    domainPatterns:
+      - "||bedbathandbeyond.com^"
+    rules:
+      - searchidx
+      - osp
+      - lyceumGuid
+      - refccid
+  linkumori-datareportal.com:
+    domainPatterns:
+      - "||datareportal.com^"
+    rules:
+      - rq
+  linkumori-monsterhunternow.com:
+    domainPatterns:
+      - "||monsterhunternow.com^"
+    rules:
+      - source_caller
+  linkumori-login.yahoo.com:
+    domainPatterns:
+      - "||login.yahoo.com^"
+    rules:
+      - activity
+      - .src
+      - pspid
+    exceptions:
+      - "||login.meijer.com^/*?ref="
+      - "||login.progressive.com^"
+      - "||login.ingbank.pl^"
+      - "||login.aliexpress.us^"
+  linkumori-smartrecruiters.com:
+    domainPatterns:
+      - "||smartrecruiters.com^"
+    rules:
+      - km_matchtype
+  linkumori-streamable.com:
+    domainPatterns:
+      - "||streamable.com^"
+    rules:
+      - src_player
+      - src_internal
+  linkumori-thefocusfuel.com:
+    domainPatterns:
+      - "||thefocusfuel.com^"
+    rules:
+      - snowball
+  linkumori-shop.samsung.com:
+    domainPatterns:
+      - "||shop.samsung.com^"
+    rules:
+      - hmz_inf
+      - hmz_lid
+      - hmz_campaign
+  linkumori-koreaherald.com:
+    domainPatterns:
+      - "||koreaherald.com^"
+    rules:
+      - ACE_SEARCH
+  linkumori-abcnyheter.no:
+    domainPatterns:
+      - "||abcnyheter.no^"
+    rules:
+      - nr
+  linkumori-windscribe.com:
+    domainPatterns:
+      - "||windscribe.com^"
+    rules:
+      - pcpid
+  linkumori-ubereats.com:
+    domainPatterns:
+      - "||ubereats.com^"
+    rules:
+      - sub-campaign
+      - marketing-visitor-id
+  linkumori-carousell.com:
+    domainPatterns:
+      - "||carousell.com^"
+    rules:
+      - t-referrer_sort_by
+      - t-referrer_request_id
+      - t-tap_index
+      - t-referrer_source
+      - t-source
+      - t-referrer_search_query
+      - t-referrer_search_query_source
+      - t-referrer_page_type
+      - t-referrer_category_id
+      - t-referrer_browse_type
+      - t-id
+  linkumori-qzone.qq.com:
+    domainPatterns:
+      - "||qzone.qq.com^"
+    rules:
+      - cellid
+      - bp7
+      - jumptoqzone
+      - subid
+      - subtype
+      - bp2
+      - res_uin
+      - loginfrom
+      - bp1
+      - blog_photo
+      - ciphertext
+      - g
+      - g_f
+  linkumori-urlshare.cn:
+    domainPatterns:
+      - "||urlshare.cn^"
+    rules:
+      - plateform
+      - loginuin
+      - src_uin
+      - _wv
+      - cli_scene
+      - apptype
+      - srctype
+      - src_scene
+  linkumori-intersport.com:
+    domainPatterns:
+      - "||intersport.com^"
+    rules:
+      - cgid
+  linkumori-gumroad.com:
+    domainPatterns:
+      - "||gumroad.com^"
+    rules:
+      - recommended_by
+  linkumori-booking.com:
+    domainPatterns:
+      - "||booking.com^"
+    rules:
+      - aid
+      - redirected
+      - srpvid
+      - sid
+  linkumori-docs.kernel.org:
+    domainPatterns:
+      - "||docs.kernel.org^"
+      - "||money.smt.docomo.ne.jp^"
+    referral:
+      - ref
+    exceptions:
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+  linkumori-sky.it:
+    domainPatterns:
+      - "||sky.it^"
+    rules:
+      - social
+      - zoneid
+  linkumori-zoominfo.com:
+    domainPatterns:
+      - "||zoominfo.com^"
+    rules:
+      - ch_source
+  linkumori-landevei.no:
+    domainPatterns:
+      - "||landevei.no^"
+    rules:
+      - email
+  linkumori-gamestop.com-2:
+    domainPatterns:
+      - "||gamestop.com^"
+      - "||ubisoft.com^"
+    rules:
+      - maltcode
+  linkumori-shopee:
+    domainPatterns:
+      - "||shopee.com^"
+      - "||shopee.co.th^"
+    rules:
+      - publish_id
+      - sp_atk
+      - xptdk
+  linkumori-lazada:
+    domainPatterns:
+      - "||lazada.com^"
+      - "||lazada.co.th^"
+      - "||lazada.co.id^"
+      - "||lazada.com.my^"
+      - "||lazada.com.ph^"
+      - "||lazada.sg^"
+      - "||lazada.vn^"
+    rules:
+      - clickTrackInfo
+      - abid
+      - pvid
+      - ad_src
+      - spm
+      - src
+      - from
+      - scm
+      - pa
+      - pid_pvid
+      - did
+      - mp
+      - cid
+      - impsrc
+      - pos
+  linkumori-regex:
+    domainPatterns:
+      - "||google.*^"
+    rules:
+      - ls_rcp
+      - gs_lcrp
+      - gs_lcp
+      - sca_esv
+      - source
+      - ei
+      - oq
+      - gs_lp
+      - sclient
+      - sourceid
+      - ie
+      - ved
+      - uact
+      - client
+      - dpr
+      - sei
+      - je
+      - usg
+      - pcampaignid
+      - cad
+      - dcr
+      - aqs
+      - atyp
+      - rlz
+      - sxsrf
+      - _u
+      - vet
+      - sa
+      - esrc
+      - cd
+      - site
+      - i-would-rather-use-firefox
+      - gs_ssp
+      - sca_upv
+      - fbs
+      - cshid
+      - biw
+      - bih
+      - ictx
+      - iflsig
+      - hl
+    exceptions:
+      # Ad clicks need their original parameters to reach the destination.
+      - "||google.*^/aclk^"
+  linkumori-regex-2:
+    domainPatterns:
+      - "||amazon.*^/s/"
+      - "||amazon.*^/s?"
+      - "||amazon.*^/s|"
+    rules:
+      - "|pd_rd_"
+      - "|pf_rd_"
+      - qid
+      - sr
+      - srs
+      - "|__mk_"
+      - spIA
+      - ms3_c
+      - ie
+      - refRID
+      - colid
+      - coliid
+      - adId
+      - qualifier
+      - _encoding
+      - smid
+      - field-lbr_brands_browse-bin
+      - ref
+      - th
+      - sprefix
+      - crid
+      - keywords
+      - "|cv_ct_"
+      - linkCode
+      - creativeASIN
+      - ascsubtag
+      - aaxitk
+      - hsa_cr_id
+      - "|sb-ci-"
+      - dchild
+      - camp
+      - creative
+      - content-id
+      - dib
+      - dib_tag
+      - sp_csd
+      - AssociateTag
+      - c
+      - hvadid
+      - hvbmt
+      - hvdev
+      - hvlocphy
+      - hvnetw
+      - hvqmt
+      - hvrand
+      - hvtargid
+      - hydadcr
+      - initialIssue
+      - ingress
+      - linkId
+      - pd_rd_i
+      - pd_rd_r
+      - pd_rd_w
+      - pd_rd_wg
+      - pf_rd_i
+      - pf_rd_m
+      - pf_rd_p
+      - pf_rd_s
+      - pf_rd_t
+      - pf_rd_w
+      - plattr
+      - rdc
+      - ts_id
+      - visitId
+      - vtr
+      - store_ref
+      - ref_
+      - pf_rd_r
+    referral:
+      - tag
+    exceptions:
+      - "|http*://*/-/refs/switch*?*ref=."
+      - "|http*://*/-/refs/switch*?*ref_=."
+      - "|http*://git.*?*ref=*/"
+      - "|http*://git.*?*ref_=*/"
+      - "|http*://gitlab.*?*ref=*/"
+      - "|http*://gitlab.*?*ref_=*/"
+  linkumori-global:
+    domainPatterns:
+      - "*"
+    rules:
+      - utm_source
+      - utm_medium
+      - utm_campaign
+      - utm_term
+      - utm_content
+      - utm_id
+      - utm_referrer
+      - utm_name
+      - ga_source
+      - ga_medium
+      - ga_campaign
+      - ga_term
+      - ga_content
+      - yclid,~match-case
+      - _openstat,~match-case
+      - fb_action_types
+      - fb_action_ids
+      - fb_source
+      - fb_ref
+      - fbclid,~match-case
+      - action_object_map
+      - action_type_map
+      - gs_l,~match-case
+      - mkt_tok,~match-case
+      - hmb_campaign
+      - hmb_medium
+      - hmb_source
+      - gclid,~match-case
+      - otm_source
+      - otm_medium
+      - otm_campaign
+      - otm_content
+      - otm_term
+      - cmpid,~match-case
+      - os_ehash,~match-case
+      - _ga,~match-case
+      - _gl,~match-case
+      - __twitter_impression,~match-case
+      - wt_mc
+      - wtrid,~match-case
+      - mc_
+      - dclid,~match-case
+      - Echobox,~match-case
+      - spm,~match-case
+      - vn_
+      - tracking_source,~match-case
+      - ceneo_spo,~match-case
+      - itm_campaign
+      - itm_medium
+      - itm_source
+      - __hsfp,~match-case
+      - __hssc,~match-case
+      - __hstc,~match-case
+      - _hsenc,~match-case
+      - __s,~match-case
+      - hsCtaTracking,~match-case
+      - mc_eid
+      - mc_cid
+      - mc_tc
+      - ml_subscriber,~match-case
+      - ml_subscriber_hash,~match-case
+      - msclkid,~match-case
+      - oly_anon_id,~match-case
+      - oly_enc_id,~match-case
+      - rb_clickid,~match-case
+      - s_cid,~match-case
+      - vero_conv,~match-case
+      - vero_id,~match-case
+      - wickedid,~match-case
+      - twclid,~match-case
+      - mtm_content
+      - mtm_keyword
+      - mtm_group
+      - mtm_cid
+      - mtm_medium
+      - mtm_placement
+      - mtm_source
+      - mtm_campaign
+      - "@@*files.oaiusercontent.com$removeparam,domain=chatgpt.com"
+      - "@@||productionresultssa12.blob.core.windows.net$removeparam,domain=github.com"
+      - /^utm(_[a-z_]*)?=/
+      - /^mtm(_[a-z_]*)?=/
+      - /^ga_[a-z_]+=/
+      - /^fb_action_(types|ids)=/
+      - /^fb_(source|ref)=/
+      - /^action_(object|type|ref)_map=/
+      - /^hmb_(campaign|medium|source)=/
+      - srsltid,~match-case
+      - /^otm_[a-z_]*=/
+      - /^wt_?z?mc=/
+      - /^vn(_[a-z]*)+=/
+      - /^itm_(campaign|medium|source)=/
+      - /^mc_(eid|cid|tc)=/
+      - "@@||mail.google.com/mail/u/$removeparam"
+      - "@@||accounts.google.com/o/oauth2/$removeparam"
+      - "@@||accounts.google.com/signin/oauth/$removeparam"
+      - "@@||news.google.com.*?hl=$removeparam"
+      - "@@||google.*/async/.*$removeparam"
+      - "@@||matrix.org/_matrix/$removeparam"
+      - "@@||myaccount.google.*^$removeparam"
+      - "@@||accounts.google.*^$removeparam"
+      - "@@||comment-cdn.9gag.com/*comment-list.json?$removeparam"
+      - "@@||battle.net/login$removeparam"
+      - "@@||blizzard.com/oauth2$removeparam"
+      - "@@||kreditkarten-banking.lbb.de^$removeparam"
+      - "@@||www.tinkoff.ru^$removeparam"
+      - "@@||www.cyberport.de/adscript.php$removeparam"
+      - "@@||amazon.*/message-us?$removeparam"
+      - "@@||authorization.td.com^$removeparam"
+      - "@@||support.steampowered.com^$removeparam"
+      - "@@||privacy.vakmedianet.nl/*ref=$removeparam"
+      - "@@||sso.serverplan.com/manage2fa/check?ref=$removeparam"
+      - "@@||login.meijer.com/*?ref=$removeparam"
+      - "@@||facebook.com/groups/member_bio/bio_dialog/$removeparam"
+      - "@@||api.taiga.io^$removeparam"
+      - "@@||gog.com/click.html$removeparam"
+      - "@@||login.progressive.com^$removeparam"
+      - "@@||www.sephora.com/api/$removeparam"
+      - "@@||www.contestgirl.com^$removeparam"
+      - "@@||agenciatributaria.gob.es^$removeparam"
+      - "@@||login.ingbank.pl^$removeparam"
+      - "@@|wss://zoom.us^$removeparam"
+      - "@@||api.bilibili.com^$removeparam"
+      - "@@||onet.pl/*?*utm_campaign=$removeparam"
+      - "@@||stripe.com/*?*referrer=$removeparam"
+      - "@@||lichess.org/login*referrer=$removeparam"
+      - "@@||microsoft.com/*research/redirect$removeparam"
+      - "@@||like.co/api/like/likebutton/*?*referrer=$removeparam"
+      - "@@||button.like.co/in/*referrer=$removeparam"
+      - "@@||www.mma.go.kr^$removeparam"
+      - "@@||github.com^$removeparam"
+      - "@@||billiger.de/*mc=$removeparam"
+      - "@@||youtrack.cloud^$removeparam"
+      - "@@||cu.bankid.com^$removeparam"
+      - "@@||login.aliexpress.us^$removeparam"
+      - "@@||ieeexplore.ieee.org^$removeparam"
+      - "@@||sendgb.com/upload/?*utm_source=$removeparam"
+      - "@@||firebaseappdistribution.googleapis.com/app-binary-downloads/projects/?*utm_source=$removeparam"
+      - "@@||irs.gov^$removeparam"
+      - "@@||amazon-adsystem.*/v3/oor?$removeparam"
+      - "@@||youtube.com/signin?$removeparam"
+      - "@@||facebook.com/photo.php?$removeparam"
+      - "@@||facebook.com/privacy/specific_audience_selector_dialog/$removeparam"
+      - "@@||facebook.com/photo/download/$removeparam"
+      - "@@||twitter.com/i/redirect$removeparam"
+      - "@@||x.com/i/redirect$removeparam"
+      - "@@||bing.*/WS/redirect/$removeparam"
+      - "@@||indeed.com/rc/clk$removeparam"
+      - "@@||mozilla.org/api$removeparam"
+      - "@@||space.bilibili.com^$removeparam"
+      - "@@||marketscreener.com/search/?$removeparam"
+      - "@@||edith.xiaohongshu.com/api/sns/web/v1/user/hover_card$removeparam"
+      - "@@||tix.axs.com^$removeparam=utm_campaign"
+      - "@@||tix.axs.com^$removeparam=utm_content"
+      - "@@||tix.axs.com^$removeparam=utm_medium"
+      - "@@||tix.axs.com^$removeparam=utm_source"
+      - "@@||tix.axs.com^$removeparam=utm_term"
+      - "@@||transfernow.net/*/dltransfer$removeparam"
+      - "@@||webapps.sftc.org/captcha/captcha.dll$removeparam"
+    exceptions:
+      - "||amazon.*^/gp/*redirector.html"
+      - "||amazon.*^/gp/*cart/ajax-update.html"
+      - "||amazon.*^/gp/*video/api/"
+      - "||amazon.*^/hz/reviews-render/ajax/"
+      - "||amazon.*^/message-us?"
+      - "||amazon.*^/s?"
+      - "||mail.google.com^/mail/u/"
+      - "||accounts.google.com^/o/oauth2/"
+      - "||accounts.google.com^/signin/oauth/"
+      - "|http*://docs.google.*/"
+      - "|http*://accounts.google.*/"
+      - "||chat.google.com^/videoplayback/"
+      - "||drive.google.com^/videoplayback/"
+      - "||google.*^/drive/"
+      - "||google.*^/upload/drive/"
+      - "||news.google.com*hl="
+      - "||google.*^/s?tbm=map*gs_*=."
+      - "||google.*^/complete/search/"
+      - "||google.*^/setprefs/"
+      - "||google.*^/searchbyimage/"
+      - "||google.*^/appsactivity/"
+      - "||google.*^/aclk^"
+      - "||google.*^/safebrowsing/*/"
+      - "||google.*^/safe-browsing/*/"
+      - "||matrix.org^/_matrix/"
+      - "||cloudflare.com^/"
+      - "||prismic.io^/"
+      - "||tangerine.ca^/"
+      - "||gitlab.com^/"
+      - "||myaccount.google.*^"
+      - "||accounts.google.*^"
+      - "||gcsip.com^*?*ref=."
+      - "||gcsip.com^*?*ref_=."
+      - "||gcsip.nl^*?*ref=."
+      - "||gcsip.nl^*?*ref_=."
+      - "|http*://bugtracker.*?*ref=*/"
+      - "|http*://bugtracker.*?*ref_=*/"
+      - "||comment-cdn.9gag.com^/*comment-list.json?"
+      - "||battle.net^/login"
+      - "||blizzard.com^/oauth2"
+      - "||kreditkarten-banking.lbb.de^"
+      - "||www.tinkoff.ru^"
+      - "||www.cyberport.de^/adscript.php"
+      - "||tweakers.net^/ext/lt.dsp?*ref=."
+      - "||tweakers.net^/ext/lt.dsp?*ref_=."
+      - "||amazon.*/message-us?"
+      - "||authorization.td.com^"
+      - "||support.steampowered.com^"
+      - "||privacy.vakmedianet.nl^/*ref="
+      - "||sso.serverplan.com^/manage2fa/check?ref="
+      - "||login.meijer.com^/*?ref="
+      - "||facebook.com^/login_alerts/"
+      - "||facebook.com^/ajax/"
+      - "||facebook.com^/should_add_browser/"
+      - "||facebook.com^/groups/member_bio/bio_dialog/"
+      - "||api.taiga.io^"
+      - "||gog.com^/click.html"
+      - "||login.progressive.com^"
+      - "||www.sephora.com^/api/"
+      - "||www.contestgirl.com^"
+      - "||agenciatributaria.gob.es^"
+      - "||login.ingbank.pl^"
+      - "|wss://zoom.us"
+      - "||api.bilibili.com^"
+      - "||onet.pl^/*?*utm_campaign="
+      - "||stripe.com^/*?*referrer="
+      - "||lichess.org^/login*referrer="
+      - "||microsoft.com^/*research/redirect"
+      - "||like.co^/api/like/likebutton/*?*referrer="
+      - "||button.like.co^/in/*referrer="
+      - "||www.mma.go.kr^"
+      - "||github.com^"
+      - "||billiger.de^/*mc="
+      - "||youtrack.cloud^"
+      - "||cu.bankid.com^"
+      - "||login.aliexpress.us^"
+      - "||amazon-adsystem.*/v3/oor?"
+      - "||youtube.com^/signin?"
+      - "||facebook.com^/*plugins/"
+      - "||facebook.com^/*ajax/"
+      - "||facebook.com^/dialog/share/"
+      - "||facebook.com^/dialog/send/"
+      - "||facebook.com^/photo.php?"
+      - "||facebook.com^/privacy/specific_audience_selector_dialog/"
+      - "||facebook.com^/photo/download/"
+      - "||twitter.com^/i/redirect"
+      - "||x.com^/i/redirect"
+      - "||bing.*/WS/redirect/"
+      - "||indeed.com^/rc/clk"
+      - "||mozilla.org^/api"
+      - "||space.bilibili.com^"
+      - "||marketscreener.com^/search/?"
+      - "||tix.axs.com^"
+      - "||transfernow.net^/*/dltransfer"
+      - "||webapps.sftc.org^/captcha/captcha.dll"
+      - "||track.sendle.com^/tracking"
+      - "|http*://books.google."
+      - "|http*://docs.google."
+      - "|http*://accounts.google."
+      - "||chat.google.com^/videoplayback"
+      - "||drive.google.com^/videoplayback"
+      - "||google.*^/s?tbm=map*gs_*="
+      - "||google.*^/complete/search"
+      - "||google.*^/setprefs"
+      - "||google.*^/searchbyimage"
+      - "||google.*^/appsactivity"
+      - "||google.*^/safebrowsing/"
+      - "||google.*^/safe-browsing/"
+      - "||cloudflare.com^"
+      - "||prismic.io^"
+      - "||tangerine.ca^"
+      - "||gitlab.com^"
+      - "||gcsip.com^*?*ref="
+      - "||gcsip.com^*?*ref_="
+      - "||gcsip.nl^*?*ref="
+      - "||gcsip.nl^*?*ref_="
+      - "|http*://*/-/refs/switch*?*ref="
+      - "|http*://*/-/refs/switch*?*ref_="
+      - "|http*://bugtracker.*?*ref="
+      - "|http*://bugtracker.*?*ref_="
+      - "||tweakers.net^/ext/lt.dsp?*ref="
+      - "||tweakers.net^/ext/lt.dsp?*ref_="
+      - "|http*://git.*?*ref="
+      - "|http*://git.*?*ref_="
+      - "|http*://gitlab.*?*ref="
+      - "|http*://gitlab.*?*ref_="
+      - "||facebook.com^/dialog/share"
+      - "||facebook.com^/dialog/send"
+  linkumori-80000hours.org:
+    domainPatterns:
+      - "||80000hours.org^"
+    rules:
+      - int_campaign,~match-case
+  linkumori-airbnb.*:
+    domainPatterns:
+      - "||airbnb.*^"
+    rules:
+      - federated_search_id,~match-case
+      - search_type,~match-case
+      - source,~match-case
+      - source_impression_id,~match-case
+  linkumori-aliyuncs.com:
+    domainPatterns:
+      - "||aliyuncs.com^"
+    rules:
+      - "||arms-retcode.aliyuncs.com^$removeparam=pid"
+      - "||arms-retcode.aliyuncs.com^$removeparam=uid"
+      - "||arms-retcode.aliyuncs.com^$removeparam=tag"
+      - "||arms-retcode.aliyuncs.com^$removeparam=release"
+      - "||arms-retcode.aliyuncs.com^$removeparam=environment"
+      - "||arms-retcode.aliyuncs.com^$removeparam=sample"
+      - "||arms-retcode.aliyuncs.com^$removeparam=behavior"
+      - "||arms-retcode.aliyuncs.com^$removeparam=enableSPA"
+      - "||arms-retcode.aliyuncs.com^$removeparam=enableLinkTrace"
+      - "||arms-retcode.aliyuncs.com^$removeparam=page"
+      - "||arms-retcode.aliyuncs.com^$removeparam=begin"
+      - "||arms-retcode.aliyuncs.com^$removeparam=c2"
+      - "||arms-retcode.aliyuncs.com^$removeparam=c3"
+      - "||arms-retcode.aliyuncs.com^$removeparam=success"
+      - "||arms-retcode.aliyuncs.com^$removeparam=code"
+      - "||arms-retcode.aliyuncs.com^$removeparam=msg"
+      - "||arms-retcode.aliyuncs.com^$removeparam=api"
+      - "||arms-retcode.aliyuncs.com^$removeparam=traceId"
+      - "||arms-retcode.aliyuncs.com^$removeparam=pv_id"
+      - "||arms-retcode.aliyuncs.com^$removeparam=flag"
+      - "||arms-retcode.aliyuncs.com^$removeparam=sr"
+      - "||arms-retcode.aliyuncs.com^$removeparam=vp"
+      - "||arms-retcode.aliyuncs.com^$removeparam=ct"
+      - "||arms-retcode.aliyuncs.com^$removeparam=_v"
+      - "||arms-retcode.aliyuncs.com^$removeparam=sampling"
+      - "||arms-retcode.aliyuncs.com^$removeparam=dl"
+      - "||arms-retcode.aliyuncs.com^$removeparam=post_res"
+  linkumori-bing.*:
+    domainPatterns:
+      - "||bing.*^"
+    rules:
+      - sk,~match-case
+      - sp,~match-case
+      - sc,~match-case
+      - qs,~match-case
+      - qp,~match-case
+      - "@@||bing.*/WS/redirect/$removeparam"
+  linkumori-ceneo.pl:
+    domainPatterns:
+      - "||ceneo.pl^"
+    rules:
+      - tag,~match-case
+  linkumori-deeplearning.ai:
+    domainPatterns:
+      - "||deeplearning.ai^"
+    rules:
+      - ecid,~match-case
+      - _hsmi,~match-case
+      - _hsenc,~match-case
+  linkumori-facebook.com:
+    domainPatterns:
+      - "||facebook.com^"
+    rules:
+      - /^hc_[a-z_%\[\]0-9]*=/
+      - /^[a-z]*ref[a-z]*=/
+      - __tn__,~match-case
+      - eid,~match-case
+      - /^__(xts|cft)__(\[|%5B)\d(\]|%5D)=/
+      - comment_tracking,~match-case
+      - dti,~match-case
+      - app,~match-case
+      - video_source,~match-case
+      - ftentidentifier,~match-case
+      - pageid,~match-case
+      - padding,~match-case
+      - ls_ref,~match-case
+      - action_history,~match-case
+      - tracking,~match-case
+      - referral_code,~match-case
+      - referral_story_type,~match-case
+      - eav,~match-case
+      - sfnsn,~match-case
+      - idorvanity,~match-case
+      - wtsid,~match-case
+      - rdc,~match-case
+      - rdr,~match-case
+      - paipv,~match-case
+      - _nc_x,~match-case
+      - _rdr,~match-case
+      - mibextid,~match-case
+      - "@@||facebook.com/groups/member_bio/bio_dialog/$removeparam"
+      - "@@||facebook.com/photo.php?$removeparam"
+      - "@@||facebook.com/privacy/specific_audience_selector_dialog/$removeparam"
+      - "@@||facebook.com/photo/download/$removeparam"
+  linkumori-forbes.com:
+    domainPatterns:
+      - "||forbes.com^"
+    rules:
+      - sh,~match-case
+  linkumori-google.*:
+    domainPatterns:
+      - "||google.*^"
+    rules:
+      - /^bi[a-z]*=/
+      - /^gfe_[a-z]*=/
+      - ei,~match-case
+      - /^gs_[a-z]*=/
+      - oq,~match-case
+      - esrc,~match-case
+      - uact,~match-case
+      - cd,~match-case
+      - cad,~match-case
+      - /^gws_[a-z]*=/
+      - atyp,~match-case
+      - vet,~match-case
+      - _u,~match-case
+      - je,~match-case
+      - dcr,~match-case
+      - ie,~match-case
+      - sei,~match-case
+      - dpr,~match-case
+      - /^btn[a-z]*=/
+      - aqs,~match-case
+      - sourceid,~match-case
+      - sxsrf,~match-case
+      - rlz,~match-case
+      - i-would-rather-use-firefox,~match-case
+      - pcampaignid,~match-case
+      - /^sca_(esv|upv)=/
+      - iflsig,~match-case
+      - fbs,~match-case
+      - ictx,~match-case
+      - cshid,~match-case
+      - "@@||mail.google.com/mail/u/$removeparam"
+      - "@@||accounts.google.com/o/oauth2/$removeparam"
+      - "@@||accounts.google.com/signin/oauth/$removeparam"
+      - "@@||google.*/async/.*$removeparam"
+      - "@@||myaccount.google.*^$removeparam"
+      - "@@||accounts.google.*^$removeparam"
+      - "@@||google.com^$removeparam=ei,xmlhttprequest"
+    exceptions:
+      - "||google.*^/aclk^"
+  linkumori-idealo.de:
+    domainPatterns:
+      - "||idealo.de^"
+    rules:
+      - sid,~match-case
+      - src,~match-case
+      - siteId,~match-case
+      - lcb,~match-case
+      - leadOutUrl,~match-case
+      - offerListId,~match-case
+      - osId,~match-case
+      - cancelUrl,~match-case
+      - disc,~match-case
+  linkumori-lazada.*:
+    domainPatterns:
+      - "||lazada.*^"
+    rules:
+      - clickTrackInfo,~match-case
+      - abid,~match-case
+      - pvid,~match-case
+      - ad_src,~match-case
+      - spm,~match-case
+      - src,~match-case
+      - from,~match-case
+      - scm,~match-case
+      - pa,~match-case
+      - pid_pvid,~match-case
+      - did,~match-case
+      - mp,~match-case
+      - cid,~match-case
+      - impsrc,~match-case
+      - pos,~match-case
+  linkumori-lidl.*:
+    domainPatterns:
+      - "||lidl.*^"
+    rules:
+      - "||newsletter.lidl.*^$removeparam=x"
+  linkumori-mercadolivre.com:
+    domainPatterns:
+      - "||mercadolivre.com^"
+    rules:
+      - DEAL_ID,~match-case
+      - L,~match-case
+      - S,~match-case
+      - T,~match-case
+      - V,~match-case
+      - pdp_filters,~match-case
+      - position,~match-case
+      - search_layout,~match-case
+      - tracking_id,~match-case
+      - type,~match-case
+      - /^c_[_a-zA-Z]+=/
+      - /^me\.[_a-zA-Z]+=/
+      - /^reco_[_a-zA-Z]+=/
+      - ad_click_id,~match-case
+  linkumori-metro.co.uk:
+    domainPatterns:
+      - "||metro.co.uk^"
+    rules:
+      - ito,~match-case
+  linkumori-nikkei.com:
+    domainPatterns:
+      - "||nikkei.com^"
+    rules:
+      - adid,~match-case
+      - i_cid,~match-case
+      - n_cid,~match-case
+      - waad,~match-case
+  linkumori-nordwolle.com:
+    domainPatterns:
+      - "||nordwolle.com^"
+    rules:
+      - _sc,~match-case
+      - _sid,~match-case
+      - _ss,~match-case
+  linkumori-nova.cz:
+    domainPatterns:
+      - "||nova.cz^"
+    rules:
+      - sznclid,~match-case
+      - dop_ab_variant,~match-case
+      - dop_source_zone_name,~match-case
+      - dop_req_id,~match-case
+      - dop_id,~match-case
+  linkumori-office-partner.de:
+    domainPatterns:
+      - "||office-partner.de^"
+    rules:
+      - sPartner,~match-case
+      - campaign,~match-case
+  linkumori-oup.com:
+    domainPatterns:
+      - "||oup.com^"
+    rules:
+      - "||academic.oup.com^$removeparam=redirectedFrom"
+  linkumori-redditmail.com:
+    domainPatterns:
+      - "||redditmail.com^"
+    rules:
+      - "%24deep_link,domain=click.redditmail.com,~match-case"
+      - /^\x24deep_link=/,domain=click.redditmail.com
+      - correlation_id,domain=click.redditmail.com,~match-case
+      - ref_campaign,domain=click.redditmail.com,~match-case
+      - ref_source,domain=click.redditmail.com,~match-case
+      - "%243p,domain=click.redditmail.com,~match-case"
+      - /^\x243p=/,domain=click.redditmail.com
+      - "%24original_url,domain=click.redditmail.com,~match-case"
+      - /^\x24original_url=/,domain=click.redditmail.com
+      - _branch_match_id,domain=click.redditmail.com,~match-case
+      - share_id,domain=click.redditmail.com,~match-case
+  linkumori-shopee.*:
+    domainPatterns:
+      - "||shopee.*^"
+    rules:
+      - publish_id,~match-case
+      - sp_atk,~match-case
+      - xptdk,~match-case
+  linkumori-thetimes.co.uk:
+    domainPatterns:
+      - "||thetimes.co.uk^"
+    rules:
+      - shareToken,~match-case
+  linkumori-weibo.*:
+    domainPatterns:
+      - "||weibo.*^"
+    rules:
+      - weibo_id,~match-case
+      - dt_dapp,~match-case
+  linkumori-yandex.*:
+    domainPatterns:
+      - "||yandex.*^"
+    rules:
+      - lr,~match-case
+      - redircnt,~match-case
+  linkumori-youtu.be:
+    domainPatterns:
+      - "||youtu.be^"
+    rules:
+      - feature,~match-case
+      - gclid,~match-case
+      - kw,~match-case
+      - si,~match-case
+      - pp,~match-case

@@ -1,0 +1,508 @@
+                            Logical Short License
+
+                       Licensor: (c) 2024-2027 Subham Mahesh
+
+   Preamble
+
+      All rights in the Software are reserved by the owners of its
+      intellectual property rights, except for the licenses under copyright,
+      Sui Generis Database Rights, patent rights, registered design rights,
+      and unregistered design rights granted under this License. This License
+      does not grant any trademark rights, or any other intellectual property
+      rights or other rights that are not mentioned in it.
+
+   1. Definitions
+
+      Unless specified otherwise, all terms defined in this License shall be
+      interpreted in the context in which they are used and shall include
+      their grammatical and spelling variations and cognate expressions.
+      Unless specified otherwise in Sections 2 and 3, any intellectual
+      property right mentioned in this License shall be assumed to include
+      both its registered and unregistered forms.
+
+      "License" shall mean the grants, conditions, and other terms set out in
+      Sections 1 through 16 of this document and in Exhibit A.
+
+      "Licensor" shall mean each individual or entity that holds copyright,
+      Sui Generis Database Rights, patent rights, registered design rights, or
+      unregistered design rights in the Software or in a portion of it, or is
+      authorized by the holder of those rights, and that licenses any of those
+      rights in the Software or that portion under this License.
+
+      "Software" shall mean the software distributed under this License, in
+      Source Form or Object Form, and its associated documentation files.
+
+      "Source Form" shall mean the preferred form for making modifications,
+      including source code, documentation source, and configuration files.
+
+      "Object Form" shall mean any form resulting from the mechanical
+      transformation or translation of Source Form, including compiled object
+      code, executable or minified code, and generated documentation.
+
+      "NOTICE file" shall mean a text file, included in the distribution of
+      the Software or of an Adaptation, that is named "NOTICE" (without a file
+      extension) or "NOTICE.txt", in any capitalization, or that has another
+      name and is identified as a NOTICE file as described in Exhibit A.
+
+      "Control" (or "control") of an entity shall mean (i) the power, direct
+      or indirect, to cause the direction or management of such entity,
+      whether by contract or otherwise; (ii) ownership of fifty percent (50%)
+      or more of the outstanding shares; or (iii) beneficial ownership of such
+      entity.
+
+      "Legal Entity" shall mean the union of the acting entity and all other
+      entities that control, are controlled by, or are under common control
+      with that entity.
+
+      "Affiliates" shall mean entities that control, are controlled by, or are
+      under common control with the acting entity under this License.
+
+      "Formal Legal Presence" shall mean a Licensor's habitual residence in a
+      jurisdiction, or its established place of business there through a Legal
+      Entity or through an Affiliate involved in distributing the Software
+      there, but only if the Licensor controls that Legal Entity or Affiliate.
+
+      "You" (or "Your") shall mean the licensee, being an individual or Legal
+      Entity obtaining a copy of the Software or exercising rights granted
+      under this License.
+
+      "Third Party" shall mean anyone who is neither You nor a Licensor.
+
+      "Adaptation" shall mean any modification, alteration, arrangement,
+      transformation, translation, or other adaptation of the Software,
+      including any derivative work thereof, in Source Form or Object Form.
+      For the purposes of this License, an Adaptation shall not include works
+      that remain separable from, or merely link (or bind by name) to the
+      interfaces of, the Software and Adaptations thereof.
+
+      "Rights Owner" shall mean the individual or Legal Entity that holds the
+      copyright, Sui Generis Database Rights, patent rights, registered design
+      rights, or unregistered design rights in a Contribution.
+
+      "Contribution" shall mean any work of authorship, or other subject
+      matter protected under applicable law, including the original version of
+      the Software and any modifications or additions to the Software or to
+      Adaptations, that the Rights Owner, or an individual or Legal Entity
+      authorized to act on behalf of the Rights Owner, either:
+
+      (i) intentionally submits to a Licensor for inclusion in the Software,
+           where "submits" means sending any form of electronic, verbal, or
+           written communication to that Licensor or its representatives,
+           including but not limited to communication on electronic mailing
+           lists, source code control systems, and issue tracking systems that
+           are managed by, or on behalf of, that Licensor for the purpose of
+           discussing and improving the Software, but excluding communication
+           that is conspicuously marked or otherwise designated in writing by
+           the Rights Owner as "Not a Contribution"; or
+
+      (ii) makes available under this License, alone or as part of the
+           Software or an Adaptation, in any form and by any means, where that
+           work or subject matter was created by or on behalf of the Rights
+           Owner, or the Rights Owner has acquired the copyright, Sui Generis
+           Database Rights, patent rights, registered design rights, or
+           unregistered design rights pertaining to that work or subject
+           matter governed by this License. Distributing any other material,
+           whether or not as part of an Adaptation, does not make that
+           material a Contribution of the distributor.
+
+      The Contribution of a Licensor is each Contribution that this Licensor,
+      or someone authorized to act on its behalf, has submitted or made
+      available in this way.
+
+      "Sui Generis Database Rights" shall mean rights other than copyright
+      resulting from Directive 96/9/EC of the European Parliament and of the
+      Council of 11 March 1996 on the legal protection of databases, as
+      amended and/or succeeded, as well as other essentially equivalent rights
+      anywhere worldwide. They shall be treated as intellectual property
+      rights for the purposes of this License.
+
+      "Worldwide" (or "worldwide") shall mean everywhere in the world and
+      beyond it, including at sea, in the air, in outer space, on any
+      celestial body, and anywhere beyond, whether known now or discovered
+      later.
+
+   2. Copyright and Database Rights License
+
+      Subject to the conditions of Section 4, each Licensor hereby grants to
+      You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, and
+      irrevocable license under copyright and Sui Generis Database Rights to
+      deal in the Software without restriction, including, without limitation,
+      the rights to use, reproduce, merge, publish, publicly display, publicly
+      perform, distribute, sublicense, and/or sell copies of the Software, and
+      to prepare Adaptations and deal in them in the same manner.
+
+      The license granted under this section applies to Sui Generis Database
+      Rights only to the extent that they are recognized and protected under
+      applicable law. Where they apply, it includes the right to extract,
+      reuse, reproduce, and share all or a substantial portion of the contents
+      of any database included in the Software. Nothing in this License
+      creates Sui Generis Database Rights where applicable law does not
+      recognize them.
+
+   3. Grant of Patent and Design License or Permission
+
+      Subject to the terms and conditions of this License, each Licensor
+      hereby grants to You a perpetual, worldwide, non-exclusive, no-charge,
+      royalty-free, irrevocable (except as stated in this section) license
+      under patent rights, registered design rights, and unregistered design
+      rights to make, have made, use, offer to sell, sell, import, and
+      otherwise transfer the Software, where such license applies only to
+      those patent claims, registered design rights, and unregistered design
+      rights licensable by such Licensor that are necessarily infringed by
+      their Contribution(s) alone or by combination of their Contribution(s)
+      with the Software to which such Contribution(s) was submitted.
+
+      The license under unregistered design rights also covers Adaptations,
+      provided that such Adaptations do not infringe any registered design
+      right or unregistered design right that is not governed by this License,
+      and comply with any registered design grant made under this License.
+
+      If You institute patent or registered design litigation against any
+      entity (including a cross-claim or counterclaim in a lawsuit) alleging
+      that the Software or a Contribution incorporated within the Software
+      constitutes direct or contributory infringement of any patent or
+      registered design right, then any patent and registered design licenses
+      granted to You under this License for the Software shall terminate as of
+      the date such litigation is filed.
+
+      Where a license under any applicable patent, registered design, or
+      unregistered design law is not recognized or given effect under the
+      applicable law, including due to the lack of a procedure that applicable
+      law requires, the grant made by each Licensor under this section shall
+      be construed as a permission to the fullest extent permitted by
+      applicable law. That permission shall have the same scope, duration,
+      conditions, limitations, and termination provisions as the license that
+      would otherwise have been granted under this section.
+
+      In that case, only that license is affected, and the license granted
+      under Section 2 and every other right and permission under this License
+      remain in full effect. Where such a procedure is not fulfilled, no such
+      license is granted under this section in that jurisdiction, but that
+      permission still applies.
+
+      In this section, unregistered design rights do not include copyright,
+      which is licensed under Section 2.
+
+   4. Notices and Your Terms
+
+      (a) Licensor notice and License. The licenses granted under Sections 2
+          and 3 are conditional upon the above Licensor notice and the text of
+          this License being included in all copies or substantial portions of
+          the Software, including copies or substantial portions contained in
+          an Adaptation.
+
+      (b) Notices in Source Form. You must retain, in the Source Form of the
+          Software and of any Adaptation that You distribute, all copyright,
+          patent, trademark, and attribution notices from the Source Form of
+          the Software, excluding those notices that do not pertain to any
+          part of what You distribute.
+
+      (c) NOTICE file. If the Software includes a NOTICE file as part of its
+          distribution, any copy of the Software or of an Adaptation that You
+          distribute, in Source Form or Object Form, must include a readable
+          copy of the attribution notices contained in that file, excluding
+          those notices that do not pertain to any part of what You
+          distribute, in at least one of the following places: within a NOTICE
+          file distributed as part of that copy; within the Source Form or
+          documentation, if provided along with that copy; or within a display
+          generated by the Software or the Adaptation, if and wherever such
+          third-party notices normally appear.
+
+      (d) Effect and additions. The contents of the NOTICE file are for
+          informational purposes only and do not modify this License. You may
+          add Your own attribution notices within Adaptations that You
+          distribute, alongside or as an addendum to the NOTICE text from the
+          Software, provided that such additional attribution notices cannot
+          be construed as modifying this License.
+
+      (e) Your own statement and terms. You may add Your own intellectual
+          property ownership statement to Your modifications, and may provide
+          additional or different license terms and conditions for the use,
+          reproduction, or distribution of Your modifications, or of an
+          Adaptation as a whole, provided that Your use, reproduction, and
+          distribution of the Software otherwise comply with the conditions of
+          this License.
+
+      (f) Inaccurate notices. If the NOTICE file, or any notice in it, is
+          inaccurate, because of Your modifications or for any other reason,
+          You may correct, alter, or remove the inaccurate part, whoever
+          caused the inaccuracy, but only as far as needed to fix a factual
+          inaccuracy of which You have sufficient knowledge. A Licensor or its
+          successor may request, but cannot compel, such a correction.
+
+      (g) Excused failures. You are excused from any failure to comply with
+          this section that results from an inaccuracy that You did not cause.
+
+   5. Licensors, Trademarks, Moral Rights, and Reserved Rights
+
+      Each Licensor grants the licenses under Sections 2 and 3 only in respect
+      of its own Contribution, and only in respect of the copyright, Sui
+      Generis Database Rights, patent rights, registered design rights, and
+      unregistered design rights that it is legally entitled to license.
+
+      This License does not grant permission to use the trade names,
+      trademarks, service marks, or product names of any Licensor, except as
+      required for reasonable and customary use in describing the origin of
+      the Software and in reproducing the content of the NOTICE file and the
+      other notices that Section 4 requires You to retain.
+
+      Moral rights, such as the right of integrity, are not licensed under
+      this License, nor are publicity, privacy, and/or other similar
+      personality rights; however, to the extent possible, each Licensor
+      waives and/or agrees not to assert any such rights held by that Licensor
+      to the limited extent necessary to allow You to exercise the rights
+      granted under this License, but not otherwise.
+
+      Except as expressly granted in Sections 2 and 3, and as stated above for
+      trademarks and for moral and similar rights, this License does not grant
+      any rights under any other intellectual property rights held by any
+      Licensor.
+
+   6. Submission of Contributions
+
+      Unless You explicitly state otherwise, any Contribution that You
+      intentionally submit to a Licensor for inclusion in the Software shall
+      be under the terms and conditions of this License, without any
+      additional terms or conditions.
+
+      Notwithstanding the above, nothing in this section supersedes or
+      modifies the terms of any separate license agreement that You may have
+      executed with a Licensor regarding such Contributions.
+
+   7. Disclaimer of Warranty
+
+      Unless required by applicable law or agreed to in writing, each Licensor
+      provides the Software, including its Contribution, on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied,
+      including, without limitation, any warranties or conditions of TITLE,
+      NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE.
+      In this section, "conditions" refers to contractual promises about the
+      Software and not to the conditions of this License that You must meet.
+
+      A Licensor does not represent that it holds any patent rights,
+      registered design rights, or unregistered design rights just because it
+      has licensed a Contribution under this License. The license granted
+      under Section 3 may not be fully enforceable or recognized worldwide,
+      including in Your jurisdiction.
+
+      You are solely responsible for determining the appropriateness of using
+      or distributing the Software or an Adaptation, and for verifying whether
+      any license under patent rights, registered design rights, or
+      unregistered design rights has been granted to You, and You assume any
+      risks associated with Your exercise of rights and permissions under this
+      License. Neither responsibility is a condition of this License.
+
+      A warranty agreed to in writing binds only the Licensor or other
+      individual or entity that agreed to it.
+
+   8. Limitation of Liability
+
+      In no event and under no legal theory, whether in tort (including
+      negligence), contract, or otherwise, unless required by applicable law
+      (such as deliberate and grossly negligent acts) or agreed to in writing,
+      shall any Licensor be liable to You for damages, including any direct,
+      indirect, special, incidental, or consequential damages of any character
+      arising as a result of this License or out of the use or inability to
+      use the Software (including but not limited to damages for loss of
+      goodwill, work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Licensor has been
+      advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability
+
+      While distributing the Software or an Adaptation, You may choose to
+      offer, and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License.
+
+      However, in accepting such obligations, You may act only on Your own
+      behalf and on Your sole responsibility, not on behalf of any other
+      Licensor, and only if You agree to indemnify, defend, and hold each
+      other Licensor harmless for any liability incurred by, or claims
+      asserted against, that Licensor by reason of Your accepting any such
+      warranty or additional liability.
+
+   10. Compliance with Laws
+
+      You are informed that You are expected to comply with all laws that
+      apply to You, including consumer protection laws and any laws that
+      control export, import, or distribution. Compliance with those laws is
+      not a condition of this License, and a failure to comply with them is
+      not, by itself, a breach of this License, but You, and not any Licensor,
+      are responsible for it.
+
+   11. Severability
+
+      If any provision of this License is held invalid or unenforceable, that
+      provision shall be reformed to the minimum extent necessary to make it
+      valid and enforceable, and shall be enforced as reformed to the fullest
+      extent permitted by applicable law. If it cannot be so reformed, it
+      shall be severed from this License. In either case, the remaining
+      provisions shall remain in effect.
+
+   12. Successors and Assigns
+
+      This License shall be binding upon and inure to the benefit of each
+      Licensor and You, and their respective heirs, successors, and assigns.
+
+      Any transfer by a Licensor of its copyright, Sui Generis Database
+      Rights, patent rights, registered design rights, or unregistered design
+      rights in or covering its Contribution shall be subject to the licenses
+      already granted under this License. An individual or entity acquiring
+      those rights does not, by reason of that acquisition alone, grant a
+      license under any other patent rights, registered design rights, or
+      unregistered design rights that it holds.
+
+      An individual or entity that acquires a Licensor's rights in its
+      Contribution may enforce this License as that Licensor could, to the
+      extent of the rights acquired, including for infringement occurring
+      before the acquisition where those claims were also transferred.
+      References to a Licensor in Sections 4, 5, 7, 8, 9, 10, and 14 include
+      that successor.
+
+      Any individual or entity succeeding to Your rights under this License
+      takes them subject to its conditions and to any termination that has
+      already occurred under Section 3.
+
+      This section also applies continuously to any further succession.
+
+   13. Term and Effect of Unmet Conditions
+
+      The licenses granted under this License do not terminate except as
+      expressly stated in Section 3.
+
+      Failure to meet a condition of this License does not terminate any
+      license granted under it. Any exercise of rights without meeting the
+      applicable conditions is outside the scope of the license and shall be
+      treated as infringement of the relevant rights to the extent provided by
+      applicable law.
+
+      Any exercise of rights that meets the applicable conditions remains
+      licensed, regardless of any earlier failure to meet them. Meeting the
+      conditions later does not excuse infringement that has already occurred.
+
+   14. Dispute Resolution and Jurisdiction
+
+      This section applies subject to applicable law, and unless a Licensor or
+      its authorized representative agrees otherwise in writing with You.
+
+      (a) Default forum. Any litigation or other dispute resolution proceeding
+          between You and a Licensor arising out of or relating to this
+          License shall take place in the jurisdiction where the defendant
+          currently maintains its principal place of business or, if it has
+          none, its habitual residence.
+
+      (b) Forum for infringement. If You distribute the Software or an
+          Adaptation within or outside the jurisdiction where You maintain
+          Your principal place of business or, if You have none, Your habitual
+          residence, a Licensor may instead bring litigation arising out of or
+          relating to this License against You in any jurisdiction, including
+          Your jurisdiction, where an infringement by You of that Licensor's
+          rights in the Software has occurred or is alleged to have occurred.
+          It does not matter whether Your principal place of business or
+          habitual residence is in that jurisdiction; the Licensor may pursue
+          litigation in any jurisdiction where the infringement has occurred
+          or is alleged to have occurred.
+
+      (c) Forum where a Licensor is present. If a Licensor distributes the
+          Software in a jurisdiction where that Licensor has a Formal Legal
+          Presence, and You received the Software from that Licensor in that
+          jurisdiction, You may instead bring litigation arising out of or
+          relating to this License against that Licensor in that jurisdiction.
+          This paragraph does not apply to any Affiliate of a Licensor, or any
+          other entity incidentally affiliated with a Licensor, that is not
+          involved in distributing the Software, and the presence of such an
+          Affiliate or entity is not a presence of that Licensor.
+
+      (d) Remedies. Wherever a Licensor's rights in the Software are
+          infringed, or are alleged to have been infringed, that Licensor may,
+          in any dispute arising out of or relating to this License, use any
+          remedy, cause of action, legal principle, or other legal mechanism
+          available under the laws of the jurisdiction where the infringement
+          has occurred or is alleged to have occurred. This may include any
+          lawful remedies offered by Third Parties. It also includes the right
+          of that Licensor to demand lawful remedies from You for the
+          infringement or alleged infringement.
+
+      (e) Cross-claims and counterclaims. Nothing in this section prevents You
+          or a Licensor from bringing a cross-claim or counterclaim relating
+          to this License. Such a cross-claim or counterclaim is limited to
+          the same jurisdiction in which the litigation was brought. This
+          does not limit a Licensor's right to bring separate litigation under
+          paragraph (b). This paragraph does not limit the effect of patent or
+          registered design litigation under Section 3.
+
+      (f) Distribution in any jurisdiction. You agree that nothing in
+          paragraphs (a) and (c) applies to a dispute arising from Your
+          distribution of the Software or an Adaptation in any jurisdiction,
+          including Your jurisdiction. Such a dispute shall be governed solely
+          by paragraphs (b) and (d), except that a Licensor may, at its own
+          discretion, bring the litigation under paragraph (a) instead. Such
+          litigation shall be governed by the laws and legal principles of the
+          jurisdiction where the infringement has occurred or is alleged to
+          have occurred.
+
+   15. No Lawyer-Client Relationship
+
+      Using, applying, or distributing this License does not create a
+      lawyer-client relationship with its author, any Licensor, or anyone
+      else.
+
+   16. Translations
+
+      The English version of this License is the official version. A
+      translation may be provided by You, provided that You ensure that this
+      English version is also conveyed. For any conflict, the English version
+      shall be referred to.
+
+   END OF TERMS AND CONDITIONS
+
+   ---------------------------------------------------------------------------
+
+   Exhibit A. How to Apply the Logical Short License to Your Work
+
+      This exhibit is part of the License. It explains how to apply the
+      License to Your own work, and it adds no condition to the rights granted
+      under the License.
+
+      Include a copy of the License in your work, typically in a file called
+      LICENSE, with the fields enclosed by brackets "[]" in its Licensor
+      notice replaced with your own identifying information. Consider also
+      including a NOTICE file that references the License.
+
+      (a) Full Notice. To apply the License to specific files in your work,
+          attach the following notice, with the fields enclosed by brackets
+          "[]" replaced with your own identifying information. (Don't include
+          the brackets!) Enclose the text in the appropriate comment syntax
+          for the file format. We also recommend that you include a file or
+          class name and a description of purpose on the same "printed page"
+          as the copyright notice, for easier identification within
+          third-party archives.
+
+           Copyright (c) [yyyy] [name of licensor]
+
+           Licensed under the Logical Short License (the "License");
+           you may not use this file except in compliance with the License.
+           The License is in the file LICENSE at the root of this project.
+
+           Unless required by applicable law or agreed to in writing, software
+           distributed under the License is distributed on an "AS IS" BASIS,
+           WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+           implied. See the License for the specific language governing
+           permissions and limitations under the License.
+
+      (b) Short Notice. The following short notice may be used instead of the
+          full notice, provided that a copy of the License accompanies the
+          work, or a location where one can be obtained at no charge is given
+          with it. Either notice applies the License to the work, and both
+          have the same effect.
+
+           Copyright (c) [yyyy] [name of licensor]
+           License-Identifier: Logical-Short-License
+
+      (c) Identifying a NOTICE File with Another Name. A NOTICE file that is
+          not named "NOTICE" or "NOTICE.txt" can be identified with a
+          statement such as the following, placed at the start of that file:
+
+           This file is the NOTICE file of [name of the Software]
+           under the Logical Short License.

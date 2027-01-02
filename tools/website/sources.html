@@ -1,0 +1,58 @@
+<!--
+  The "Which sources load" explorer, inserted into rules.html by scripts/build-website.js. sources.js runs it.
+  Copyright (c) 2026–2027 Subham Mahesh
+  License-Identifier: Logical-Short-License
+
+  Licensed under the Logical Short License (the "License");
+  you may not use this file except in compliance with the License.
+  The License is in the file LICENSE at the root of this project.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+  implied. See the License for the specific language governing
+  permissions and limitations under the License.
+-->
+<form class="tool explorer" id="sources-explorer" aria-label="Which sources load" hidden>
+  <div>
+    <fieldset><legend>Built-in rules</legend><div class="seg">
+      <label><input type="radio" name="builtIn" value="on" checked> On</label>
+      <label><input type="radio" name="builtIn" value="off"> Off</label>
+    </div></fieldset>
+    <fieldset><legend>Built-in rules file</legend><div class="seg">
+      <label><input type="radio" name="builtInFile" value="readable" checked> Reads</label>
+      <label><input type="radio" name="builtInFile" value="broken"> Can’t be read</label>
+    </div></fieldset>
+    <fieldset><legend>Remote rules</legend><div class="seg">
+      <label><input type="radio" name="remote" value="off" checked> Off</label>
+      <label><input type="radio" name="remote" value="on"> On</label>
+    </div></fieldset>
+    <fieldset><legend>Remote files</legend><div class="seg">
+      <label><input type="radio" name="files" value="verified" checked> All verified</label>
+      <label><input type="radio" name="files" value="some"> One failed</label>
+      <label><input type="radio" name="files" value="none"> All failed</label>
+    </div></fieldset>
+    <fieldset><legend>Verified copies of failed files</legend><div class="seg">
+      <label><input type="radio" name="cache" value="yes" checked> Available</label>
+      <label><input type="radio" name="cache" value="no"> None</label>
+    </div></fieldset>
+    <fieldset><legend>The remote files hold</legend><div class="seg">
+      <label><input type="radio" name="kind" value="providers" checked> Providers</label>
+      <label><input type="radio" name="kind" value="patches"> Only patches</label>
+    </div></fieldset>
+    <fieldset><legend>Overload mode</legend><div class="seg">
+      <label><input type="radio" name="overload" value="off" checked> Off</label>
+      <label><input type="radio" name="overload" value="patch-only"> Patch mode only</label>
+      <label><input type="radio" name="overload" value="patch-merge"> Patch mode + merge</label>
+      <label><input type="radio" name="overload" value="merge-only"> No patch mode + merge</label>
+    </div></fieldset>
+    <fieldset><legend>Custom rules</legend><div class="seg">
+      <label><input type="radio" name="custom" value="yes" checked> Some</label>
+      <label><input type="radio" name="custom" value="no"> None</label>
+    </div></fieldset>
+  </div>
+  <div>
+    <ol class="path" id="sources-path" aria-live="polite"></ol>
+    <p class="path-state">Two remote files are assumed. A file that fails falls back to its own last verified copy, when it has one.</p>
+  </div>
+</form>

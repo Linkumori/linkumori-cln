@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<!--
+  Linkumori — ui/html/popup.html
+  Copyright (c) 2025–2027 Subham Mahesh
+  License-Identifier: Logical-Short-License
+
+  Licensed under the Logical Short License (the "License");
+  you may not use this file except in compliance with the License.
+  The License is in the file LICENSE at the root of this project.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+  implied. See the License for the specific language governing
+  permissions and limitations under the License.
+-->
+<html lang="en">
+<head>
+    <title id="popup-page-title">Linkumori</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="../css/linkumori-fonts.css" rel="stylesheet">
+    <link href="../css/linkumori-themes.css" rel="stylesheet">
+    <link href="../css/page-popup.css" rel="stylesheet">
+    <link href="../css/wcag-aa.css" rel="stylesheet">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body class="agree-locked linkumori-popup-page">
+    <a class="lk-skip-link" href="#main-content" data-i18n="skip_to_main_content"></a>
+    <header class="header">
+        <div class="topbar-body">
+            <span data-linkumori-icon="linkumori-logo" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;logo&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+            <div class="name-part">
+                <h1 id="name"></h1>
+                <span id="version" class="version"></span>
+            </div>
+        </div>
+        <div class="topbar-buttons">
+            <a id="cleaning-tools-icon" class="advanced-tools-btn" role="button" href="#" rel="noopener" target="_blank" data-i18n-title="popup_html_tools_button_title" data-i18n-aria="popup_html_tools_button_title">
+                <span data-linkumori-icon="paintbrush" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;,&quot;class&quot;:&quot;linkumori-ui-icon&quot;}"></span>
+            </a>
+            <button id="settings" class="setting-tools-btn" type="button" aria-controls="quick-settings-panel" aria-expanded="false" data-i18n-title="popup_html_settings_button" data-i18n-aria="popup_html_settings_button">
+                <span data-linkumori-icon="settings-cog" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;,&quot;class&quot;:&quot;linkumori-ui-icon&quot;}"></span>
+            </button>
+            <button id="report-button" class="report-btn" type="button" data-i18n-title="popup_report_issue_button_title" data-i18n-aria="popup_report_issue_button_title">
+                <span data-linkumori-icon="bug" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;,&quot;class&quot;:&quot;linkumori-ui-icon&quot;}"></span>
+            </button>
+            <button id="lk-assist-trigger" class="report-btn lk-assist-inline-trigger" type="button" data-i18n-title="a11y_title" data-i18n-aria="a11y_title" data-lk-assist-trigger></button>
+            <button id="theme-toggle" class="theme-toggle-btn" type="button" data-i18n-title="theme_toggle_label" data-i18n-aria="theme_toggle_label">
+                <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;,&quot;class&quot;:&quot;sun-glyph linkumori-ui-icon&quot;}"></span>
+                <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;,&quot;class&quot;:&quot;moon-glyph linkumori-ui-icon&quot;}"></span>
+            </button>
+        </div>
+    </header>
+
+    <nav id="popup-nav-bar" class="tab-container" data-i18n-aria="popup_nav_aria_label">
+        <button id="nav-main" class="tab menu-entry active" type="button" data-target="main-content-panel"><span id="nav-main-label" data-i18n="popup_nav_main"></span></button>
+        <button id="nav-license" class="tab menu-entry" type="button" data-target="license-content"><span id="nav-license-label" data-i18n="settings_tab_legal"></span></button>
+        <button id="open-troubleshooter" class="tab menu-entry" type="button" data-target="troubleshooter-panel" data-i18n-title="troubleshooter_launch"><span data-i18n="troubleshooter_nav_label"></span></button>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+    <div id="main-content-panel" class="content">
+        <div class="toggle-grid">
+            <div class="switchable-wrap">
+                <div class="toggle-button">
+                    <span id="configs-switch-filter" class="toggle-label" data-i18n="label_filter"></span>
+                    <div id="cleaning-enabled" class="switchable-switch"></div>
+                </div>
+            </div>
+            <div class="switchable-wrap">
+                <div class="toggle-button">
+                    <span id="configs-switch-badges" class="toggle-label" data-i18n="popup_html_configs_switch_badges"></span>
+                    <div id="tabcounter" class="switchable-switch"></div>
+                </div>
+            </div>
+            <div class="switchable-wrap">
+                <div class="toggle-button">
+                    <span id="configs-switch-log" class="toggle-label" data-i18n="popup_html_configs_switch_log"></span>
+                    <div id="logging" class="switchable-switch"></div>
+                </div>
+            </div>
+
+            <div class="switchable-wrap">
+                <div class="toggle-button">
+                    <span id="configs-switch-statistics" class="toggle-label" data-i18n="configs_switch_statistics"></span>
+                    <div id="statistics" class="switchable-switch"></div>
+                </div>
+            </div>
+        </div>
+        <div id="statistic-section" class="content adaptive-section">
+            <div class="statistics-wrap">
+                <div class="stat-tiles">
+                    <div class="stat-tile">
+                        <span id="statistics-total-elements" class="stat-value">0</span>
+                        <span id="statistics-elements" class="stat-label" data-i18n="popup_html_statistics_elements"></span>
+                    </div>
+                    <div class="stat-tile">
+                        <span id="statistics-value" class="stat-value stat-value-accent">0</span>
+                        <span id="statistics-blocked" class="stat-label" data-i18n="logger_action_blocked"></span>
+                    </div>
+                    <div class="stat-tile">
+                        <span id="statistics-value-global-percentage" class="stat-value"></span>
+                        <span id="statistics-percentage" class="stat-label" data-i18n="popup_statistics_percentage"></span>
+                    </div>
+                </div>
+
+                <div class="advance-bar" aria-hidden="true">
+                    <div id="progress-blocked" class="advance-fill"></div>
+                </div>
+
+                <button id="reset-counter-btn" class="stat-reset" type="button" data-i18n="button_reset"></button>
+            </div>
+        </div>
+
+        <div class="halt-card">
+            <div id="temporary-pause-title" class="pause-title" data-i18n="popup_temporary_pause_title"></div>
+            <div id="temporary-pause-status" class="halt-state" role="status" aria-live="polite" aria-atomic="true"></div>
+            <div class="pause-controls">
+                <button id="pause-toggle-btn" class="pause-stage-none" type="button"></button>
+            </div>
+        </div>
+
+        <div id="log-section" class="content log-action">
+            <a id="logging-page" class="button-kind-full-primary button-kind-action" role="button" href="#" rel="noopener" target="_blank" data-i18n="popup_html_log_head"></a>
+        </div>
+        <button id="singledynamicwhitelistunwhitelistbutton" class="is-hidden" type="button"></button>
+        <div class="action-row">
+            <button id="allow-page" class="button-kind-action button-kind-full-primary" type="button" aria-controls="whitelist-panel" data-i18n="whitelist_label"></button>
+            <a id="customrules" class="button-kind-action button-kind-full-primary" role="button" href="#" rel="noopener" target="_blank" data-i18n="customrules"></a>
+        </div>
+    </div>
+
+    <section id="quick-settings-panel" hidden aria-labelledby="quick-settings-title">
+        <div id="quick-settings-body">
+            <div class="quick-settings-top">
+                <button id="popup-quick-settings-back" class="diagnose-back whitelist-back" type="button" aria-controls="main-content-panel" data-i18n="popup_whitelist_back"></button>
+                <button id="quick-settings-all" class="diagnose-back" type="button" data-i18n="quick_settings_all"></button>
+            </div>
+            <div class="allow-heading" data-i18n-lines="quick_settings_section"><h2 id="quick-settings-title"></h2>
+<p></p></div>
+            <ul id="quick-settings-list"></ul>
+            <p id="quick-settings-status" class="allow-state" role="status"></p>
+        </div>
+        <div id="quick-settings-caution" role="group" aria-labelledby="quick-settings-caution-title" hidden>
+            <h2 id="quick-settings-caution-title" tabindex="-1"></h2>
+            <div id="quick-settings-caution-text" role="region" aria-labelledby="quick-settings-caution-title" tabindex="0"></div>
+            <div id="quick-settings-phrase" class="allow-form" hidden>
+                <label for="quick-settings-phrase-input" data-i18n="confirmation_input_label"></label>
+                <code id="quick-settings-phrase-text"></code>
+                <input id="quick-settings-phrase-input" type="text" autocomplete="off" spellcheck="false" aria-describedby="quick-settings-phrase-text">
+            </div>
+            <div class="quick-settings-caution-tools">
+                <button id="quick-settings-caution-cancel" class="diagnose-back" type="button" data-i18n="button_cancel"></button>
+                <button id="quick-settings-caution-audit" class="diagnose-back" type="button" data-i18n="setting_html_audit_button"></button>
+                <button id="quick-settings-caution-continue" class="quick-settings-continue" type="button"></button>
+            </div>
+        </div>
+    </section>
+
+    <section id="whitelist-panel" hidden aria-labelledby="whitelist-title">
+        <button id="popup-whitelist-back" class="diagnose-back whitelist-back" type="button" aria-controls="main-content-panel" data-i18n="popup_whitelist_back"></button>
+        <div class="allow-heading" data-i18n-lines="whitelist_section"><h2 id="whitelist-title"></h2>
+<p></p></div>
+        <form id="popup-whitelist-form" class="allow-form">
+            <label id="popup-whitelist-input-label" for="popup-whitelist-input" data-i18n="popup_whitelist_input_label"></label>
+            <input id="popup-whitelist-input" type="text" autocomplete="off" spellcheck="false" aria-describedby="popup-whitelist-hint popup-whitelist-punycode" placeholder="example.com, *.example.com, 192.168.1.1">
+            <p id="popup-whitelist-hint" class="allow-hint" data-i18n="popup_whitelist_input_hint"></p>
+            <p id="popup-whitelist-punycode" class="allow-punycode-sample" aria-live="polite"></p>
+            <label id="popup-whitelist-scope-label" for="popup-whitelist-scope" data-i18n="whitelist_mode_label"></label>
+            <select id="popup-whitelist-scope">
+                <option value="general" data-i18n="whitelist_mode_general"></option>
+                <option value="history" data-i18n="whitelist_history_api_only"></option>
+            </select>
+            <p id="popup-whitelist-scope-hint" class="allow-hint" data-i18n="popup_whitelist_scope_hint"></p>
+            <button id="popup-whitelist-add" type="submit" data-i18n="whitelist_add_button"></button>
+        </form>
+        <div class="allow-items-bar">
+            <label id="popup-whitelist-search-label" class="whitelist-search-label" for="popup-whitelist-search" data-i18n="whitelist_search_placeholder"></label>
+            <span id="popup-whitelist-count" class="allow-tally" aria-live="polite"></span>
+        </div>
+        <input id="popup-whitelist-search" class="allow-find" type="search" data-i18n-placeholder="whitelist_search_placeholder">
+        <ul id="popup-whitelist-entries" class="allow-mini-items" aria-live="polite"></ul>
+        <p id="popup-whitelist-status" class="allow-state" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="troubleshooter-panel" hidden aria-labelledby="troubleshooter-title">
+        <div class="diagnose-heading-line">
+            <h2 id="troubleshooter-title" data-i18n="troubleshooter_title"></h2>
+        </div>
+        <p id="diagnose-page" class="diagnose-page"></p>
+        <details class="diagnose-about" data-i18n-lines="troubleshooter_about_summary">
+            <summary></summary>
+            <p class="diagnose-remark"></p>
+        </details>
+        <section id="diagnose-diagnosis" class="diagnose-diagnosis" hidden aria-live="polite"></section>
+        <div class="diagnose-tools">
+            <button id="troubleshooter-scan" type="button" data-i18n="troubleshooter_start"></button>
+            <button id="troubleshooter-stop" class="diagnose-back" type="button" hidden data-i18n="troubleshooter_stop"></button>
+        </div>
+        <p id="diagnose-timer" class="diagnose-timer" role="timer" hidden aria-live="off"></p>
+        <p id="diagnose-state" class="diagnose-state" role="status" aria-live="polite"></p>
+        <div class="lk-diagnose-tools">
+            <button id="troubleshooter-refresh" class="diagnose-back" type="button" data-i18n="troubleshooter_refresh"></button>
+            <button id="troubleshooter-copy" class="diagnose-back" type="button" disabled data-i18n="troubleshooter_copy"></button>
+            <button id="troubleshooter-export" class="diagnose-back" type="button" disabled data-i18n="button_export" data-i18n-title="troubleshooter_export_title"></button>
+            <button id="troubleshooter-clear" class="diagnose-back" type="button" disabled data-i18n="button_clear" data-i18n-title="troubleshooter_clear_title"></button>
+        </div>
+        <details id="diagnose-failures" class="diagnose-failures" hidden></details>
+        <div class="diagnose-filters">
+            <label for="troubleshooter-category-filter"><span data-i18n="troubleshooter_category"></span>
+                <select id="troubleshooter-category-filter">
+                    <option value="all" data-i18n="troubleshooter_category_all"></option>
+                    <option value="url-rules" data-i18n="troubleshooter_category_url_rules"></option>
+                    <option value="redirects" data-i18n="troubleshooter_category_redirects"></option>
+                    <option value="protection" data-i18n="troubleshooter_category_protection"></option>
+                </select>
+            </label>
+            <label for="troubleshooter-type-filter"><span data-i18n="troubleshooter_resource_type"></span>
+                <select id="troubleshooter-type-filter">
+                    <option value="all" data-i18n="troubleshooter_type_all"></option>
+                </select>
+            </label>
+        </div>
+        <input id="diagnose-find" class="diagnose-find" type="search" data-i18n-placeholder="troubleshooter_search_placeholder" data-i18n-aria="troubleshooter_search_placeholder">
+        <div id="troubleshooter-results" aria-live="polite"></div>
+    </section>
+
+    <div id="license-content">
+        <div class="license-subtabs" role="tablist" aria-labelledby="nav-license-label" data-i18n-lines="popup_license_tab_about">
+            <button id="license-subtab-about" class="license-subtab active" type="button" role="tab" aria-selected="true" aria-controls="license-panel-about"></button>
+            <button id="license-subtab-licenses" class="license-subtab" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="license-panel-licenses"></button>
+        </div>
+
+        <section id="license-panel-about" class="licence-info-part license-panel" role="tabpanel" aria-labelledby="license-subtab-about">
+            <h2 id="license-name"></h2>
+            <p class="release-facts"><span id="license-version-label" data-i18n="popup_html_version_label"></span> <span id="license-version"></span></p>
+            <p class="release-facts"><span id="license-firefox-signature-label" data-i18n="popup_html_firefox_signature_title"></span> <span id="license-firefox-signature-value"></span></p>
+            <h3 id="license-links-title" class="license-about-links-title" data-i18n="license_links_title"></h3>
+            <div class="licence-info-links">
+                <a id="license-guide-link" class="licence-info-link" href="rules-guide.html" rel="noopener" target="_blank" data-i18n="popup_html_guide_link"></a>
+                <a id="license-source-repo-link" class="licence-info-link" href="https://github.com/Linkumori/linkumori-cln" rel="noopener noreferrer" target="_blank" data-i18n="popup_html_source_code_repository"></a>
+                <a id="license-source-repo-link-direct" class="licence-info-link" href="https://github.com/Linkumori/linkumori-cln/releases/" rel="noopener noreferrer" target="_blank" data-i18n="popup_html_source_code_releases"></a>
+                <a id="license-report-issues-link" class="licence-info-link" href="https://github.com/Linkumori/linkumori-cln/issues" rel="noopener noreferrer" target="_blank" data-i18n="popup_html_report_issues"></a>
+            </div>
+        </section>
+
+        <section id="license-panel-licenses" class="licence-info-part license-panel" role="tabpanel" hidden aria-labelledby="license-subtab-licenses">
+            <h2 id="license-title" data-i18n="license_title"></h2>
+            <p id="license-description" data-i18n="popup_html_license_description"></p>
+            <p id="license-psl-notice" data-i18n="popup_html_psl_notice"></p>
+            <div class="licence-info-links">
+                <a id="legal-link" class="licence-info-link" href="#" rel="noopener" target="_blank" data-i18n="popup_consent_legal_button"></a>
+                <a id="license-epl-link" class="licence-info-link" href="../../licenses/LICENSE.html" rel="noopener noreferrer" target="_blank" data-first-party>Logical Short License</a>
+                <a id="license-notice-link" class="licence-info-link" href="../../NOTICE.html" rel="noopener noreferrer" target="_blank" data-first-party data-i18n="popup_html_notice_link"></a>
+                <a id="license-mpl-link" class="licence-info-link" href="../../third-party/MPL-2.0.txt" rel="noopener noreferrer" target="_blank">Mozilla Public License 2.0</a>
+                <a id="license-mpl-download-link" class="licence-info-link" href="../../third-party/MPL-2.0.txt" download="MPL-2.0.txt" data-i18n="popup_html_mpl_download_link"></a>
+                <a id="license-psl-download-link" class="licence-info-link" href="../../third-party/public_suffix_list.dat" download="public_suffix_list.dat" data-i18n="popup_html_psl_download_link"></a>
+            </div>
+        </section>
+    </div>
+    </main>
+
+    <section id="popup-consent-gate" class="pending" aria-labelledby="popup-consent-title">
+        <h2 id="popup-consent-title" class="popup-consent-title" data-i18n="popup_consent_title"></h2>
+        <p class="consent-state"><span class="consent-dot" aria-hidden="true"></span><span data-i18n="legal_consent_status_required"></span></p>
+        <p id="welcome-about" class="welcome-about" data-i18n="popup_consent_description"></p>
+        <div class="consent-documents">
+            <div class="license-subtabs" role="tablist" aria-labelledby="popup-consent-title">
+                <button id="consent-tab-privacy" class="license-subtab active" type="button" role="tab" aria-selected="true" aria-controls="consent-privacy" data-i18n="privacy_policy_title"></button>
+                <button id="consent-tab-license" class="license-subtab" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="consent-license" data-i18n="license_title"></button>
+            </div>
+            <div id="consent-privacy" class="consent-document" role="tabpanel" tabindex="0" aria-labelledby="consent-tab-privacy"></div>
+            <div id="consent-license" class="consent-document" role="tabpanel" tabindex="0" aria-labelledby="consent-tab-license" hidden></div>
+        </div>
+        <label class="welcome-check" for="popup-consent-checkbox">
+            <input id="popup-consent-checkbox" type="checkbox">
+            <span id="popup-consent-checkbox-label" data-i18n="popup_consent_checkbox"></span>
+        </label>
+        <p id="popup-consent-error" class="allow-state error" role="alert"></p>
+        <div class="consent-tools">
+            <a id="popup-consent-legal-link" href="/ui/html/settings.html#legal" rel="noopener noreferrer" target="_blank" data-i18n="popup_consent_legal_button"></a>
+            <button id="popup-consent-accept" type="button" disabled data-i18n="popup_consent_accept_button"></button>
+        </div>
+    </section>
+
+    <script type="module" src="entries/popup.js"></script>
+</body>
+</html>

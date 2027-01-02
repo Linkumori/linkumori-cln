@@ -1,0 +1,49 @@
+<!--
+  The run-order calculator, inserted into filter-syntax.html by scripts/build-website.js. run-order.js runs it.
+  Copyright (c) 2026–2027 Subham Mahesh
+  License-Identifier: Logical-Short-License
+
+  Licensed under the Logical Short License (the "License");
+  you may not use this file except in compliance with the License.
+  The License is in the file LICENSE at the root of this project.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+  implied. See the License for the specific language governing
+  permissions and limitations under the License.
+-->
+<h3 id="ref-run-order-calculator">Run-order calculator</h3>
+<p>Paste a CLN rule file and pick a provider to see the sequence its <code>rawRules</code>, <code>rules</code> and <code>referral</code> entries run in. The order comes from the add-on itself: the calculator calls the same function the cleaner uses, so it applies everything above, <a href="#ref-same-text-twice">Same text twice</a> included. It runs in your browser and sends nothing anywhere. The sample is the worked example.</p>
+<div class="tool" id="run-order-tool" data-samples="{{samples}}">
+  <noscript><p class="tool-msg">The calculator needs JavaScript.</p></noscript>
+  <div class="code-field">
+    <div class="code-field-bar"><label for="ro-input">Rule file</label><span>JSON</span></div>
+    <textarea id="ro-input" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="ro-msg"></textarea>
+  </div>
+  <div class="tool-bar">
+    <label>Provider <select id="ro-provider"></select></label>
+    <label><input type="checkbox" id="ro-referral"> Keep referral marketing parameters</label>
+    <button type="button" class="link-btn" data-sample-index="0">Worked example</button>
+  </div>
+  <div id="ro-msg" class="tool-msg" role="status"></div>
+  <div class="table-wrap">
+    <table class="ro-table">
+      <thead>
+        <tr><th scope="col">Run</th><th scope="col">Entry</th><th scope="col">Notes</th></tr>
+      </thead>
+      <tbody id="ro-out"></tbody>
+    </table>
+  </div>
+  <p id="ro-after" class="tool-msg"></p>
+  <section class="sim" aria-labelledby="ro-sim-title">
+    <h4 id="ro-sim-title">Simulate a URL</h4>
+    <p class="tool-msg">Applies the provider's entries to a URL in the order above, cycle after cycle while the URL changes. It's a model of the order, not the engine: the provider's patterns and exceptions, <code>$removeparam</code> filters and preprocessors aren't applied. The custom rules editor in Linkumori simulates with the engine itself.</p>
+    <form class="sim-form" id="ro-sim-form">
+      <label for="ro-url" class="visually-hidden">Test URL</label>
+      <input type="url" id="ro-url" spellcheck="false" autocomplete="off" placeholder="https://shop.example/item?utm_source=x">
+      <button type="submit" class="btn btn-primary btn-sm">Run</button>
+    </form>
+    <div id="ro-sim-out" aria-live="polite"></div>
+  </section>
+</div>

@@ -1,0 +1,178 @@
+/*
+ * ============================================================
+ * Linkumori — Firefox MV3 WebRequest
+ * ============================================================
+ * Copyright (c) 2025–2027 Subham Mahesh
+ *
+ * Licensed under the Logical Short License (the "License");
+ * you may not use this file except in compliance with the License.
+ * The License is in the file LICENSE at the root of this project.
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+ * implied. See the License for the specific language governing
+ * permissions and limitations under the License.
+ *
+ * ============================================================
+ * MODIFICATION HISTORY
+ * ============================================================
+ * 2025-06-14   Subham Mahesh   First modification
+ * 2025-08-21   Subham Mahesh   Second modification
+ * 2025-09-05   Subham Mahesh   Third modification
+ *
+ * Note: Due to inline constraints, subsequent modifications may
+ * not appear here. To view the full history, run:
+ *
+ *   node linkumori.js commit-history
+ *
+ * This writes COMMIT_HISTORY.md, listing all modifications by file,
+ * author, and date.
+ *
+ * IMPORTANT NOTES
+ * ---------------
+ * - The commit-history command reads the git log, so it needs a
+ *   git clone with full history; it does not work without .git.
+ * - Older modifications may not appear in the generated
+ *   COMMIT_HISTORY.md.
+ * - If a file's inline notice is limited, check for a separate
+ *   file-specific notice and COMMIT_HISTORY.md; if neither exists,
+ *   treat the inline notice as the final modification record.
+ * - If a separate file-specific notice is provided, check the
+ *   file's inline notice and COMMIT_HISTORY.md; if neither exists,
+ *   treat the separate notice as the final modification record.
+ * - Review individual modified source files for earlier notices.
+ * - Some files may not contain notices within the file itself or
+ *   may not be listed in COMMIT_HISTORY.md; a separate notice
+ *   file may be provided instead.
+ * - Not all source files have been modified, but review notices
+ *   in all source files and any separate notice files (.md or .txt).
+ * ============================================================
+ */
+
+:root {
+  &[data-theme="light"] {
+    --button-primary-toogle: rgba(31, 78, 121, 0.35);
+  }
+
+  &[data-theme="dark"] {
+    --button-primary-toogle: rgba(47, 54, 72, 0.45);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: "MFB Oldstyle", serif;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.blocked-page {
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.blocked-card {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: min(100%, 640px);
+  padding: 32px 28px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bg-secondary);
+  box-shadow: 0 10px 30px var(--shadow-color);
+  text-align: center;
+}
+
+.blocked-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--button-danger);
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  line-height: 1.25;
+}
+
+.blocked-message {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+
+  b,
+  strong {
+    color: var(--text-primary-domain, var(--text-secondary));
+  }
+}
+
+.blocked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.blocked-visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--button-primary);
+  background: var(--button-primary);
+  color: var(--lg-on-solid);
+  font: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--button-hover);
+    background: var(--button-hover);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--input-focus);
+    outline-offset: 3px;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .blocked-card {
+    padding: 24px 18px;
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .blocked-visit {
+    transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .blocked-card {
+    border-width: 2px;
+  }
+
+  .blocked-message {
+    color: var(--text-primary-domain, var(--text-secondary));
+  }
+}

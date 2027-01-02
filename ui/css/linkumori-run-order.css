@@ -1,0 +1,319 @@
+/*
+ * Linkumori — ui/css/linkumori-run-order.css
+ * Copyright (c) 2026–2027 Subham Mahesh
+ * License-Identifier: Logical-Short-License
+ *
+ * Licensed under the Logical Short License (the "License");
+ * you may not use this file except in compliance with the License.
+ * The License is in the file LICENSE at the root of this project.
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+ * implied. See the License for the specific language governing
+ * permissions and limitations under the License.
+ *
+ * The run-order calculator (src/pages/linkumori_run_order_calculator.js),
+ * on the rules guide and in the custom rules editor. Colours come from the
+ * theme variables, so it follows every built-in and custom theme.
+ */
+
+.lk-roc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  color: var(--lg-text);
+  font-family: "MFB Oldstyle", serif;
+  font-size: 13px;
+
+  .lk-roc-field {
+    overflow: hidden;
+    border: 1px solid var(--lg-line-strong);
+    border-radius: var(--lg-radius, 8px);
+    background: var(--lg-raised);
+  }
+
+  .lk-roc-field-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--lg-line);
+    background: var(--lg-surface);
+    color: var(--lg-text-2);
+    font-size: 12px;
+  }
+
+  .lk-roc-file {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 220px;
+    margin: 0;
+    padding: 10px 12px;
+    overflow: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--lg-text);
+    font-family: "MFB Oldstyle", serif;
+    font-size: 12.5px;
+    line-height: 1.5;
+    white-space: pre;
+    resize: vertical;
+
+    &:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lg-accent) 45%, transparent);
+    }
+  }
+
+  .lk-roc-bar,
+  .lk-roc-sim-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lk-roc-loaders {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  select,
+  .lk-roc-url {
+    min-height: 32px;
+    padding: 5px 10px;
+    border: 1px solid var(--lg-line-strong);
+    border-radius: var(--lg-radius, 8px);
+    background: var(--lg-raised);
+    color: var(--lg-text);
+    font-family: inherit;
+    font-size: 13px;
+
+    &:focus {
+      border-color: var(--lg-accent);
+      outline: none;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-accent) 22%, transparent);
+    }
+  }
+
+  select {
+    max-width: 100%;
+  }
+
+  .lk-roc-url {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+
+  .lk-roc-views {
+    display: inline-flex;
+  }
+
+  .lk-roc-view {
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--lg-line-strong);
+    background: var(--lg-surface);
+    color: var(--lg-text-2);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+
+    &:first-child {
+      border-radius: var(--lg-radius, 8px) 0 0 var(--lg-radius, 8px);
+    }
+
+    &:last-child {
+      border-left: 0;
+      border-radius: 0 var(--lg-radius, 8px) var(--lg-radius, 8px) 0;
+    }
+
+    &:hover {
+      background: var(--lg-hover);
+      color: var(--lg-text);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--lg-solid);
+      background: var(--lg-solid);
+      color: var(--lg-on-solid);
+    }
+  }
+
+  button.btn {
+    min-height: 32px;
+    padding: 4px 12px;
+    border-radius: var(--lg-radius, 8px);
+    font-size: 12px;
+  }
+
+  .btn.button-kind-primary {
+    border: 1px solid var(--lg-solid);
+    background: var(--lg-solid);
+    color: var(--lg-on-solid);
+
+    &:hover {
+      border-color: var(--lg-solid-hover);
+      background: var(--lg-solid-hover);
+    }
+  }
+
+  .btn.button-kind-secondary {
+    border: 1px solid var(--lg-line-strong);
+    background: var(--lg-surface);
+    color: var(--lg-text);
+
+    &:hover {
+      background: var(--lg-hover);
+    }
+  }
+
+  .lk-roc-status,
+  .lk-roc-after,
+  .lk-roc-hint,
+  .lk-roc-final {
+    margin: 0;
+    color: var(--lg-text-2);
+    line-height: 1.5;
+  }
+
+  .lk-roc-status:empty {
+    display: none;
+  }
+
+  .lk-roc-status.is-error {
+    color: var(--lg-danger);
+  }
+
+  .lk-roc-final {
+    color: var(--lg-text);
+  }
+
+  .lk-roc-sim {
+    display: grid;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--lg-line);
+  }
+
+  .lk-roc-sim-title {
+    margin: 0;
+    color: var(--lg-text);
+    font-size: 14px;
+  }
+
+  .lk-roc-sim-form {
+    display: grid;
+    gap: 6px;
+  }
+
+  .lk-roc-label {
+    color: var(--lg-text-2);
+    font-size: 12px;
+  }
+
+  .lk-roc-steps {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--lg-text-2);
+
+    li {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .is-changed {
+      color: var(--lg-text);
+    }
+  }
+
+  .lk-roc-result {
+    display: block;
+    color: var(--lg-text-2);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.lk-roc-table-wrap {
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--lg-line);
+  border-radius: var(--lg-radius, 8px);
+  background: var(--lg-raised);
+}
+
+.lk-roc-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th,
+  td {
+    padding: 6px 10px;
+    border: 1px solid var(--lg-line);
+    color: var(--lg-text);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--table-head-bg, var(--lg-surface));
+    font-weight: 400;
+  }
+
+  tr:first-child > :is(th, td) {
+    border-top: 0;
+  }
+
+  tr > :is(th, td):first-child {
+    border-left: 0;
+  }
+
+  tr > :is(th, td):last-child {
+    border-right: 0;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .lk-roc-num {
+    text-align: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lk-roc-entry {
+    min-width: 12em;
+    overflow-wrap: anywhere;
+  }
+
+  .lk-roc-notes {
+    color: var(--lg-text-2);
+    font-size: 12px;
+  }
+
+  tr.is-referral .lk-roc-entry {
+    color: var(--lg-text-2);
+  }
+
+  tr.is-off td {
+    color: var(--lg-text-3);
+    text-decoration: line-through;
+  }
+
+  tr.is-off .lk-roc-notes {
+    text-decoration: none;
+  }
+}

@@ -1,0 +1,59 @@
+/*
+ * Linkumori shared UI stylesheet.
+ * Copyright (c) 2026–2027 Subham Mahesh
+ * License-Identifier: Logical-Short-License
+ *
+ * Licensed under the Logical Short License (the "License");
+ * you may not use this file except in compliance with the License.
+ * The License is in the file LICENSE at the root of this project.
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+ * implied. See the License for the specific language governing
+ * permissions and limitations under the License.
+ */
+
+.selfcheck-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.selfcheck-outline {
+  margin: 18px 0;
+  font-size: 18px;
+}
+
+.selfcheck-muted {
+  color: var(--text-muted);
+}
+
+.selfcheck-results {
+  display: grid;
+  gap: 10px;
+}
+
+.selfcheck-result {
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-tertiary);
+
+  &.pass {
+    border-left: 5px solid var(--lg-allowed);
+  }
+
+  &.fail {
+    border-left: 5px solid var(--lg-danger-solid);
+  }
+}
+
+.selfcheck-urls {
+  margin-top: 8px;
+  font-family: "MFB Oldstyle", serif;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

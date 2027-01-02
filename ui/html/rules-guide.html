@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  Linkumori — ui/html/rules-guide.html
+  Copyright (c) 2026–2027 Subham Mahesh
+  License-Identifier: Logical-Short-License
+
+  Licensed under the Logical Short License (the "License");
+  you may not use this file except in compliance with the License.
+  The License is in the file LICENSE at the root of this project.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+  implied. See the License for the specific language governing
+  permissions and limitations under the License.
+-->
+<html lang="en" class="look-preload">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="guide_page_title"></title>
+
+        <link href="../css/linkumori-fonts.css" rel="stylesheet">
+        <link href="../css/linkumori-themes.css" rel="stylesheet">
+    <link href="../css/page-guide.css" rel="stylesheet">
+    <link href="../css/wcag-aa.css" rel="stylesheet">
+    <link href="../css/linkumori-page.css" rel="stylesheet">
+    <link href="../css/linkumori-run-order.css" rel="stylesheet">
+    <script src="../../src/pages/theme_bootstrap.js"></script>
+</head>
+<body class="lk-page lk-guide">
+    <a class="lk-skip-link" href="#main-content" data-i18n="skip_to_main_content"></a>
+
+    <div class="header">
+        <div class="topbar-body">
+            <span data-linkumori-icon="linkumori-logo" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;logo&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+            <div class="topbar-text">
+                <h1 id="page-title" data-i18n="guide_page_title"></h1>
+                <span id="version" class="release-badge"></span>
+            </div>
+        </div>
+        <div class="topbar-tools">
+            <button id="theme-toggle" class="theme-toggle-btn" type="button" data-i18n-aria="theme_toggle_label">
+                <span data-linkumori-icon="theme-sun" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;sun-glyph linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+                <span data-linkumori-icon="theme-moon" data-linkumori-icon-attrs="{&quot;class&quot;:&quot;moon-glyph linkumori-ui-icon&quot;,&quot;aria-hidden&quot;:&quot;true&quot;,&quot;focusable&quot;:&quot;false&quot;}"></span>
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="manual-layout">
+            <nav class="sidebar" aria-labelledby="guide-toc-label">
+                <h2 id="guide-toc-label" class="sidebar-title" data-i18n-html="guide_toc_label"></h2>
+                <input id="toc-search" class="toc-search" type="search" aria-controls="guide-toc" data-i18n-placeholder="guide_toc_search" data-i18n-aria="guide_toc_search">
+                <div id="guide-toc" class="toc">
+                    <ul>
+                        <li><a href="#rules-file"></a>
+                            <ul>
+                                <li><a href="#written-form"></a></li>
+                            </ul></li>
+                        <li><a href="#provider-fields"></a></li>
+                        <li><a href="#matching"></a>
+                            <ul>
+                                <li><a href="#pattern-details"></a></li>
+                            </ul></li>
+                        <li><a href="#removing-parameters"></a>
+                            <ul>
+                                <li><a href="#rules-for-part-of-a-provider"></a></li>
+                            </ul></li>
+                        <li><a href="#removeparam-filters"></a>
+                            <ul>
+                                <li><a href="#removeparam-value"></a></li>
+                                <li><a href="#removeparam-escapes"></a></li>
+                                <li><a href="#removeparam-options"></a></li>
+                                <li><a href="#removeparam-keep"></a></li>
+                            </ul></li>
+                        <li><a href="#raw-rules"></a>
+                            <ul>
+                                <li><a href="#raw-rules-scope"></a></li>
+                                <li><a href="#raw-rules-stop"></a></li>
+                            </ul></li>
+                        <li><a href="#exceptions"></a></li>
+                        <li><a href="#redirects"></a>
+                            <ul>
+                                <li><a href="#redirect-regex"></a></li>
+                                <li><a href="#redirect-fixed"></a></li>
+                                <li><a href="#redirect-field"></a></li>
+                                <li><a href="#redirect-targets"></a></li>
+                                <li><a href="#redirect-decoding"></a></li>
+                                <li><a href="#redirect-control"></a></li>
+                                <li><a href="#redirect-tests"></a></li>
+                            </ul></li>
+                        <li><a href="#rule-objects"></a>
+                            <ul>
+                                <li><a href="#rewriting"></a></li>
+                                <li><a href="#preprocessors"></a></li>
+                            </ul></li>
+                        <li><a href="#referral-marketing"></a></li>
+                        <li><a href="#request-types"></a></li>
+                        <li><a href="#defaults"></a></li>
+                        <li><a href="#processing-order"></a>
+                            <ul>
+                                <li><a href="#order"></a></li>
+                                <li><a href="#same-text-twice"></a></li>
+                                <li><a href="#termination"></a></li>
+                                <li><a href="#run-order-calculator"></a></li>
+                            </ul></li>
+                        <li><a href="#rule-ids"></a></li>
+                        <li><a href="#remote-rules"></a>
+                            <ul>
+                                <li><a href="#capabilities"></a></li>
+                                <li><a href="#overload-mode"></a></li>
+                                <li><a href="#patches"></a></li>
+                            </ul></li>
+                        <li><a href="#whitelist"></a></li>
+                        <li><a href="#examples"></a>
+                            <ul>
+                                <li><a href="#example-shop"></a></li>
+                                <li><a href="#example-utm"></a></li>
+                                <li><a href="#example-click-tracker"></a></li>
+                                <li><a href="#example-keep"></a></li>
+                            </ul></li>
+                        <li><a href="#checking"></a>
+                            <ul>
+                                <li><a href="#yaml-source"></a></li>
+                                <li><a href="#yaml-basics"></a></li>
+                            </ul></li>
+                    </ul>
+                </div>
+                <p id="toc-empty" class="toc-empty" hidden data-i18n="guide_toc_no_results"></p>
+            </nav>
+
+            <main id="main-content" class="content" tabindex="-1">
+                <section class="card manual-intro" data-i18n-html="guide_intro"></section>
+
+                <section class="card manual-part" aria-labelledby="rules-file" data-i18n-html="guide_rules_file"></section>
+
+                <section class="card manual-part" aria-labelledby="provider-fields" data-i18n-html="guide_provider_fields"></section>
+
+                <section class="card manual-part" aria-labelledby="matching" data-i18n-html="guide_matching"></section>
+
+                <section class="card manual-part" aria-labelledby="removing-parameters" data-i18n-html="guide_removing_parameters"></section>
+
+                <section class="card manual-part" aria-labelledby="removeparam-filters" data-i18n-html="guide_removeparam_filters"></section>
+
+                <section class="card manual-part" aria-labelledby="raw-rules" data-i18n-html="guide_raw_rules"></section>
+
+                <section class="card manual-part" aria-labelledby="exceptions" data-i18n-html="guide_exceptions"></section>
+
+                <section class="card manual-part" aria-labelledby="redirects" data-i18n-html="guide_redirects"></section>
+
+                <section class="card manual-part" aria-labelledby="rule-objects" data-i18n-html="guide_rule_objects"></section>
+
+                <section class="card manual-part" aria-labelledby="referral-marketing" data-i18n-html="guide_referral_marketing"></section>
+
+                <section class="card manual-part" aria-labelledby="request-types" data-i18n-html="guide_request_types"></section>
+
+                <section class="card manual-part" aria-labelledby="defaults" data-i18n-html="guide_defaults"></section>
+
+                <section class="card manual-part" aria-labelledby="processing-order" data-i18n-html="guide_processing_order"></section>
+
+                <section class="card manual-part run-order-calculator-part" aria-labelledby="run-order-calculator">
+                    <h3 id="run-order-calculator" data-i18n="run_order_calc_title"></h3>
+                    <p data-i18n-html="guide_run_order_calculator_intro"></p>
+                    <div id="guide-run-order-calculator"></div>
+                </section>
+
+                <section class="card manual-part" aria-labelledby="rule-ids" data-i18n-html="guide_rule_ids"></section>
+
+                <section class="card manual-part" aria-labelledby="remote-rules" data-i18n-html="guide_remote_rules"></section>
+
+                <section class="card manual-part" aria-labelledby="whitelist" data-i18n-html="guide_whitelisting"></section>
+
+                <section class="card manual-part" aria-labelledby="examples" data-i18n-html="guide_examples"></section>
+
+                <section class="card manual-part" aria-labelledby="checking" data-i18n-html="guide_checking"></section>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="entries/rules-guide.js"></script>
+</body>
+</html>

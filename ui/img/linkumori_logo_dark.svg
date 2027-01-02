@@ -1,0 +1,66 @@
+<!--linkumori_logo_dark.svg
+
+  Copyright (c) 2024–2027 Subham Mahesh
+  License-Identifier: Logical-Short-License
+
+  Licensed under the Logical Short License (the "License");
+  you may not use this file except in compliance with the License.
+  The License is in the file LICENSE at the root of this project.
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+  implied. See the License for the specific language governing
+  permissions and limitations under the License.
+
+  Date             | Author
+  20/10/2024       | Subham Mahesh
+  15/11/2024       | Subham Mahesh
+  25/11/2024       | Subham Mahesh
+  21/12/2024       | Subham Mahesh
+  14/06/2025       | Subham Mahesh
+  16/12/2026       | Subham Mahesh
+  18/12/2026       | Subham Mahesh
+
+ * Due to constraints, later modifications are not tracked inline.
+ * To view the full modification history, run:
+ *
+ *   node linkumori.js commit-history
+ *
+ * IMPORTANT NOTES
+
+ * - The commit-history command reads the git log, so it needs a
+ *   git clone with full history; it does not work without .git.
+ * - Older modifications may not appear in the generated
+ *   COMMIT_HISTORY.md.
+ * - If a file's inline notice is limited, check for a separate
+ *   file-specific notice and COMMIT_HISTORY.md; if neither exists,
+ *   treat the inline notice as the final modification record.
+ * - If a separate file-specific notice is provided, check the
+ *   file's inline notice and COMMIT_HISTORY.md; if neither exists,
+ *   treat the separate notice as the final modification record.
+ * - Review individual modified source files for earlier notices.
+ * - Some files may not contain notices within the file itself or
+ *   may not be listed in COMMIT_HISTORY.md; a separate notice
+ *   file may be provided instead.
+ * - Not all source files have been modified, but review notices
+ *   in all source files and any separate notice files (.md or .txt).
+ * This writes COMMIT_HISTORY.md, where you can browse who modified
+ * which files and on what date.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Linkumori dark theme icon">
+  <style>
+    .icon-bg { fill: #ffffff; }
+    .icon-stroke {
+      fill: none;
+      stroke: #2e2d2a;
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-spark { fill: #2e2d2a; }
+  </style>
+  <circle class="icon-bg" cx="50" cy="50" r="45"/>
+  <path class="icon-stroke" d="M14 33 H30 M38 50 Q38 37 51 37h12q13 0 13 13t-13 13h-4M62 50q0 13-13 13H37q-13 0-13-13t13-13h4M70 67 H86"/>
+  <polygon class="icon-spark" points="76,13 78,18.5 83.5,20.5 78,22.5 76,28 74,22.5 68.5,20.5 74,18.5"/>
+</svg>
